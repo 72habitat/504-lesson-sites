@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4-1 潟湖上的海上貿易 課程活動</title>
+<meta name="description" content="社會單元四 4-1〈潟湖上的海上貿易〉兩節課程活動設計與 A4 學習單（南一版五上）">
+<style>
+:root{--bg:#E8ECE3;--paper:#FBFCF9;--ink:#3F4A31;--green:#4F5C3D;--muted:#6E6458;--line:#D3DAC8;--soft:#EEF1E9;--accent:#798D5E;--warm:#B8873A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.75;font-size:16px}
+main{max-width:980px;margin:0 auto;padding:28px 16px 80px}
+h1,h2,h3,h4{line-height:1.4;margin:0}
+h1{font-size:30px}
+h2{font-size:23px;margin:0 0 12px}
+h3{font-size:18px;margin:18px 0 8px}
+p{margin:6px 0}
+a{color:var(--accent)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin:18px 0}
+.eyebrow{font-size:13px;letter-spacing:2px;color:var(--accent);font-weight:700}
+.tag{display:inline-block;background:var(--soft);color:var(--accent);border-radius:20px;padding:2px 11px;font-size:13px;margin:2px 4px 2px 0}
+.toolbar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;display:flex;gap:8px;flex-wrap:wrap}
+.btn{background:var(--green);color:#fff;border:0;border-radius:9px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;font-size:15px}
+.btn.secondary{background:var(--paper);color:var(--green);border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;margin:8px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+th{background:var(--soft);font-weight:700}
+.tbl-wrap{overflow-x:auto}
+.plan td:first-child{white-space:nowrap;width:64px;text-align:center;font-weight:700;color:var(--accent)}
+.plan td:nth-child(2){min-width:280px}
+.plan td:nth-child(3){min-width:170px;color:var(--muted)}
+.plan td:nth-child(4){min-width:150px;font-size:14px}
+.code{font-size:12.5px;color:var(--warm);display:block;margin-top:4px}
+.goal{border-left:4px solid var(--accent);padding:4px 0 4px 14px;margin:10px 0}
+.note{border-left:3px solid var(--warm);padding-left:12px;color:var(--muted);margin:8px 0}
+ul{margin:6px 0;padding-left:22px}
+.overview td:first-child{font-weight:700;white-space:nowrap}
+
+/* ---------- A4 學習單 ---------- */
+.sheet{background:#fff;color:#222;width:210mm;max-width:100%;min-height:297mm;margin:22px auto;padding:12mm 13mm;box-shadow:0 2px 10px rgba(0,0,0,.12);font-size:11.5pt;line-height:1.55}
+.sheet h2{font-size:17pt;margin:0;color:#222}
+.sheet h3{font-size:12.5pt;margin:9px 0 5px;padding:2px 8px;background:#EEF1E9;border-left:4px solid #4F5C3D;color:#222}
+.sheet table{margin:4px 0}
+.sheet th,.sheet td{border:1px solid #777;padding:4px 6px;font-size:10.5pt}
+.sheet th{background:#F1F3EE}
+.sheet .head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #333;padding-bottom:6px;margin-bottom:6px;gap:10px;flex-wrap:wrap}
+.sheet .who{font-size:10.5pt;white-space:nowrap}
+.sheet .sub{font-size:9.5pt;color:#555}
+.sheet .tip{font-size:9.5pt;color:#555}
+.fill{display:inline-block;border-bottom:1px solid #333;min-width:28mm}
+.fill.s{min-width:16mm}.fill.l{min-width:52mm}
+.ln{border-bottom:1px dashed #999;height:8mm}
+.box{border:1px solid #777;border-radius:6px;padding:5px 8px}
+.h12{height:12mm}.h16{height:16mm}.h20{height:20mm}.h24{height:24mm}
+.chain{display:grid;grid-template-columns:1fr 18px 1fr 18px 1fr 18px 1fr;align-items:center;gap:2px;margin:4px 0}
+.chain .box{min-height:22mm;font-size:9.5pt;color:#555}
+.arrow{text-align:center;font-weight:700}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chk{font-size:10.5pt}
+.ticket{border:2px dashed #555;border-radius:8px;padding:6px 10px;margin-top:6px}
+.self td{text-align:center}.self td:first-child{text-align:left}
+.page-tag{float:right;font-size:9pt;color:#777}
+.key td{font-size:10pt}
+
+@media print{
+  @page{size:A4;margin:0}
+  body{background:#fff}
+  main{max-width:none;padding:0}
+  .toolbar,.no-print{display:none!important}
+  .sheet{box-shadow:none;margin:0;width:210mm;height:297mm;min-height:0;overflow:hidden;page-break-after:always;break-after:page}
+  body.print-sheets .card{display:none}
+  body:not(.print-sheets) .card{break-inside:avoid-page;border:none;margin:0 12mm;padding:8mm 0}
+  body:not(.print-sheets) .card:first-of-type{padding-top:12mm}
+}
+@media (max-width:640px){.sheet{padding:6mm;font-size:10.5pt}.chain{grid-template-columns:1fr;}.chain .arrow{transform:rotate(90deg)}.cols2{grid-template-columns:1fr}}
+
+.tl{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:4px 0}
+.tl .box{min-height:20mm;font-size:9.5pt}
+.tl .yr{font-weight:700;font-size:10.5pt;border-bottom:1px solid #999;margin-bottom:2px}
+.gc td{height:34mm}
+</style></head>
+<body>
+<main>
+
+<div class="toolbar no-print">
+  <a class="btn secondary" href="index.html">← 回首頁</a>
+  <a class="btn secondary" href="#plan">課程活動</a>
+  <a class="btn secondary" href="#ws1">學習單一</a>
+  <a class="btn secondary" href="#key">教師參考答案</a>
+  <button class="btn" id="printSheets">列印學習單（A4）</button>
+  <button class="btn secondary" id="printAll">列印全部</button>
+</div>
+
+<section class="card">
+  <div class="eyebrow">南一版五上｜社會第四單元 看見福爾摩沙</div>
+  <h1>4-1 潟湖上的海上貿易｜課程活動與學習單</h1>
+  <p><span class="tag">2 節（每節 40 分鐘）</span><span class="tag">學習單一（A4 正反面）</span><span class="tag">課本 p.70–73、習作 p.18–19</span></p>
+  <p class="note">依〈五上南一_與AI協作單元案例（第四單元）〉共備內容整理：學習目標採椀婷依學生能力微調的版本，第 1 節活動依目標 1 教學設計，第 2 節依目標 2「消失的台江內海」教學設計。頁碼依共備文件所列，請以手邊課本核對。</p>
+
+  <h3>單元核心問題</h3>
+  <p>國際貿易如何改變臺灣？（貫穿 4-1～4-3）</p>
+  <h3>本課核心問題</h3>
+  <p>臺灣的地理位置與自然環境，如何影響早期海上貿易及人們的生活？</p>
+
+  <h3>單元通則</h3>
+  <p>臺灣的地理位置與自然環境促進海上貿易，吸引不同勢力為爭取貿易利益與資源而來臺，並引發競爭與政權更替。隨著貿易發展及農業開墾，土地利用與經濟活動逐漸改變，也影響不同族群的互動與生活。各方勢力的經營及文化交流，進一步促成臺灣社會制度與文化樣貌的變遷。</p>
+
+  <h3>對應領綱條目</h3>
+  <div class="tbl-wrap"><table class="overview">
+    <tr><td>核心素養</td><td>社-E-A2 敏覺居住地方的社會、自然與人文環境變遷，關注生活問題及其影響，並思考解決方法。</td></tr>
+    <tr><td>學習表現</td><td>1b-Ⅲ-2 理解各種事實或社會現象的關係，並歸納出其間的關係或規律性。<br>2a-Ⅲ-1 關注社會、自然、人文環境與生活方式的互動關係。</td></tr>
+    <tr><td>學習內容</td><td>Ab-Ⅲ-1 臺灣的地理位置、自然環境，與歷史文化的發展有關聯性。</td></tr>
+  </table></div>
+
+  <h3>任務導向學習目標</h3>
+  <div class="goal"><b>目標 1（第 1 節）</b>觀察早期沙岸停泊與原漢交易情境圖（p.70–71），運用「筆記方格表」摘要外來漁民／海商與原住民族、日本人以物易物的物資種類，分析西南部平淺沙岸與潟湖等自然環境對早期人群生活與貿易方式的影響，並透過配對分享說明地理條件促成海上貿易據點發展的關係。<span class="code">社-E-A2、2a-Ⅲ-1、1b-Ⅲ-2、Ab-Ⅲ-1</span></div>
+  <div class="goal"><b>目標 2（第 2 節）</b>運用 Google Earth 與歷史疊圖（康熙臺灣輿圖與現代衛星影像）對照台江內海今昔範圍，發現臺南安平從潟湖因泥沙堆積與人為開發演變為市街的環境變遷，運用「T 圖表」整理泥沙淤積過程（過去）與生活空間改變（現在），歸納出自然營力會對人類生活環境造成影響。<span class="code">社-E-A2、1b-Ⅲ-2、Ab-Ⅲ-1</span></div>
+
+  <h3>節次總覽</h3>
+  <div class="tbl-wrap"><table>
+    <tr><th>節次</th><th>主題</th><th>主要策略</th><th>學習單</th></tr>
+    <tr><td>第 1 節</td><td>船隻該停在哪裡？潟湖邊的以物易物</td><td>情境圖觀察、筆記方格表（四宮格）、配對分享（Think-Pair-Share）、因果路徑圖</td><td>學習單一 正面</td></tr>
+    <tr><td>第 2 節</td><td>消失的台江內海：從潟湖到市街</td><td>古今地圖對照、Google Earth、T 圖表、因果推論、30 秒解說員</td><td>學習單一 背面</td></tr>
+  </table></div>
+</section>
+
+<section class="card" id="plan">
+  <div class="eyebrow">目標 1｜第 1 節</div>
+  <h2>第 1 節　船隻該停在哪裡？潟湖邊的以物易物</h2>
+  <p>本節重點：從情境圖與課文找證據，整理交易物資；推論「潟湖風浪小 → 船隻好停泊 → 促進交易」的因果關係。</p>
+  <p class="tag">準備：臺灣西南部海岸地圖投影、課本 p.70–71 情境圖放大局部、學習單一</p>
+  <div class="tbl-wrap"><table class="plan">
+    <tr><th>時間</th><th>學習活動與操作</th><th>引導問題</th><th>評量與領綱</th></tr>
+    <tr><td>5′</td><td><b>引起動機｜船隻該停在哪裡？</b><br>展示臺灣西南部海岸地圖，請學生想像：早期木造帆船沒有現代港口設備，要怎麼安全避風、靠岸？引出「平淺沙岸」與「潟湖」兩個關鍵地形。<br>可連結海邊沙灘漫步、腳容易陷進沙裡的生活經驗。</td><td>大船開到沙灘邊會發生什麼事？<br>哪裡的海浪比較小、比較好停船？</td><td>口頭診斷先備經驗<span class="code">社-E-A2</span></td></tr>
+    <tr><td>15′</td><td><b>情境圖觀察｜筆記方格表</b><br>翻開 p.70–71，教師先放大局部（船停在沙洲內側、岸邊的鹿皮與鐵鍋）示範「從圖中找證據」，再讓學生分組或個別完成四宮格：①天然環境特徵　②外來漁民／海商帶來的物品　③原住民族提供的物品、日本人來臺的目的　④交易方式與環境的關聯。<br>鼓勵用關鍵詞或簡圖記錄，不抄整段課文。</td><td>情境圖裡有哪些不同身分的人？<br>他們各自帶了什麼？想換到什麼？<br>大型帆船怎麼上岸？</td><td>學習單任務一：找出至少 3 項交換物資，寫出沙岸、潟湖特徵<span class="code">2a-Ⅲ-1、Ab-Ⅲ-1</span></td></tr>
+    <tr><td>13′</td><td><b>因果推理｜配對分享</b><br>①個人思考 2′：寫下「地理條件如何促成貿易據點」的一句推論。<br>②兩人配對 5′：輪流分享方格表與推論，互相補充漏掉的物資或地理優勢。<br>③全班發表 6′：邀請 3–4 組分享，教師歸納成因果路徑圖：自然環境（潟湖避風）→ 人群聚集（停泊補給）→ 經濟活動（以物易物）→ 發展成貿易據點。</td><td>問題 A：如果西南部海岸都是懸崖峭壁，早期海上貿易還容易發生嗎？為什麼？<br>問題 B：原住民族和外來商人為什麼願意交換，而不是起衝突？</td><td>口語評量：能說出「潟湖風浪小 → 船隻易停泊 → 促進交易」<span class="code">1b-Ⅲ-2</span></td></tr>
+    <tr><td>7′</td><td><b>重點統整與迷思澄清</b><br>回扣目標：西南部有潟湖地形，加上位在東亞航線附近，成為漢人、原住民族與日本人頻繁接觸的地方。<br>預告：如果越來越多人來潟湖邊做生意、住下來，環境和生活會怎麼改變？</td><td>為什麼當時不用錢買東西？</td><td>學習單任務二、離堂小卡<span class="code">1b-Ⅲ-2、Ab-Ⅲ-1</span></td></tr>
+  </table></div>
+  <p class="note">補充素材（共備分享）：崴耑老師〈1662 鄭荷風雲〉、〈大航海時代在臺灣〉互動網頁可做四格情境導入（乘船出海 → 抵達大員 → 交換商品 → 滿載返航）。動畫是歷史情境想像，判斷仍要回到課本 p.70–76 查證。</p>
+</section>
+
+<section class="card">
+  <div class="eyebrow">目標 2｜第 2 節</div>
+  <h2>第 2 節　消失的台江內海：從潟湖到市街</h2>
+  <p>核心探究問題：為什麼三百多年前的大員是一片適合船隻停泊的潟湖，如今卻成為臺南安平的市街？</p>
+  <p class="tag">準備：Google Earth（課前定位安平古堡、存好古今截圖）、康熙臺灣輿圖（國立臺灣博物館網站）、學習單一背面</p>
+  <div class="tbl-wrap"><table class="plan">
+    <tr><th>時間</th><th>學習活動與操作</th><th>引導問題</th><th>評量與領綱</th></tr>
+    <tr><td>5′</td><td><b>時空謎題｜大員的海水去哪裡了？</b><br>展示 p.72《康熙臺灣輿圖》與 p.73 今日安平衛星影像，學生先獨立提出一個推測，再與同桌交換。</td><td>過去的大員有哪些和現在不同的景觀？<br>為什麼古地圖上有許多船，現在卻是道路和房屋？</td><td>能指出一項古今差異並提出推測<span class="code">社-E-A2</span></td></tr>
+    <tr><td>10′</td><td><b>Google Earth 時空偵探</b><br>教師定位安平古堡與台江內海昔日範圍，與現代衛星影像對照。兩人一組找出兩處古今不同的地方，並用口頭說明位置。</td><td>以前潟湖和沙洲大致在哪裡？<br>哪些原本是水域的地方，現在變成陸地？</td><td>能根據地圖指出環境變遷的證據<span class="code">1b-Ⅲ-2、Ab-Ⅲ-1</span></td></tr>
+    <tr><td>12′</td><td><b>T 圖表｜潟湖如何變成市街？</b><br>閱讀 p.72–73，個別完成 T 圖表，再和同桌檢查能否從「過去」連到「現在」。<br>鷹架——過去：河川搬運泥沙 → 出海口堆積 → 潟湖逐漸淤淺；現在：部分水域變陸地 → 土地利用改變 → 道路、建築與市街。</td><td>左欄寫「怎麼變的」，右欄寫「變成什麼樣子」</td><td>學習單任務三：整理至少兩項變遷過程、兩項生活空間改變<span class="code">1b-Ⅲ-2</span></td></tr>
+    <tr><td>8′</td><td><b>配對分享｜海變陸地的因果</b><br>兩人用 T 圖表完成因果鏈：河川搬運泥沙 → 泥沙在出海口與潟湖堆積 → 部分潟湖形成陸地 → 交通方式與生活空間改變。</td><td>只有泥沙堆積，就會造成今天安平的樣子嗎？人們的開發扮演什麼角色？</td><td>能用「因為……所以……」說出完整因果，並區分自然與人為<span class="code">1b-Ⅲ-2、Ab-Ⅲ-1</span></td></tr>
+    <tr><td>5′</td><td><b>我是台江內海解說員</b><br>學生向同桌做 30 秒解說，再完成學習結論出口票。教師統整：自然營力會改變地形，人們也會隨環境變遷調整生活空間與土地利用。</td><td>以前靠牛車、船隻往來，現在呢？</td><td>出口票<span class="code">社-E-A2、1b-Ⅲ-2</span></td></tr>
+  </table></div>
+</section>
+
+<section class="card">
+  <h2>評量判準</h2>
+  <div class="tbl-wrap"><table>
+    <tr><th>評量面向</th><th>達成表現</th><th>證據來源</th><th>領綱</th></tr>
+    <tr><td>資訊摘錄</td><td>能從課本圖文找出至少 3 項外來與在地交換的物資，並寫出平淺沙岸與潟湖的特徵。</td><td>學習單一 任務一</td><td>2a-Ⅲ-1、Ab-Ⅲ-1</td></tr>
+    <tr><td>因果分析</td><td>能說出「潟湖風浪小 → 船隻易停泊 → 促進交易 → 形成貿易據點」。</td><td>任務二、配對分享</td><td>1b-Ⅲ-2</td></tr>
+    <tr><td>地圖觀察</td><td>能指出台江內海古今至少兩項差異。</td><td>觀察紀錄、口頭回答</td><td>Ab-Ⅲ-1</td></tr>
+    <tr><td>資訊整理</td><td>能用 T 圖表正確整理泥沙淤積過程與生活空間改變。</td><td>任務三</td><td>1b-Ⅲ-2</td></tr>
+    <tr><td>概念統整</td><td>能區分自然營力與人為開發的影響，並舉一項生活空間改變的例子。</td><td>任務四、出口票</td><td>社-E-A2</td></tr>
+    <tr><td>課堂參與</td><td>配對分享時能專心聆聽，給予回饋或補充。</td><td>觀察</td><td>2a-Ⅲ-1</td></tr>
+  </table></div>
+</section>
+
+<section class="card">
+  <h2>教學提醒</h2>
+  <ul>
+    <li><b>降低書寫門檻：</b>學習單已印好四宮格標題，鼓勵用關鍵詞或簡圖，把時間留給討論。</li>
+    <li><b>圖文互證：</b>先放大情境圖局部示範「從圖中找證據」，再放手讓學生填表。</li>
+    <li><b>以物易物的時代背景：</b>學生若問「為什麼不用錢」，可說明當時雙方拿自己多餘或擅長的物品，換取需要的生活用品。</li>
+    <li><b>課本範圍與補充分開：</b>課本 p.70–71 提到漢人帶鐵鍋、陶瓷器換鹿皮、鹿肉，日本人來取鹿皮做盔甲、鞋子、馬鞍襯墊。共備文件另列布匹、鹽、硫磺、白銀等，屬補充，評分以課本為準。</li>
+    <li><b>歷史疊圖只看大概：</b>《康熙臺灣輿圖》是歷史圖像，不是精密測繪，和 Google Earth 疊合時只比較大致分布，不把邊界當成完全一致。</li>
+    <li><b>Google Earth 先備好：</b>課前完成定位與疊圖，並保留靜態截圖，避免網路或操作卡住。</li>
+    <li><b>自然與人為都要講：</b>台江內海變陸地是泥沙淤積加上人為開發，不要全部歸因於自然。</li>
+    <li><b>T 圖表不是抄課文：</b>左欄寫過去的地形與變化過程，右欄寫現在的地景與生活空間。</li>
+  </ul>
+  <h3>教學資源</h3>
+  <ul>
+    <li><a href="https://kangxitaiwanmap.ntm.gov.tw/" target="_blank" rel="noopener">國立臺灣博物館「康熙臺灣輿圖」</a>：古今地圖比較、台江內海變遷</li>
+    <li><a href="https://earth.google.com/" target="_blank" rel="noopener">Google Earth</a>：定位安平古堡、鯤鯓湖</li>
+    <li><a href="https://education.digital.ntu.edu.tw/taiwanhistory/jcg01.html" target="_blank" rel="noopener">臺大「大航海時代與 17 世紀臺灣」</a>：航線、貿易與歷史背景</li>
+    <li><a href="https://lgt.ntpc.edu.tw/TeachPlan_Detail_Upload.aspx?id=647" target="_blank" rel="noopener">新北市教育局「大航海時代的臺灣」</a>：五年級教案及動畫</li>
+  </ul>
+</section>
+
+<!-- ===================== 學習單一 正面 ===================== -->
+<div class="sheet" id="ws1">
+  <div class="head">
+    <div><div class="sub">社會 4-1 潟湖上的海上貿易｜學習單一（第 1 節）</div><h2>船隻該停在哪裡？潟湖邊的以物易物</h2></div>
+    <div class="who">五年＿＿班　座號＿＿　姓名＿＿＿＿＿＿　第＿＿組</div>
+  </div>
+
+  <h3>暖身｜如果我是船長</h3>
+  <p>早期的大帆船沒有港口可以停，我會選擇停在 □ 平淺沙岸　□ 潟湖　□ 懸崖海岸，因為 <span class="fill l"></span>。</p>
+
+  <h3>任務一｜筆記方格表：情境圖裡的線索（課本 p.70–71）</h3>
+  <p class="tip">用關鍵詞或簡圖記錄就好，不用抄整段課文。</p>
+  <div class="cols2">
+    <div class="box"><b>① 天然環境特徵</b><p class="tip">西部海岸是什麼樣子？大船怎麼上岸？</p><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
+    <div class="box"><b>② 外來漁民／海商帶來的物品</b><p class="tip">他們為什麼來？帶了什麼？</p><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
+    <div class="box"><b>③ 原住民族提供的物品、日本人來臺的目的</b><p class="tip">原住民族拿什麼交換？日本人想取得什麼？做什麼用？</p><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
+    <div class="box"><b>④ 交易方式與環境的關聯</b><p class="tip">他們怎麼交易？在哪裡交易比較方便？</p><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
+  </div>
+
+  <h3>任務二｜配對分享：地理條件和貿易有什麼關係？</h3>
+  <p><b>我的推論：</b>因為西南部有 <span class="fill"></span>，<span class="fill l"></span>，所以 <span class="fill l"></span>。</p>
+  <p><b>夥伴補充我漏掉的：</b><span class="fill l"></span><span class="fill l"></span></p>
+  <p><b>全班的因果路徑圖</b>（聽完分享後填寫）</p>
+  <div class="chain">
+    <div class="box">自然環境<br>（　　　　）</div><div class="arrow">→</div>
+    <div class="box">人群聚集<br>（　　　　）</div><div class="arrow">→</div>
+    <div class="box">經濟活動<br>（　　　　）</div><div class="arrow">→</div>
+    <div class="box">發展成<br>（　　　　）</div>
+  </div>
+  <p><b>想一想：</b>如果西南部海岸都是懸崖峭壁，早期的海上貿易還容易發生嗎？　□ 容易　□ 不容易</p>
+  <p>因為 <span class="fill l"></span><span class="fill l"></span>。</p>
+
+  <div class="ticket">
+    <b>✂ 離堂小卡</b>
+    <p>我今天學到：臺灣西南部的 <span class="fill"></span> 風浪平靜，適合 <span class="fill"></span>，所以 <span class="fill l"></span>。</p>
+    <p>我還想知道：<span class="fill l"></span><span class="fill l"></span></p>
+  </div>
+  <span class="page-tag">學習單一・正面</span>
+</div>
+
+<!-- ===================== 學習單一 背面 ===================== -->
+<div class="sheet">
+  <div class="head">
+    <div><div class="sub">社會 4-1 潟湖上的海上貿易｜學習單一（第 2 節）</div><h2>消失的台江內海：從潟湖到市街</h2></div>
+    <div class="who">座號＿＿　姓名＿＿＿＿＿＿</div>
+  </div>
+
+  <h3>時空謎題｜大員的海水去哪裡了？（課本 p.72–73）</h3>
+  <p>比較《康熙臺灣輿圖》和今日衛星影像，我發現以前 <span class="fill l"></span>，現在 <span class="fill l"></span>。</p>
+  <p>我的初步推測：<span class="fill l"></span></p>
+
+  <h3>Google Earth 時空偵探｜找出兩處古今不同</h3>
+  <p>① 在 <span class="fill"></span>，以前是 <span class="fill"></span>，現在是 <span class="fill"></span>。</p>
+  <p>② 在 <span class="fill"></span>，以前是 <span class="fill"></span>，現在是 <span class="fill"></span>。</p>
+
+  <h3>任務三｜T 圖表：台江內海的今昔變遷</h3>
+  <table>
+    <tr><th style="width:50%">過去｜潟湖環境與泥沙淤積<br><span class="tip">地形怎麼變的？</span></th><th>現在｜地形與生活空間的改變<br><span class="tip">變成什麼樣子？人們怎麼生活？</span></th></tr>
+    <tr><td style="height:30mm">河川搬運泥沙……</td><td>形成陸地後……</td></tr>
+  </table>
+
+  <h3>任務四｜因果鏈：海怎麼變成陸地？</h3>
+  <div class="chain">
+    <div class="box">河川搬運<br>＿＿＿＿</div><div class="arrow">→</div>
+    <div class="box">在出海口與潟湖<br>＿＿＿＿</div><div class="arrow">→</div>
+    <div class="box">部分潟湖<br>變成＿＿＿＿</div><div class="arrow">→</div>
+    <div class="box">交通方式與<br>＿＿＿＿改變</div>
+  </div>
+  <p><b>想一想：</b>今天安平的樣子，只是泥沙堆積造成的嗎？分成兩類寫寫看。</p>
+  <table>
+    <tr><th style="width:50%">自然營力造成的改變</th><th>人為開發造成的改變</th></tr>
+    <tr><td class="h12"></td><td></td></tr>
+  </table>
+
+  <div class="ticket">
+    <b>✂ 出口票｜我是台江內海解說員</b>
+    <p>因為河川將泥沙帶到 <span class="fill"></span>，經過長時間 <span class="fill"></span>，使部分潟湖逐漸變成 <span class="fill"></span>；</p>
+    <p>加上人們的 <span class="fill"></span>，改變了當地的生活空間。</p>
+  </div>
+
+  <h3>自我檢核</h3>
+  <table class="self">
+    <tr><th>我能……</th><th style="width:16%">做到了</th><th style="width:16%">還要加油</th></tr>
+    <tr><td>從情境圖找出交換的物資，說明潟湖為什麼能促成貿易據點</td><td>□</td><td>□</td></tr>
+    <tr><td>用 T 圖表和因果鏈說明台江內海怎麼變成陸地</td><td>□</td><td>□</td></tr>
+  </table>
+  <span class="page-tag">學習單一・背面</span>
+</div>
+
+<!-- ===================== 教師參考答案 ===================== -->
+<section class="card" id="key">
+  <h2>教師參考答案（不需列印給學生）</h2>
+  <p class="note">以下為引導方向，請依課本實際內容調整；學生答案合理且有證據即可給分。</p>
+  <h3>學習單一 任務一（筆記方格表）</h3>
+  <div class="tbl-wrap"><table class="key">
+    <tr><th>方格</th><th>參考答案</th></tr>
+    <tr><td>① 天然環境</td><td>西部海岸大多是平淺沙岸，大船容易擱淺；可用小船接駁，或選河口、潟湖上岸。潟湖被沙洲圍繞，風浪平靜。</td></tr>
+    <tr><td>② 外來漁民／海商</td><td>福建漁民冬季來捕烏魚；漢人帶鐵鍋、陶瓷器等物品來交換。</td></tr>
+    <tr><td>③ 原住民族／日本人</td><td>原住民族提供鹿皮、鹿肉；日本人來取得鹿皮，做盔甲、鞋子、馬鞍的襯墊。</td></tr>
+    <tr><td>④ 交易方式</td><td>以物易物；潟湖、河口方便停船，提供交易場所，往來的人多了，逐漸形成貿易據點。</td></tr>
+  </table></div>
+  <h3>學習單一 任務二</h3>
+  <p>因果路徑：潟湖（避風、風浪平靜）→ 船隻停泊補給、人群聚集 → 以物易物 → 形成貿易據點（大員）。懸崖海岸：不容易，因為船隻難以靠岸停泊，人們不易上岸交易。</p>
+  <h3>學習單一 任務三、四</h3>
+  <ul>
+    <li><b>過去：</b>台江內海是被沙洲圍繞的潟湖，大帆船可停泊；河川帶來大量泥沙堆積在出海口，潟湖漸漸淤淺、填平；海岸線向西推進。</li>
+    <li><b>現在：</b>大部分變成陸地，樓房林立；交通從牛車、船隻變成汽機車；只剩鯤鯓湖一小片潟湖。</li>
+    <li><b>因果鏈：</b>泥沙 → 堆積 → 陸地 → 生活空間。</li>
+    <li><b>自然 vs. 人為：</b>自然——河川泥沙淤積、海岸線西移；人為——填土開發、蓋房子、修道路。</li>
+    <li><b>出口票：</b>出海口（潟湖）、堆積、陸地、開發。</li>
+  </ul>
+</section>
+
+</main>
+<script>
+document.getElementById('printSheets').addEventListener('click',function(){document.body.classList.add('print-sheets');window.print();});
+document.getElementById('printAll').addEventListener('click',function(){document.body.classList.remove('print-sheets');window.print();});
+window.addEventListener('afterprint',function(){document.body.classList.remove('print-sheets');});
+</script>
+</body></html>

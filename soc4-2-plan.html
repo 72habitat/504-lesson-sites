@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4-2 大航海時期來臺的人們 課程活動</title>
+<meta name="description" content="社會單元四 4-2〈大航海時期來臺的人們〉三節課程活動設計與 A4 學習單（南一版五上）">
+<style>
+:root{--bg:#E8ECE3;--paper:#FBFCF9;--ink:#3F4A31;--green:#4F5C3D;--muted:#6E6458;--line:#D3DAC8;--soft:#EEF1E9;--accent:#798D5E;--warm:#B8873A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.75;font-size:16px}
+main{max-width:980px;margin:0 auto;padding:28px 16px 80px}
+h1,h2,h3,h4{line-height:1.4;margin:0}
+h1{font-size:30px}
+h2{font-size:23px;margin:0 0 12px}
+h3{font-size:18px;margin:18px 0 8px}
+p{margin:6px 0}
+a{color:var(--accent)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin:18px 0}
+.eyebrow{font-size:13px;letter-spacing:2px;color:var(--accent);font-weight:700}
+.tag{display:inline-block;background:var(--soft);color:var(--accent);border-radius:20px;padding:2px 11px;font-size:13px;margin:2px 4px 2px 0}
+.toolbar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;display:flex;gap:8px;flex-wrap:wrap}
+.btn{background:var(--green);color:#fff;border:0;border-radius:9px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;font-size:15px}
+.btn.secondary{background:var(--paper);color:var(--green);border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;margin:8px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+th{background:var(--soft);font-weight:700}
+.tbl-wrap{overflow-x:auto}
+.plan td:first-child{white-space:nowrap;width:64px;text-align:center;font-weight:700;color:var(--accent)}
+.plan td:nth-child(2){min-width:280px}
+.plan td:nth-child(3){min-width:170px;color:var(--muted)}
+.plan td:nth-child(4){min-width:150px;font-size:14px}
+.code{font-size:12.5px;color:var(--warm);display:block;margin-top:4px}
+.goal{border-left:4px solid var(--accent);padding:4px 0 4px 14px;margin:10px 0}
+.note{border-left:3px solid var(--warm);padding-left:12px;color:var(--muted);margin:8px 0}
+ul{margin:6px 0;padding-left:22px}
+.overview td:first-child{font-weight:700;white-space:nowrap}
+
+/* ---------- A4 學習單 ---------- */
+.sheet{background:#fff;color:#222;width:210mm;max-width:100%;min-height:297mm;margin:22px auto;padding:12mm 13mm;box-shadow:0 2px 10px rgba(0,0,0,.12);font-size:11.5pt;line-height:1.55}
+.sheet h2{font-size:17pt;margin:0;color:#222}
+.sheet h3{font-size:12.5pt;margin:9px 0 5px;padding:2px 8px;background:#EEF1E9;border-left:4px solid #4F5C3D;color:#222}
+.sheet table{margin:4px 0}
+.sheet th,.sheet td{border:1px solid #777;padding:4px 6px;font-size:10.5pt}
+.sheet th{background:#F1F3EE}
+.sheet .head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #333;padding-bottom:6px;margin-bottom:6px;gap:10px;flex-wrap:wrap}
+.sheet .who{font-size:10.5pt;white-space:nowrap}
+.sheet .sub{font-size:9.5pt;color:#555}
+.sheet .tip{font-size:9.5pt;color:#555}
+.fill{display:inline-block;border-bottom:1px solid #333;min-width:28mm}
+.fill.s{min-width:16mm}.fill.l{min-width:52mm}
+.ln{border-bottom:1px dashed #999;height:8mm}
+.box{border:1px solid #777;border-radius:6px;padding:5px 8px}
+.h12{height:12mm}.h16{height:16mm}.h20{height:20mm}.h24{height:24mm}
+.chain{display:grid;grid-template-columns:1fr 18px 1fr 18px 1fr 18px 1fr;align-items:center;gap:2px;margin:4px 0}
+.chain .box{min-height:22mm;font-size:9.5pt;color:#555}
+.arrow{text-align:center;font-weight:700}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chk{font-size:10.5pt}
+.ticket{border:2px dashed #555;border-radius:8px;padding:6px 10px;margin-top:6px}
+.self td{text-align:center}.self td:first-child{text-align:left}
+.page-tag{float:right;font-size:9pt;color:#777}
+.key td{font-size:10pt}
+
+@media print{
+  @page{size:A4;margin:0}
+  body{background:#fff}
+  main{max-width:none;padding:0}
+  .toolbar,.no-print{display:none!important}
+  .sheet{box-shadow:none;margin:0;width:210mm;height:297mm;min-height:0;overflow:hidden;page-break-after:always;break-after:page}
+  body.print-sheets .card{display:none}
+  body:not(.print-sheets) .card{break-inside:avoid-page;border:none;margin:0 12mm;padding:8mm 0}
+  body:not(.print-sheets) .card:first-of-type{padding-top:12mm}
+}
+@media (max-width:640px){.sheet{padding:6mm;font-size:10.5pt}.chain{grid-template-columns:1fr;}.chain .arrow{transform:rotate(90deg)}.cols2{grid-template-columns:1fr}}
+
+.tl{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:4px 0}
+.tl .box{min-height:20mm;font-size:9.5pt}
+.tl .yr{font-weight:700;font-size:10.5pt;border-bottom:1px solid #999;margin-bottom:2px}
+.gc td{height:34mm}
+</style></head>
+<body>
+<main>
+
+<div class="toolbar no-print">
+  <a class="btn secondary" href="index.html">← 回首頁</a>
+  <a class="btn secondary" href="#plan">課程活動</a>
+  <a class="btn secondary" href="#ws2">學習單二</a>
+  <a class="btn secondary" href="#ws3">學習單三</a>
+  <a class="btn secondary" href="#key">教師參考答案</a>
+  <button class="btn" id="printSheets">列印學習單（A4）</button>
+  <button class="btn secondary" id="printAll">列印全部</button>
+</div>
+
+<section class="card">
+  <div class="eyebrow">南一版五上｜社會第四單元 看見福爾摩沙</div>
+  <h1>4-2 大航海時期來臺的人們｜課程活動與學習單</h1>
+  <p><span class="tag">3 節（每節 40 分鐘）</span><span class="tag">學習單二（A4 正反面）＋學習單三（A4）</span><span class="tag">課本 p.74–79、習作 p.20–21</span></p>
+  <p class="note">依〈五上南一_與AI協作單元案例（第四單元）〉共備內容整理：第 1–2 節依目標 3（黃金圈、人物筆記方格表），第 3 節依目標 4「誰幫臺灣取名字？」。共備建議先讀 p.75 世界航線圖，再回到 p.74 人物故事，學生較容易掌握時代背景。頁碼請以手邊課本核對。</p>
+
+  <h3>本課核心問題</h3>
+  <p>大航海時期，不同勢力為什麼相繼來到臺灣？他們的競爭如何影響臺灣的歷史發展？</p>
+
+  <h3>對應領綱條目</h3>
+  <div class="tbl-wrap"><table class="overview">
+    <tr><td>核心素養</td><td>社-E-C3 了解自我文化，尊重與欣賞多元文化，關心本土及全球議題。</td></tr>
+    <tr><td>學習表現</td><td>1b-Ⅲ-3 解析特定人物、族群與事件在所處時間、空間脈絡中的位置與意義。<br>3b-Ⅲ-2 摘取及整理社會議題相關資料的重點，判讀其正確性及價值，並加以描述和解釋。</td></tr>
+    <tr><td>學習內容</td><td>Ab-Ⅲ-1 臺灣的地理位置、自然環境，與歷史文化的發展有關聯性。<br>Cb-Ⅲ-1 不同時期臺灣、世界的重要事件與人物，影響臺灣的歷史變遷。</td></tr>
+  </table></div>
+
+  <h3>任務導向學習目標</h3>
+  <div class="goal"><b>目標 3（第 1–2 節）</b>閱讀文本並檢視大航海時代亞洲航線圖，運用「黃金圈（Why-How-What）」分析荷蘭、西班牙與鄭氏政權進駐臺灣的動機與策略，閱讀課文用筆記方格表解析鄭芝龍、荷蘭長官與鄭成功等重要人物在大航海東亞經貿與反清脈絡中的位置與意義，進而理解其對臺灣歷史變遷的關鍵影響。<span class="code">社-E-C3、1b-Ⅲ-3、Cb-Ⅲ-1</span></div>
+  <div class="goal"><b>目標 4（第 3 節）</b>閱讀早期古地圖與航海記錄，運用筆記方格法摘取各國對臺灣命名（福爾摩沙、大灣、大員、高山國）的歷史背景，推論不同航海者命名背後所反映的地理印象與價值觀，並以句型鷹架說明臺灣因位居航路要道而受到外來勢力的關注。<span class="code">社-E-C3、3b-Ⅲ-2、Ab-Ⅲ-1、Cb-Ⅲ-1</span></div>
+
+  <h3>節次總覽</h3>
+  <div class="tbl-wrap"><table>
+    <tr><th>節次</th><th>主題</th><th>主要策略</th><th>學習單</th></tr>
+    <tr><td>第 1 節</td><td>誰看上了福爾摩沙？</td><td>亞洲航線圖判讀、黃金圈（六組三勢力）、分一得一、離堂句</td><td>學習單二 正面</td></tr>
+    <tr><td>第 2 節</td><td>改變臺灣的歷史人物</td><td>猜人物、人物筆記方格表（三人一組）、角色句型、歷史影響時間軸</td><td>學習單二 背面</td></tr>
+    <tr><td>第 3 節</td><td>誰幫臺灣取名字？</td><td>古地圖猜謎、名稱研究卡、筆記方格法、推論句、四層句型鷹架、出口票</td><td>學習單三</td></tr>
+  </table></div>
+</section>
+
+<section class="card" id="plan">
+  <div class="eyebrow">目標 3｜第 1 節</div>
+  <h2>第 1 節　誰看上了福爾摩沙？</h2>
+  <p>本節重點：運用 p.75 亞洲航線圖與 p.77–79 課文，理解不同勢力進駐臺灣的背景、動機及策略，用黃金圈比較異同。</p>
+  <p class="tag">準備：p.75 航線圖投影、黃金圈示意圖、學習單二</p>
+  <div class="tbl-wrap"><table class="plan">
+    <tr><th>時間</th><th>學習活動與操作</th><th>引導問題</th><th>評量與領綱</th></tr>
+    <tr><td>7′</td><td><b>大航海尋寶｜臺灣為什麼被注意到？</b><br>呈現 p.75 亞洲航線圖：「假如你是 400 年前的歐洲商人，想取得絲綢、瓷器、香料，你會走哪條航線？為什麼臺灣值得注意？」學生先獨立讀圖，再與同桌交流，找出兩項線索。<br>教師統整：地理位置＋貿易利益＋建立據點的需求 → 各方勢力關注臺灣。</td><td>歐洲人為什麼想到亞洲？<br>中國、日本、東南亞各有什麼吸引人的商品？<br>臺灣位在哪些貿易區域之間？</td><td>能指出臺灣與東亞貿易區域的地理關聯<span class="code">Ab-Ⅲ-1</span></td></tr>
+    <tr><td>18′</td><td><b>黃金圈解密｜三方勢力的來臺計畫</b><br>全班分六組，每兩組研究一種勢力，閱讀 p.77–79 填黃金圈。<br>3′ 教師示範荷蘭人的 WHY → 7′ 各組完成 → 5′ 派代表和研究其他勢力的同學交流 → 3′ 回原組補齊。</td><td>WHY：為什麼要來？（動機）<br>HOW：用什麼方法？（策略）<br>WHAT：實際做了什麼？（行動）</td><td>學習單任務一：正確區分 WHY、HOW、WHAT<span class="code">1b-Ⅲ-3、Cb-Ⅲ-1</span></td></tr>
+    <tr><td>10′</td><td><b>三方勢力比一比｜分一得一</b><br>回答兩個比較問題，並用「我認為……，因為課本提到……」說明推論。</td><td>三方來臺的目的有什麼共同點？<br>鄭成功的目的和荷蘭、西班牙有什麼不同？<br>如果臺灣不在重要航線附近，他們還會這麼重視臺灣嗎？</td><td>小組口頭比較<span class="code">1b-Ⅲ-3</span></td></tr>
+    <tr><td>5′</td><td><b>一句話總結</b><br>完成離堂句：「大航海時代，不同勢力因為＿＿而來臺灣，但他們採取的＿＿不完全相同，進而影響＿＿。」</td><td>—</td><td>離堂句<span class="code">Cb-Ⅲ-1</span></td></tr>
+  </table></div>
+</section>
+
+<section class="card">
+  <div class="eyebrow">目標 3｜第 2 節</div>
+  <h2>第 2 節　改變臺灣的歷史人物</h2>
+  <p>本節重點：從人物的時代背景、角色、行動及影響，解析鄭芝龍、荷蘭長官與鄭成功在臺灣歷史中的位置與意義。（教材：p.74 鄭芝龍、p.77–78 荷蘭在臺經營、p.79 鄭成功）</p>
+  <div class="tbl-wrap"><table class="plan">
+    <tr><th>時間</th><th>學習活動與操作</th><th>引導問題</th><th>評量與領綱</th></tr>
+    <tr><td>5′</td><td><b>猜人物暖身</b><br>A「我是海上商人，經營東亞貿易，也曾招募漢人來臺開墾。」（鄭芝龍）<br>B「我代表荷蘭在臺勢力，重視貿易據點，也負責治理與防禦。」（荷蘭長官）<br>C「我為了取得反清基地與穩定的糧食、財源，率軍來臺。」（鄭成功）</td><td>這三個人的身分、目的、時代背景相同嗎？</td><td>—</td></tr>
+    <tr><td>16′</td><td><b>歷史人物筆記方格表</b><br>三人一組，每人負責一位人物，完成四格筆記：①人物身分 ②時空背景 ③重要選擇 ④歷史影響，每格都要寫「我的證據」。</td><td>他是誰？扮演什麼角色？<br>他面臨什麼情勢？<br>他為什麼這樣做？<br>他的行動讓臺灣有什麼改變？</td><td>學習單任務二：能整理身分、背景、行動及影響<span class="code">1b-Ⅲ-3</span></td></tr>
+    <tr><td>12′</td><td><b>歷史人物面對面｜如果我是他……</b><br>以人物身分用句型分享，每人約 1 分鐘：「我是＿＿，當時＿＿，因此我選擇＿＿。這個行動對臺灣造成的影響是＿＿。」其餘組員各提出一個追問。</td><td>你為什麼認為他最重視貿易利益？<br>如果鄭成功沒有反清需求，他還會選擇臺灣嗎？<br>荷蘭人建立據點，對原本住在臺灣的人可能有什麼影響？</td><td>角色分享與追問<span class="code">1b-Ⅲ-3、Cb-Ⅲ-1</span></td></tr>
+    <tr><td>7′</td><td><b>歷史影響接力</b><br>以時間軸統整：17 世紀初海商經營貿易、招募漢人 → 1624 年起荷蘭人在大員經營 → 1662 年鄭成功驅逐荷蘭人。每人選一位人物寫一段歷史解釋。</td><td>評量重點不是選誰，而是能否用「時代背景＋人物行動＋歷史影響」說明</td><td>個人短答<span class="code">Cb-Ⅲ-1</span></td></tr>
+  </table></div>
+</section>
+
+<section class="card">
+  <div class="eyebrow">目標 4｜第 3 節</div>
+  <h2>第 3 節　誰幫臺灣取名字？</h2>
+  <p>核心問題：如果你是四百年前的航海者，經過臺灣時，你會怎麼稱呼這座島？為什麼？</p>
+  <p class="tag">準備：17 世紀古地圖 2–3 張、名稱卡（福爾摩沙、大灣、大員、高山國）、四張「歷史名稱研究卡」、學習單三</p>
+  <div class="tbl-wrap"><table class="plan">
+    <tr><th>時間</th><th>學習活動與操作</th><th>引導問題</th><th>評量與領綱</th></tr>
+    <tr><td>5′</td><td><b>引起動機｜臺灣有幾個名字？</b><br>展示早期歐洲古地圖（如 p.76 將臺灣誤畫成幾座島的地圖），出示四張名稱卡，請學生猜測。</td><td>這些名稱指的是同一個地方嗎？<br>為什麼不同的人會用不同名稱？</td><td>能提出一個關於名稱的探究問題<span class="code">3b-Ⅲ-2</span></td></tr>
+    <tr><td>12′</td><td><b>我是歷史地圖研究員</b><br>3′ 教師以「福爾摩沙」示範讀 p.76：誰？看到什麼？怎麼稱呼？<br>7′ 四組各領一張研究卡（福爾摩沙 p.76／大灣 p.76／大員 p.72、76／高山國 p.76）完成筆記方格。<br>2′ 提醒區分「史料明確記載」與「根據資料推論」。</td><td>如果航海者看到的是美麗山海，他會對臺灣有什麼印象？</td><td>學習單任務一：摘取兩項以上重點<span class="code">3b-Ⅲ-2</span></td></tr>
+    <tr><td>13′</td><td><b>名稱背後的秘密</b><br>各組分享，教師整理在黑板上；再請學生從自然環境、交通位置、經濟活動三個角度想像「當時的航海者會注意到什麼」，各組完成推論句。</td><td>大員成為貿易據點，可能和哪些地理條件有關？<br>為什麼不同人群對同一座島有不同認識？</td><td>學習單任務二：推論有根據，而非只憑想像<span class="code">3b-Ⅲ-2、Ab-Ⅲ-1</span></td></tr>
+    <tr><td>10′</td><td><b>臺灣為什麼受到關注？</b><br>看 p.75 航線圖，補充十五世紀起歐洲人找香料、絲綢、瓷器與銀。學生用四層句型完成個人解說，再寫出口票；教師抽 2 人分享。</td><td>經過臺灣時，你會想在這裡停留或建立據點嗎？為什麼？</td><td>學習單任務三、出口票<span class="code">Ab-Ⅲ-1、Cb-Ⅲ-1、社-E-C3</span></td></tr>
+  </table></div>
+</section>
+
+<section class="card">
+  <h2>評量判準</h2>
+  <div class="tbl-wrap"><table>
+    <tr><th>評量面向</th><th>表現良好</th><th>基本達成</th><th>需要協助</th></tr>
+    <tr><td>黃金圈分析</td><td>三方勢力的動機、策略及行動清楚正確</td><td>能整理主要動機與行動</td><td>混淆來臺目的與歷史事件</td></tr>
+    <tr><td>人物解析</td><td>能整合背景、行動及歷史影響</td><td>能說明人物及主要行動</td><td>只能記人名或年代</td></tr>
+    <tr><td>史料與推論</td><td>能區分史料明載、個人推論與線索不足</td><td>大致能區分，偶有混淆</td><td>常把推測當成史實</td></tr>
+    <tr><td>歷史解釋</td><td>能連結臺灣位置、大航海航路與貿易需求，說明受到關注的原因</td><td>能指出臺灣位於貿易航線並說明重要性</td><td>只提到位置或外來勢力，未說明關係</td></tr>
+    <tr><td>合作表達</td><td>能清楚表達、聆聽並回應同學</td><td>能參與分享</td><td>需要提示才參與</td></tr>
+  </table></div>
+</section>
+
+<section class="card">
+  <h2>教學提醒</h2>
+  <ul>
+    <li><b>黃金圈三層不要混：</b>荷蘭人「想建立貿易據點」是 WHY；「選擇大員、興建堡壘、經營貿易」是 HOW；「1624 年進駐大員、興建熱蘭遮堡」是 WHAT。</li>
+    <li><b>鄭芝龍 ≠ 鄭成功：</b>鄭芝龍是海商，招募漢人來臺開墾，但沒有正式治理臺灣；鄭成功和明清政權交替、反清需求及鄭氏政權建立有關。</li>
+    <li><b>鄭成功來臺不只「為了反清」：</b>課本 p.79 也提到需要穩定的糧食、物資、財源與海上貿易，政治、軍事、經濟因素都有。</li>
+    <li><b>「荷蘭長官」看職務：</b>以職務和統治角色分析，不要求記特定長官姓名，也不要把不同時期長官的作為歸給同一人。</li>
+    <li><b>臺灣原本就有人住：</b>分析外來勢力時，提醒他們的進駐也影響原住民族，為 4-3 族群互動留下問題。</li>
+    <li><b>名稱由來不要編：</b>課本沒有交代大灣、大員、高山國的確切語源，不可只憑字面（例如「灣」字）就斷定由來；能說「資料不足，暫不下結論」是好的史料判讀。</li>
+    <li><b>古地圖不等於現代地圖：</b>比例、方位、輪廓可能不準，反映的是當時的認識。</li>
+    <li><b>控制閱讀量：</b>第 1 節每組只研究一方勢力再交流補齊；第 2 節每人精讀一位人物。</li>
+  </ul>
+  <h3>教學資源</h3>
+  <ul>
+    <li><a href="https://education.digital.ntu.edu.tw/taiwanhistory/jcg01.html" target="_blank" rel="noopener">臺大「大航海時代與 17 世紀臺灣」</a>：航線、貿易與歷史背景</li>
+    <li><a href="https://reurl.cc/90eWOY" target="_blank" rel="noopener">國立臺灣歷史博物館「跨・1624：世界島臺灣」</a></li>
+    <li><a href="https://lgt.ntpc.edu.tw/TeachPlan_Detail_Upload.aspx?id=647" target="_blank" rel="noopener">新北市教育局「大航海時代的臺灣」</a>：五年級教案及動畫</li>
+    <li><a href="https://reurl.cc/Gg8aoG" target="_blank" rel="noopener">崴耑老師互動網頁〈1662 鄭荷風雲〉</a>、<a href="https://reurl.cc/6XoGEZ" target="_blank" rel="noopener">〈大航海時代在臺灣〉</a></li>
+  </ul>
+</section>
+
+<!-- ===================== 學習單二 正面 ===================== -->
+<div class="sheet" id="ws2">
+  <div class="head">
+    <div><div class="sub">社會 4-2 大航海時期來臺的人們｜學習單二（第 1 節）</div><h2>誰看上了福爾摩沙？</h2></div>
+    <div class="who">五年＿＿班　座號＿＿　姓名＿＿＿＿＿＿　第＿＿組</div>
+  </div>
+
+  <h3>暖身｜大航海尋寶（課本 p.75 航線圖）</h3>
+  <p>歐洲人到亞洲想取得：<span class="fill"></span>、<span class="fill"></span>、<span class="fill"></span>、<span class="fill"></span></p>
+  <p>我從地圖找到的線索：臺灣位在 <span class="fill"></span>、<span class="fill"></span>、<span class="fill"></span> 之間的航線上。</p>
+
+  <h3>任務一｜黃金圈：三方勢力的來臺計畫（課本 p.77–79）</h3>
+  <p class="chk">我們這組負責：□ 荷蘭人　□ 西班牙人　□ 鄭氏政權　（其他兩方聽同學分享後補齊）</p>
+  <table class="gc">
+    <tr><th style="width:13%">勢力</th><th>WHY 為什麼要來？<br><span class="tip">動機</span></th><th>HOW 用什麼方法？<br><span class="tip">策略</span></th><th>WHAT 實際做了什麼？<br><span class="tip">行動、年代、地點</span></th></tr>
+    <tr><td>荷蘭人</td><td></td><td></td><td></td></tr>
+    <tr><td>西班牙人</td><td></td><td></td><td></td></tr>
+    <tr><td>鄭氏政權</td><td></td><td></td><td></td></tr>
+  </table>
+
+  <h3>任務二｜三方勢力比一比</h3>
+  <p><b>共同點：</b>三方都看重臺灣的 <span class="fill l"></span><span class="fill"></span>。</p>
+  <p><b>不同點：</b>鄭成功除了 <span class="fill"></span>，還想 <span class="fill l"></span>。</p>
+  <p><b>推論：</b>如果臺灣不在重要的貿易航線附近，這些勢力還會這麼重視臺灣嗎？</p>
+  <p>我認為 <span class="fill l"></span>，因為課本提到 <span class="fill l"></span>。</p>
+
+  <div class="ticket">
+    <b>✂ 離堂句</b>
+    <p>大航海時代，不同勢力因為 <span class="fill l"></span> 而來臺灣，</p>
+    <p>但他們採取的 <span class="fill"></span> 不完全相同，進而影響 <span class="fill l"></span>。</p>
+  </div>
+  <span class="page-tag">學習單二・正面</span>
+</div>
+
+<!-- ===================== 學習單二 背面 ===================== -->
+<div class="sheet">
+  <div class="head">
+    <div><div class="sub">社會 4-2 大航海時期來臺的人們｜學習單二（第 2 節）</div><h2>改變臺灣的歷史人物</h2></div>
+    <div class="who">座號＿＿　姓名＿＿＿＿＿＿</div>
+  </div>
+
+  <h3>任務三｜歷史人物筆記方格表</h3>
+  <p class="chk">我負責的人物：□ 鄭芝龍（p.74）　□ 荷蘭長官（p.77–78、82）　□ 鄭成功（p.79）</p>
+  <div class="cols2">
+    <div class="box"><b>① 人物身分</b><span class="tip">　他是誰？扮演什麼角色？</span><div class="ln"></div><div class="ln"></div><p class="tip">我的證據（頁碼）：＿＿＿＿＿＿</p></div>
+    <div class="box"><b>② 時空背景</b><span class="tip">　他生活在什麼時代？面臨什麼情勢？</span><div class="ln"></div><div class="ln"></div><p class="tip">我的證據（頁碼）：＿＿＿＿＿＿</p></div>
+    <div class="box"><b>③ 重要選擇</b><span class="tip">　他為什麼這樣做？採取什麼行動？</span><div class="ln"></div><div class="ln"></div><p class="tip">我的證據（頁碼）：＿＿＿＿＿＿</p></div>
+    <div class="box"><b>④ 歷史影響</b><span class="tip">　他的行動讓臺灣有什麼改變？</span><div class="ln"></div><div class="ln"></div><p class="tip">我的證據（頁碼）：＿＿＿＿＿＿</p></div>
+  </div>
+
+  <h3>任務四｜如果我是他……（角色分享）</h3>
+  <div class="box">
+    <p>我是 <span class="fill"></span>，當時 <span class="fill l"></span>，</p>
+    <p>因此我選擇 <span class="fill l"></span>。</p>
+    <p>這個行動對臺灣造成的影響是 <span class="fill l"></span><span class="fill"></span>。</p>
+  </div>
+  <p><b>我聽組員分享後，提出的追問：</b><span class="fill l"></span><span class="fill l"></span></p>
+
+  <h3>任務五｜歷史影響接力：把人物放進時間軸</h3>
+  <table>
+    <tr><th style="width:24%">17 世紀初</th><th style="width:24%">1624 年起</th><th style="width:24%">1642 年</th><th>1662 年</th></tr>
+    <tr><td class="h24"><span class="tip">海商＿＿＿＿經營貿易、招募漢人開墾</span></td><td><span class="tip">荷蘭人在＿＿＿＿建立據點</span></td><td><span class="tip">荷蘭人趕走＿＿＿＿人</span></td><td><span class="tip">＿＿＿＿驅逐荷蘭人</span></td></tr>
+  </table>
+
+  <h3>我的歷史解釋</h3>
+  <p>我認為 <span class="fill"></span> 是大航海時代的重要人物，因為他在 <span class="fill l"></span> 的背景下，</p>
+  <p>採取 <span class="fill l"></span> 的行動，進而影響臺灣的 <span class="fill l"></span>。</p>
+
+  <h3>自我檢核</h3>
+  <table class="self">
+    <tr><th>我能……</th><th style="width:16%">做到了</th><th style="width:16%">還要加油</th></tr>
+    <tr><td>用黃金圈分清楚三方勢力的動機、方法和行動</td><td>□</td><td>□</td></tr>
+    <tr><td>用「背景＋行動＋影響」說明一位歷史人物</td><td>□</td><td>□</td></tr>
+  </table>
+  <span class="page-tag">學習單二・背面</span>
+</div>
+
+<!-- ===================== 學習單三 ===================== -->
+<div class="sheet" id="ws3">
+  <div class="head">
+    <div><div class="sub">社會 4-2 大航海時期來臺的人們｜學習單三（第 3 節）</div><h2>誰幫臺灣取名字？歷史地圖研究員任務紀錄</h2></div>
+    <div class="who">五年＿＿班　座號＿＿　姓名＿＿＿＿＿＿　第＿＿組</div>
+  </div>
+
+  <h3>任務一｜名稱解碼：筆記方格法（課本 p.72、76）</h3>
+  <p class="tip">「史料線索」寫課本明確寫的事；看不出來的，寫「資料不足」也是好答案。</p>
+  <table>
+    <tr><th style="width:15%">名稱</th><th style="width:22%">相關的人群</th><th>史料線索（課本怎麼說？）</th><th style="width:24%">可能反映的印象</th></tr>
+    <tr><td>福爾摩沙</td><td style="height:22mm"></td><td></td><td></td></tr>
+    <tr><td>大灣</td><td style="height:22mm"></td><td></td><td></td></tr>
+    <tr><td>大員</td><td style="height:22mm"></td><td></td><td></td></tr>
+    <tr><td>高山國</td><td style="height:22mm"></td><td></td><td></td></tr>
+  </table>
+
+  <h3>任務二｜推論名稱背後的印象</h3>
+  <p>我們研究的名稱是 <span class="fill"></span>。從史料中，我們發現 <span class="fill l"></span>。</p>
+  <p>我們推論當時的人們可能認為臺灣 <span class="fill l"></span>，</p>
+  <p>因為 <span class="fill l"></span>。這是 □ 史料明確記載　□ 根據資料推論</p>
+
+  <h3>任務三｜我是臺灣歷史小解說員（四層句型）</h3>
+  <div class="box">
+    <p>① 地理位置：臺灣位於 <span class="fill"></span> 與 <span class="fill"></span> 之間，具有 <span class="fill"></span> 的地理位置。</p>
+    <p>② 歷史背景：大航海時期，各國為了 <span class="fill l"></span>，開始尋找通往亞洲的航路。</p>
+    <p>③ 推論原因：因為臺灣位於 <span class="fill"></span>，所以 <span class="fill l"></span>。</p>
+    <p>④ 總結觀點：從不同國家對臺灣的命名，可以發現 <span class="fill l"></span>。</p>
+  </div>
+
+  <div class="ticket">
+    <b>✂ 出口票</b>
+    <p>1. 我今天認識的臺灣舊名稱是 <span class="fill"></span>。</p>
+    <p>2. 我認為臺灣受到外來勢力關注的原因是 <span class="fill l"></span>。</p>
+    <p>3. 如果我是當時的航海者，我會用 <span class="fill"></span> 稱呼臺灣，因為 <span class="fill l"></span>。</p>
+  </div>
+  <span class="page-tag">學習單三</span>
+</div>
+
+<!-- ===================== 教師參考答案 ===================== -->
+<section class="card" id="key">
+  <h2>教師參考答案（不需列印給學生）</h2>
+  <p class="note">以下為引導方向，請依課本實際內容調整；學生答案合理且有證據即可給分。</p>
+  <h3>學習單二 任務一（黃金圈）</h3>
+  <div class="tbl-wrap"><table class="key">
+    <tr><th>勢力</th><th>WHY</th><th>HOW</th><th>WHAT</th></tr>
+    <tr><td>荷蘭人</td><td>想建立與中國、日本貿易的據點，取得利益</td><td>先在巴達維亞設據點；占澎湖被明帝國驅逐後，改選大員，興建堡壘、經營貿易</td><td>1624 年到大員，興建熱蘭遮堡（今安平古堡）</td></tr>
+    <tr><td>西班牙人</td><td>擴展東亞貿易與勢力，和荷蘭競爭</td><td>從馬尼拉（菲律賓）向北，在臺灣北部設據點</td><td>1626 年到淡水、雞籠，建城堡、教堂；1642 年被荷蘭人趕走</td></tr>
+    <tr><td>鄭氏政權</td><td>明帝國被清推翻，需要反清基地、穩定糧食、物資與財源</td><td>渡海攻打荷蘭人據點，延續海上貿易</td><td>1662 年趕走荷蘭人，成為第一個在臺灣的漢人政權</td></tr>
+  </table></div>
+  <p>暖身：香料、絲綢、瓷器、銀；中國、日本、東南亞。任務二：共同點——貿易、資源與據點的價值；不同點——鄭成功還要建立反清基地（政治、軍事目的）。</p>
+  <h3>學習單二 任務三～五（人物）</h3>
+  <div class="tbl-wrap"><table class="key">
+    <tr><th>人物</th><th>身分與時代背景</th><th>重要行動</th><th>歷史意義</th></tr>
+    <tr><td>鄭芝龍</td><td>17 世紀福建海商，會葡萄牙語，接任李旦成為海上霸主</td><td>經營海上貿易、招募漢人來臺開墾、建立聚落</td><td>反映臺灣和東亞貿易網絡、漢人移入的關係；但沒有正式治理臺灣</td></tr>
+    <tr><td>荷蘭長官</td><td>荷蘭在臺統治及貿易的管理者</td><td>管理大員據點、推動貿易、召開地方會議等統治措施</td><td>外來勢力為經貿利益建立統治與管理制度</td></tr>
+    <tr><td>鄭成功</td><td>明清交替時期的軍事、政治領袖（國姓爺、延平郡王）</td><td>渡海攻臺、驅逐荷蘭人</td><td>臺灣統治勢力改變，建立鄭氏政權</td></tr>
+  </table></div>
+  <p>時間軸：鄭芝龍、大員、西班牙、鄭成功。</p>
+  <h3>學習單三</h3>
+  <div class="tbl-wrap"><table class="key">
+    <tr><th>名稱</th><th>人群</th><th>史料線索</th><th>可接受的推論</th></tr>
+    <tr><td>福爾摩沙</td><td>葡萄牙航海者</td><td>相傳 16 世紀航經臺灣海峽，讚嘆「美麗之島」；歐洲地圖沿用</td><td>對臺灣自然景觀的美好印象</td></tr>
+    <tr><td>大灣</td><td>中國沿海漁民</td><td>大航海時期前就有漁民來臺，臺灣曾被稱為「大灣」</td><td>資料不足，無法確定由來；不可只因「灣」字就斷定</td></tr>
+    <tr><td>大員</td><td>漢人、荷蘭人</td><td>大員即今臺南安平，逐漸成為對內、對外交易的貿易據點</td><td>和港口、交通、貿易活動的重要性有關</td></tr>
+    <tr><td>高山國</td><td>日本人</td><td>日本人與臺灣原住民族往來，稱臺灣為「高山國」</td><td>可能和接觸者的觀察有關，需更多史料確認</td></tr>
+  </table></div>
+  <p>四層句型示例：臺灣位於中國、日本與東南亞之間，具有海上交通要道的地理位置。大航海時期，各國為了尋找香料、絲綢等物品，開始尋找通往亞洲的航路。因為臺灣位於東亞貿易航線上，所以受到不同國家的航海者關注。從福爾摩沙、大員等名稱，可以看見不同人群對臺灣自然環境及貿易位置的認識。</p>
+</section>
+
+</main>
+<script>
+document.getElementById('printSheets').addEventListener('click',function(){document.body.classList.add('print-sheets');window.print();});
+document.getElementById('printAll').addEventListener('click',function(){document.body.classList.remove('print-sheets');window.print();});
+window.addEventListener('afterprint',function(){document.body.classList.remove('print-sheets');});
+</script>
+</body></html>
