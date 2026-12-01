@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4-3 大航海時期對臺的影響 課程活動</title>
+<meta name="description" content="社會單元四 4-3〈大航海時期對臺的影響〉三節課程活動設計與 A4 學習單（南一版五上）">
+<style>
+:root{--bg:#E8ECE3;--paper:#FBFCF9;--ink:#3F4A31;--green:#4F5C3D;--muted:#6E6458;--line:#D3DAC8;--soft:#EEF1E9;--accent:#798D5E;--warm:#B8873A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.75;font-size:16px}
+main{max-width:980px;margin:0 auto;padding:28px 16px 80px}
+h1,h2,h3,h4{line-height:1.4;margin:0}
+h1{font-size:30px}
+h2{font-size:23px;margin:0 0 12px}
+h3{font-size:18px;margin:18px 0 8px}
+p{margin:6px 0}
+a{color:var(--accent)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin:18px 0}
+.eyebrow{font-size:13px;letter-spacing:2px;color:var(--accent);font-weight:700}
+.tag{display:inline-block;background:var(--soft);color:var(--accent);border-radius:20px;padding:2px 11px;font-size:13px;margin:2px 4px 2px 0}
+.toolbar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;display:flex;gap:8px;flex-wrap:wrap}
+.btn{background:var(--green);color:#fff;border:0;border-radius:9px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;font-size:15px}
+.btn.secondary{background:var(--paper);color:var(--green);border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;margin:8px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+th{background:var(--soft);font-weight:700}
+.tbl-wrap{overflow-x:auto}
+.plan td:first-child{white-space:nowrap;width:64px;text-align:center;font-weight:700;color:var(--accent)}
+.plan td:nth-child(2){min-width:280px}
+.plan td:nth-child(3){min-width:170px;color:var(--muted)}
+.plan td:nth-child(4){min-width:150px;font-size:14px}
+.code{font-size:12.5px;color:var(--warm);display:block;margin-top:4px}
+.goal{border-left:4px solid var(--accent);padding:4px 0 4px 14px;margin:10px 0}
+.note{border-left:3px solid var(--warm);padding-left:12px;color:var(--muted);margin:8px 0}
+ul{margin:6px 0;padding-left:22px}
+.overview td:first-child{font-weight:700;white-space:nowrap}
+
+/* ---------- A4 學習單 ---------- */
+.sheet{background:#fff;color:#222;width:210mm;max-width:100%;min-height:297mm;margin:22px auto;padding:12mm 13mm;box-shadow:0 2px 10px rgba(0,0,0,.12);font-size:11.5pt;line-height:1.55}
+.sheet h2{font-size:17pt;margin:0;color:#222}
+.sheet h3{font-size:12.5pt;margin:9px 0 5px;padding:2px 8px;background:#EEF1E9;border-left:4px solid #4F5C3D;color:#222}
+.sheet table{margin:4px 0}
+.sheet th,.sheet td{border:1px solid #777;padding:4px 6px;font-size:10.5pt}
+.sheet th{background:#F1F3EE}
+.sheet .head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #333;padding-bottom:6px;margin-bottom:6px;gap:10px;flex-wrap:wrap}
+.sheet .who{font-size:10.5pt;white-space:nowrap}
+.sheet .sub{font-size:9.5pt;color:#555}
+.sheet .tip{font-size:9.5pt;color:#555}
+.fill{display:inline-block;border-bottom:1px solid #333;min-width:28mm}
+.fill.s{min-width:16mm}.fill.l{min-width:52mm}
+.ln{border-bottom:1px dashed #999;height:8mm}
+.box{border:1px solid #777;border-radius:6px;padding:5px 8px}
+.h12{height:12mm}.h16{height:16mm}.h20{height:20mm}.h24{height:24mm}
+.chain{display:grid;grid-template-columns:1fr 18px 1fr 18px 1fr 18px 1fr;align-items:center;gap:2px;margin:4px 0}
+.chain .box{min-height:22mm;font-size:9.5pt;color:#555}
+.arrow{text-align:center;font-weight:700}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chk{font-size:10.5pt}
+.ticket{border:2px dashed #555;border-radius:8px;padding:6px 10px;margin-top:6px}
+.self td{text-align:center}.self td:first-child{text-align:left}
+.page-tag{float:right;font-size:9pt;color:#777}
+.key td{font-size:10pt}
+
+@media print{
+  @page{size:A4;margin:0}
+  body{background:#fff}
+  main{max-width:none;padding:0}
+  .toolbar,.no-print{display:none!important}
+  .sheet{box-shadow:none;margin:0;width:210mm;height:297mm;min-height:0;overflow:hidden;page-break-after:always;break-after:page}
+  body.print-sheets .card{display:none}
+  body:not(.print-sheets) .card{break-inside:avoid-page;border:none;margin:0 12mm;padding:8mm 0}
+  body:not(.print-sheets) .card:first-of-type{padding-top:12mm}
+}
+@media (max-width:640px){.sheet{padding:6mm;font-size:10.5pt}.chain{grid-template-columns:1fr;}.chain .arrow{transform:rotate(90deg)}.cols2{grid-template-columns:1fr}}
+
+.tl{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:4px 0}
+.tl .box{min-height:20mm;font-size:9.5pt}
+.tl .yr{font-weight:700;font-size:10.5pt;border-bottom:1px solid #999;margin-bottom:2px}
+.gc td{height:34mm}
+</style></head>
+<body>
+<main>
+
+<div class="toolbar no-print">
+  <a class="btn secondary" href="index.html">← 回首頁</a>
+  <a class="btn secondary" href="#plan">課程活動</a>
+  <a class="btn secondary" href="#ws4">學習單四</a>
+  <a class="btn secondary" href="#ws5">學習單五</a>
+  <a class="btn secondary" href="#key">教師參考答案</a>
+  <button class="btn" id="printSheets">列印學習單（A4）</button>
+  <button class="btn secondary" id="printAll">列印全部</button>
+</div>
+
+<section class="card">
+  <div class="eyebrow">南一版五上｜社會第四單元 看見福爾摩沙</div>
+  <h1>4-3 大航海時期對臺的影響｜課程活動與學習單</h1>
+  <p><span class="tag">3 節（每節 40 分鐘）</span><span class="tag">學習單四（A4 正反面）＋學習單五（A4）</span><span class="tag">課本 p.80–89、習作 p.22–23</span></p>
+  <p class="note">依〈五上南一_與AI協作單元案例（第四單元）〉共備內容整理：第 1–2 節依目標 5（筆記方格表、4F 思考），第 3 節依目標 6「大航海時期的建築巡禮」。共備建議本課從「發生什麼事」提升到「為什麼發生」與「對不同群體造成哪些影響」。頁碼請以手邊課本核對。</p>
+
+  <h3>本課核心問題</h3>
+  <p>大航海時期的貿易與外來勢力經營，如何改變臺灣的經濟活動、族群關係及社會文化？當不同群體都想取得土地與資源時，誰獲得利益？誰又承受代價？</p>
+
+  <h3>對應領綱條目</h3>
+  <div class="tbl-wrap"><table class="overview">
+    <tr><td>核心素養</td><td>社-E-C3 了解自我文化，尊重與欣賞多元文化，關心本土及全球議題。</td></tr>
+    <tr><td>學習表現</td><td>1b-Ⅲ-2 理解各種事實或社會現象的關係，並歸納出其間的關係或規律性。<br>1b-Ⅲ-3 解析特定人物、族群與事件在所處時間、空間脈絡中的位置與意義。<br>2a-Ⅲ-1 關注社會、自然、人文環境與生活方式的互動關係。<br>2b-Ⅲ-1 體認人們對社會事物與環境有不同的認知、感受、意見與表現方式，並加以尊重。</td></tr>
+    <tr><td>學習內容</td><td>Bc-Ⅲ-1 族群或地區的文化特色，各有其產生的背景因素，因而形塑臺灣多元豐富的文化內涵。<br>Cb-Ⅲ-1 不同時期臺灣、世界的重要事件與人物，影響臺灣的歷史變遷。</td></tr>
+  </table></div>
+
+  <h3>任務導向學習目標</h3>
+  <div class="goal"><b>目標 5（第 1–2 節）</b>閱讀荷蘭與鄭氏統治下的農墾、貿易及族群互動文獻（如大肚王國征伐、郭懷一事件），用 4F 表格分析並體認原住民族與漢人移民在土地被占與制度重壓下的感受，建立尊重多元文化的價值態度；運用「筆記方格表」紀錄與比較荷蘭、西班牙與鄭氏統治作為的異同，解析不同政權的經營脈絡與制度在臺灣留下的多元文化。<span class="code">社-E-C3、1b-Ⅲ-3、2b-Ⅲ-1、Cb-Ⅲ-1、Bc-Ⅲ-1</span></div>
+  <div class="goal"><b>目標 6（第 3 節）</b>閱讀課文及圖說（建築遺址或文字圖像等資料），完成大航海時期各政權時間軸（p.88–89），發現不同政權的治臺政策與作為，形塑臺灣多元文化樣貌。<span class="code">社-E-C3、2a-Ⅲ-1、1b-Ⅲ-2、Bc-Ⅲ-1</span></div>
+
+  <h3>節次總覽</h3>
+  <div class="tbl-wrap"><table>
+    <tr><th>節次</th><th>主題</th><th>主要策略</th><th>學習單</th></tr>
+    <tr><td>第 1 節</td><td>政權經營大不同</td><td>歷史建築提問、小組閱讀、筆記方格表（三政權比較）、異同討論</td><td>學習單四 正面</td></tr>
+    <tr><td>第 2 節</td><td>站在歷史人物的角度思考</td><td>文本閱讀（大肚王國、郭懷一事件）、4F 思考表、情緒詞卡、多元文化行動</td><td>學習單四 背面</td></tr>
+    <tr><td>第 3 節</td><td>大航海時期的建築巡禮：歷史痕跡偵探</td><td>建築猜猜看、主題年表時間軸、功能詞庫、痕跡分類、發現句型</td><td>學習單五</td></tr>
+  </table></div>
+</section>
+
+<section class="card" id="plan">
+  <div class="eyebrow">目標 5｜第 1 節</div>
+  <h2>第 1 節　政權經營大不同</h2>
+  <p>本節重點：用筆記方格表比較荷蘭、西班牙與鄭氏政權在據點、目的、農墾經濟、文教與族群互動上的異同。</p>
+  <p class="tag">準備：熱蘭遮堡（安平古堡）、紅毛城、臺南孔廟照片；學習單四</p>
+  <div class="tbl-wrap"><table class="plan">
+    <tr><th>時間</th><th>學習活動與操作</th><th>引導問題</th><th>評量與領綱</th></tr>
+    <tr><td>5′</td><td><b>引起動機｜歷史建築觀察</b><br>展示安平古堡、紅毛城與臺南孔廟照片，請學生猜猜各和哪個勢力有關。</td><td>大航海時期有哪些勢力來臺？<br>他們來臺的目的和做法有什麼不同？</td><td>口頭診斷<span class="code">Cb-Ⅲ-1</span></td></tr>
+    <tr><td>25′</td><td><b>小組探究｜筆記方格表</b><br>四人一組閱讀 p.80–85，整理三個政權的：主要據點、主要目的、農墾與經濟作法、文教與族群互動。<br>可分工：一人一政權＋一人負責檢查證據頁碼，再合併成全組表格。</td><td>荷蘭人輸出什麼？轉賣什麼？<br>為什麼要招募漢人來臺？<br>西班牙人用什麼方式取得糧食和硫磺？<br>鄭氏政權為什麼要在軍隊駐紮的地方開墾？</td><td>學習單任務一：準確摘取三政權作為<span class="code">1b-Ⅲ-3、Cb-Ⅲ-1</span></td></tr>
+    <tr><td>10′</td><td><b>綜合梳理｜跨政權異同</b><br>討論 p.81「想一想」：荷蘭人與鄭氏政權開墾農田的理由有什麼不一樣？（荷蘭重蔗糖貿易獲利；鄭氏重軍民糧食）<br>小結：不同政權留下了城堡、地名與文教古蹟，豐富了臺灣多元的歷史資產。</td><td>今天的哪些地名和鄭氏軍隊開墾有關？（新營、左鎮、左營、前鎮）</td><td>學習單任務二<span class="code">1b-Ⅲ-3、Bc-Ⅲ-1</span></td></tr>
+  </table></div>
+</section>
+
+<section class="card">
+  <div class="eyebrow">目標 5｜第 2 節</div>
+  <h2>第 2 節　站在歷史人物的角度思考</h2>
+  <p>本節重點：閱讀「大肚王國」與「郭懷一事件」（p.81–83），用 4F 表格分析原住民族與漢人移民的處境與感受，建立尊重多元文化的態度。</p>
+  <p class="tag">準備：情緒詞卡（無奈、憤怒、恐懼、不安、絕望、不捨……）、學習單四背面</p>
+  <div class="tbl-wrap"><table class="plan">
+    <tr><th>時間</th><th>學習活動與操作</th><th>引導問題</th><th>評量與領綱</th></tr>
+    <tr><td>5′</td><td><b>情境導入</b><br>說明外來政權的開墾與徵稅，帶來土地被占與制度重壓，引出兩個事件。</td><td>上一節學到荷蘭人和鄭氏政權都需要大量土地，土地從哪裡來？</td><td>—</td></tr>
+    <tr><td>25′</td><td><b>文本閱讀與 4F 同理分析</b><br>文本 A（原住民族）：荷蘭人為掌握中部交通與資源攻打大肚王國，雙方結盟；鄭氏政權為軍糧多次派兵，占領土地糧食，族人傷亡、被迫遷往南投山區，大肚王國逐漸消失。<br>文本 B（漢人移民）：荷蘭人招募漢人開墾後加重徵稅，1652 年郭懷一率眾反抗，因武器懸殊約三、四千名漢人死亡，荷蘭人事後建普羅民遮堡加強防備。<br>小組完成 4F：Fact 事實 → Feeling 感受 → Finding 發現 → Future 未來。</td><td>如果你是失去獵場的大肚王國族人，你會有什麼感覺？<br>如果你是被加稅的漢人開墾者呢？<br>這兩件事有什麼共同的原因？</td><td>學習單任務三：能區分事實與感受，提出具體態度<span class="code">2b-Ⅲ-1、1b-Ⅲ-3</span></td></tr>
+    <tr><td>10′</td><td><b>成果分享與多元文化總結</b><br>2–3 組分享 Feeling 與 Future。教師總結：臺灣的多元文化不只是建築與風俗，也包含不同族群在歷史中的生存記憶。學生完成「我的多元文化行動」。</td><td>今天的臺灣有不同族群與文化，我可以怎麼尊重、理解或保護它們？</td><td>學習單任務四<span class="code">社-E-C3、Bc-Ⅲ-1</span></td></tr>
+  </table></div>
+</section>
+
+<section class="card">
+  <div class="eyebrow">目標 6｜第 3 節</div>
+  <h2>第 3 節　大航海時期的建築巡禮：歷史痕跡偵探</h2>
+  <p>本節重點：從「留下來的痕跡」發現文化的多元（和第 1 節的政策比較做區隔）。</p>
+  <div class="tbl-wrap"><table class="plan">
+    <tr><th>時間</th><th>學習活動與操作</th><th>引導問題</th><th>評量與領綱</th></tr>
+    <tr><td>5′</td><td><b>這是誰蓋的？</b><br>依序出示聖薩爾瓦多城模型（p.88）、赤崁樓（p.89）、熱蘭遮堡外牆（p.86）、全臺首學（p.84），猜猜是哪個政權留下的。</td><td>p.86 任務解鎖：如何從臺灣現今的樣貌中，看見大航海時期的歷史？</td><td>—</td></tr>
+    <tr><td>15′</td><td><b>建築巡禮時間軸</b><br>兩人一組讀 p.88–89 主題年表，依 1620、1640、1650、1660 年代填寫政權與建築，再從功能詞庫（貿易據點、防禦、傳教、統治管理、教育、開墾生活）選出可能功能。全班核對，發現同一座城換了政權就換了名字。</td><td>p.89 想一想：這些建築可能分別具備什麼功能？</td><td>學習單任務一：至少 6 格正確<span class="code">1b-Ⅲ-2</span></td></tr>
+    <tr><td>8′</td><td><b>穿越時空找痕跡</b><br>讀 p.86 四種痕跡：地名（三貂角）、建築物（熱蘭遮堡外牆）、水利設施（荷蘭人開鑿的水井）、文字圖像（《東西印度驚奇旅行記》），判斷各是誰留下；分享生活中看過的大航海時期痕跡。</td><td>為什麼歐洲勢力留下的建築不多，文字紀錄卻很多？</td><td>學習單任務二<span class="code">2a-Ⅲ-1</span></td></tr>
+    <tr><td>12′</td><td><b>我的發現</b><br>用句型說出發現，邀 2–3 人分享。挑戰題（p.84）：明明是荷蘭和西班牙人先來，為什麼後來是漢人文化影響較多？（鄭氏政權統治二十多年、建孔廟、設學校、推展文教）<br>收尾回到單元核心問題「國際貿易如何改變臺灣？」，預告探究實作（p.87）。</td><td>政權 → 作為 → 今日痕跡 → 多元文化</td><td>學習單任務三<span class="code">Bc-Ⅲ-1、社-E-C3</span></td></tr>
+  </table></div>
+</section>
+
+<section class="card">
+  <h2>評量判準</h2>
+  <div class="tbl-wrap"><table>
+    <tr><th>評量面向</th><th>達成表現</th><th>證據來源</th><th>領綱</th></tr>
+    <tr><td>政權比較</td><td>能準確摘取三政權的據點、目的與作為，說出荷蘭與鄭氏開墾理由的不同。</td><td>學習單四 任務一、二</td><td>1b-Ⅲ-3、Cb-Ⅲ-1</td></tr>
+    <tr><td>同理不同族群</td><td>能區分歷史事實與當事人感受，並說出事件背後的共同問題。</td><td>學習單四 任務三（4F）</td><td>2b-Ⅲ-1</td></tr>
+    <tr><td>多元文化態度</td><td>能提出具體、可做到的尊重或理解多元文化的行動。</td><td>學習單四 任務四</td><td>社-E-C3、Bc-Ⅲ-1</td></tr>
+    <tr><td>時間軸與功能</td><td>能依年代正確填出政權和建築（至少 6 格），並依線索選出合理功能。</td><td>學習單五 任務一</td><td>1b-Ⅲ-2、2a-Ⅲ-1</td></tr>
+    <tr><td>發現句型</td><td>能完整寫出「政權 → 作為 → 今日痕跡 → 多元文化」的關係，並舉一個生活中的痕跡。</td><td>學習單五 任務二、三</td><td>Bc-Ⅲ-1、2a-Ⅲ-1</td></tr>
+  </table></div>
+</section>
+
+<section class="card">
+  <h2>教學提醒</h2>
+  <ul>
+    <li><b>4F 的感受給鷹架：</b>提供情緒詞卡與引導問題，學生較能從當事人角度寫感受。</li>
+    <li><b>避免英雄 vs. 壞人：</b>理解各政權的背景動機（如鄭氏迫於軍糧壓力），同時正視原住民族被迫遷移、漢人移民受重稅壓迫的事實。</li>
+    <li><b>注意學生情緒：</b>事件涉及傷亡，討論時留意學生反應，並把重點帶到「現在怎麼珍惜人權與多元文化」。</li>
+    <li><b>和目標 5 區隔：</b>第 3 節從「留下來的痕跡」看多元，不重複比較政策。</li>
+    <li><b>年表是「年代」：</b>1620 年代同時包含荷蘭人來臺（1624）和西班牙人來臺（1626），可對照 p.79 時間軸。1650 年代的普羅民遮堡是郭懷一事件後興建，可接回第 2 節。</li>
+    <li><b>史料要分清楚：</b>p.88 聖薩爾瓦多城是依圖文資料重製的模型；赤崁樓建在普羅民遮堡基座上，經過多次改建；p.84 部落學校圖是示意圖。</li>
+    <li><b>課本用語：</b>課本寫「熱蘭遮堡、普羅民遮堡」，學習單照課本用「堡」。「熱蘭遮堡改名安平鎮、普羅民遮堡改名承天府」是共備文件的補充，課本未提到。</li>
+  </ul>
+  <h3>教學資源</h3>
+  <ul>
+    <li><a href="https://reurl.cc/MWp2bp" target="_blank" rel="noopener">國立臺灣歷史博物館「大航海時代的美麗與哀愁」</a>：多元觀點、歷史資料</li>
+    <li><a href="https://reurl.cc/90eWOY" target="_blank" rel="noopener">國立臺灣歷史博物館「跨・1624：世界島臺灣」</a>：貿易與族群互動</li>
+    <li><a href="https://www.tn-confucius.org.tw/" target="_blank" rel="noopener">臺南孔廟</a>：鄭氏政權與文教制度</li>
+    <li><a href="https://www.tshs.ntpc.gov.tw/xmdoc/cont?sid=0P057330960178283282&amp;xsmsid=0G245657616718137468" target="_blank" rel="noopener">淡水古蹟博物館「紅毛城園區偵探筆記」</a>：古蹟探究、歷史證據</li>
+  </ul>
+</section>
+
+<!-- ===================== 學習單四 正面 ===================== -->
+<div class="sheet" id="ws4">
+  <div class="head">
+    <div><div class="sub">社會 4-3 大航海時期對臺的影響｜學習單四（第 1 節）</div><h2>政權經營大不同</h2></div>
+    <div class="who">五年＿＿班　座號＿＿　姓名＿＿＿＿＿＿　第＿＿組</div>
+  </div>
+
+  <h3>暖身｜這些建築和誰有關？</h3>
+  <p>安平古堡：<span class="fill"></span>　紅毛城：<span class="fill"></span>　臺南孔廟：<span class="fill"></span></p>
+
+  <h3>任務一｜筆記方格表：三個政權怎麼經營臺灣？（課本 p.80–85）</h3>
+  <table>
+    <tr><th style="width:16%">比較項目</th><th style="width:28%">荷蘭人</th><th style="width:28%">西班牙人</th><th>鄭氏政權</th></tr>
+    <tr><td>主要據點</td><td class="h16"></td><td></td><td></td></tr>
+    <tr><td>主要目的</td><td style="height:22mm"></td><td></td><td></td></tr>
+    <tr><td>農墾與<br>經濟作法</td><td style="height:30mm"></td><td></td><td></td></tr>
+    <tr><td>文教與<br>族群互動</td><td style="height:30mm"></td><td></td><td></td></tr>
+    <tr><td>證據頁碼</td><td class="h12"></td><td></td><td></td></tr>
+  </table>
+  <p class="tip">提示詞庫：大員、淡水、雞籠、蔗糖、鹿皮、轉賣、招募漢人、耕牛、稻米、豌豆、徵稅、硫磺、糧食、天主教、基督教、羅馬字母、地方會議、權杖、反清、軍隊開墾、孔廟、學校、考試制度</p>
+
+  <h3>任務二｜想一想：開墾農田的理由一樣嗎？（課本 p.81）</h3>
+  <table>
+    <tr><th style="width:50%">荷蘭人開墾的理由</th><th>鄭氏政權開墾的理由</th></tr>
+    <tr><td style="height:22mm"></td><td></td></tr>
+  </table>
+  <p>今天臺南的 <span class="fill"></span>、高雄的 <span class="fill"></span> 等地名，和鄭氏軍隊開墾有關。</p>
+  <p><b>我的發現：</b>不同政權來臺的目的不同，所以 <span class="fill l"></span><span class="fill l"></span>。</p>
+  <span class="page-tag">學習單四・正面</span>
+</div>
+
+<!-- ===================== 學習單四 背面 ===================== -->
+<div class="sheet">
+  <div class="head">
+    <div><div class="sub">社會 4-3 大航海時期對臺的影響｜學習單四（第 2 節）</div><h2>站在歷史人物的角度思考</h2></div>
+    <div class="who">座號＿＿　姓名＿＿＿＿＿＿</div>
+  </div>
+
+  <h3>任務三｜4F 思考：大肚王國與郭懷一事件（課本 p.81–83）</h3>
+  <table>
+    <tr><th style="width:19%">4F 思考</th><th style="width:40.5%">大肚王國<br><span class="tip">（原住民族的處境）</span></th><th>郭懷一事件<br><span class="tip">（漢人移民的處境）</span></th></tr>
+    <tr><td><b>Fact 事實</b><br><span class="tip">發生了什麼事？誰做了什麼？</span></td><td style="height:30mm"></td><td></td></tr>
+    <tr><td><b>Feeling 感受</b><br><span class="tip">當事人可能有什麼感覺？</span></td><td style="height:26mm"><span class="tip">我想他們可能感到……</span></td><td><span class="tip">我想他們可能感到……</span></td></tr>
+    <tr><td><b>Finding 發現</b><br><span class="tip">這件事讓我們發現什麼問題？</span></td><td style="height:26mm"></td><td></td></tr>
+    <tr><td><b>Future 未來</b><br><span class="tip">現在的我們可以抱持什麼態度？</span></td><td style="height:26mm"></td><td></td></tr>
+  </table>
+  <p class="tip">情緒詞卡：無奈、憤怒、恐懼、不安、絕望、不捨、委屈、不公平</p>
+
+  <h3>比一比：兩個事件有什麼共同的原因？</h3>
+  <p>兩個事件都是因為 <span class="fill l"></span>，讓 <span class="fill"></span> 的生活受到很大的影響。</p>
+
+  <h3>任務四｜我的多元文化行動</h3>
+  <p>今天的臺灣有不同的族群和文化，我可以 <span class="fill l"></span><span class="fill l"></span>，</p>
+  <p>因為 <span class="fill l"></span><span class="fill l"></span>。</p>
+
+  <h3>自我檢核</h3>
+  <table class="self">
+    <tr><th>我能……</th><th style="width:16%">做到了</th><th style="width:16%">還要加油</th></tr>
+    <tr><td>比較荷蘭、西班牙、鄭氏政權的作為，說出開墾理由的不同</td><td>□</td><td>□</td></tr>
+    <tr><td>分清楚「發生了什麼事」和「當事人的感受」</td><td>□</td><td>□</td></tr>
+    <tr><td>說出一個尊重多元文化的具體做法</td><td>□</td><td>□</td></tr>
+  </table>
+  <span class="page-tag">學習單四・背面</span>
+</div>
+
+<!-- ===================== 學習單五 ===================== -->
+<div class="sheet" id="ws5">
+  <div class="head">
+    <div><div class="sub">社會 4-3 大航海時期對臺的影響｜學習單五（第 3 節）</div><h2>大航海時期的建築巡禮：歷史痕跡偵探</h2></div>
+    <div class="who">五年＿＿班　座號＿＿　姓名＿＿＿＿＿＿</div>
+  </div>
+
+  <h3>任務一｜建築巡禮時間軸（課本 p.88–89）</h3>
+  <p class="tip">功能詞庫：貿易據點　防禦　傳教　統治管理　教育　開墾生活（可複選）</p>
+  <table>
+    <tr><th style="width:13%">年代</th><th style="width:15%">哪個政權</th><th>建築或作為</th><th style="width:20%">可能功能</th></tr>
+    <tr><td>1620 年代</td><td>荷蘭人</td><td>來到大員（今臺南安平），興建＿＿＿＿＿堡，也設教堂傳教</td><td></td></tr>
+    <tr><td>1620 年代</td><td>＿＿＿人</td><td>來到淡水、雞籠，興建聖薩爾瓦多城，也設教堂傳教</td><td></td></tr>
+    <tr><td>1620 年代</td><td>鄭芝龍等海商</td><td>招募漢人來臺開墾，建立漢人＿＿＿＿</td><td></td></tr>
+    <tr><td>1640 年代</td><td>＿＿＿人</td><td>把西班牙人趕出臺灣，在附近山坡建城堡，就是今日的淡水＿＿＿＿</td><td></td></tr>
+    <tr><td>1650 年代</td><td>荷蘭人</td><td>＿＿＿＿＿事件後，興建普羅民遮堡（今＿＿＿＿），加強防備</td><td></td></tr>
+    <tr><td>1660 年代</td><td>鄭氏政權</td><td>趕走荷蘭人，熱蘭遮堡改名＿＿＿＿，普羅民遮堡改名＿＿＿＿</td><td></td></tr>
+    <tr><td>1660 年代</td><td>鄭氏政權</td><td>推展文教，在臺南興建全臺第一座＿＿＿＿</td><td></td></tr>
+  </table>
+  <p>我發現：同一座城換了政權就換了名字，這表示 <span class="fill l"></span><span class="fill"></span>。</p>
+
+  <h3>任務二｜穿越時空找痕跡（課本 p.86）</h3>
+  <table>
+    <tr><th style="width:16%">痕跡種類</th><th>課本裡的例子</th><th style="width:26%">哪個政權留下的？</th></tr>
+    <tr><td>地名</td><td>三貂角（由西班牙語 SANTIAGO 轉譯而來）</td><td></td></tr>
+    <tr><td>建築物</td><td>熱蘭遮堡外牆（今安平古堡園區）</td><td></td></tr>
+    <tr><td>水利設施</td><td>水井（今嘉義市蘭井街）</td><td></td></tr>
+    <tr><td>文字圖像</td><td>《東西印度驚奇旅行記》的手繪圖</td><td></td></tr>
+  </table>
+  <p>我在生活中看過或聽過的大航海時期痕跡：<span class="fill l"></span><span class="fill"></span></p>
+
+  <h3>任務三｜我的發現</h3>
+  <div class="box">
+    <p>我發現 <span class="fill"></span>（政權）為了 <span class="fill"></span>（目的），在臺灣 <span class="fill l"></span>（建築或作為），</p>
+    <p>留下了 <span class="fill l"></span>（今日的痕跡），讓臺灣的文化變得 <span class="fill l"></span>。</p>
+  </div>
+  <p><b>★挑戰題（p.84）：</b>明明是荷蘭人和西班牙人先來到臺灣，為什麼後來是漢人文化的影響比較多呢？</p>
+  <div class="ln"></div><div class="ln"></div>
+  <p class="chk" style="margin-top:6px">自我檢核：□ 我能完成時間軸　□ 我能說出建築的功能　□ 我能用句型說出我的發現</p>
+  <span class="page-tag">學習單五</span>
+</div>
+
+<!-- ===================== 教師參考答案 ===================== -->
+<section class="card" id="key">
+  <h2>教師參考答案（不需列印給學生）</h2>
+  <p class="note">以下為引導方向，請依課本實際內容調整；學生答案合理且有證據即可給分。</p>
+  <h3>學習單四 任務一（筆記方格表）</h3>
+  <div class="tbl-wrap"><table class="key">
+    <tr><th>項目</th><th>荷蘭人</th><th>西班牙人</th><th>鄭氏政權</th></tr>
+    <tr><td>據點</td><td>臺灣南部，大員（熱蘭遮堡）、赤崁（普羅民遮堡）</td><td>臺灣北部，淡水、雞籠，拓展到宜蘭</td><td>臺南一帶，開墾範圍擴及中南部</td></tr>
+    <tr><td>目的</td><td>建立貿易據點，獲取商業利益</td><td>貿易據點、與荷蘭競爭、傳播天主教</td><td>反清基地、解決軍民糧食、維持貿易財源</td></tr>
+    <tr><td>農墾經濟</td><td>輸出蔗糖、鹿皮，轉賣瓷器、絲綢、銀、香料；招募漢人種甘蔗、稻米，引進耕牛、豌豆；向漢人徵稅</td><td>與漢人、原住民族交易，取得糧食、硫磺</td><td>軍隊駐紮處開墾（新營、左鎮、左營、前鎮）；持續海上貿易</td></tr>
+    <tr><td>文教族群</td><td>設教堂、學校傳基督教，用羅馬字母拼寫原住民族語言；召開地方會議、頒授權杖；武力、傳教、結盟</td><td>在北部傳播天主教</td><td>鄭經時陳永華建議建孔廟、設學校、考試制度；派兵進入原住民族生活範圍</td></tr>
+  </table></div>
+  <p>暖身：荷蘭人、荷蘭人（西班牙人原據點附近）、鄭氏政權。任務二：荷蘭——國際糖需求大，發展蔗糖貿易賺錢；鄭氏——解決軍民糧食不足。地名：新營（左鎮）、左營（前鎮）。</p>
+  <h3>學習單四 任務三（4F）</h3>
+  <div class="tbl-wrap"><table class="key">
+    <tr><th>4F</th><th>大肚王國</th><th>郭懷一事件</th></tr>
+    <tr><td>Fact</td><td>荷蘭人為掌握中部交通與資源攻打大肚王國，雙方簽約結盟；鄭氏政權多次攻打，占領土地與糧食，族人傷亡、被迫遷往南投山區，大肚王國逐漸消失</td><td>荷蘭人向開墾的漢人徵稅，1652 年郭懷一率眾反抗，因武器懸殊約三、四千名漢人死亡；荷蘭人建普羅民遮堡加強防備</td></tr>
+    <tr><td>Feeling</td><td>失去家園、土地的悲傷；面對強大武力的恐懼、無奈</td><td>生活過不下去的憤怒；覺得不公平、絕望</td></tr>
+    <tr><td>Finding</td><td>權力不平等、搶奪資源，會讓弱勢族群失去生存空間和文化</td><td>統治者只顧利益、加重負擔，會引發衝突與悲劇</td></tr>
+    <tr><td>Future</td><td>尊重原住民族的土地與文化，了解歷史傷痕</td><td>重視人權，遇到不同意見時理性溝通、同理不同立場</td></tr>
+  </table></div>
+  <p>共同原因：外來政權為了取得土地、資源與利益，讓原住民族、漢人移民的生活受到很大影響。</p>
+  <h3>學習單五</h3>
+  <ul>
+    <li><b>任務一：</b>熱蘭遮、西班牙、聚落、荷蘭、紅毛城、郭懷一、赤崁樓、安平鎮、承天府、孔廟（後兩個改名為共備補充，課本未提）。功能參考：熱蘭遮堡——貿易據點、防禦、統治管理；聖薩爾瓦多城——防禦、傳教；漢人聚落——開墾生活；紅毛城——防禦；普羅民遮堡——防禦、統治管理；孔廟——教育。</li>
+    <li><b>任務二：</b>西班牙、荷蘭、荷蘭、荷蘭。</li>
+    <li><b>挑戰題：</b>鄭氏政權統治二十多年，建立中央與地方官制，興建孔廟、設學校、考試制度，推展漢人文化教育，為漢人制度與文化打下基礎；歐洲勢力留下的建築與文物有限。</li>
+  </ul>
+</section>
+
+</main>
+<script>
+document.getElementById('printSheets').addEventListener('click',function(){document.body.classList.add('print-sheets');window.print();});
+document.getElementById('printAll').addEventListener('click',function(){document.body.classList.remove('print-sheets');window.print();});
+window.addEventListener('afterprint',function(){document.body.classList.remove('print-sheets');});
+</script>
+</body></html>
