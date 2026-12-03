@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>單元三 探究實作｜家鄉物產守護計畫｜大屏互動</title>
+<style>
+:root{--main:#1d3557;--soft:#dbe7f5;--ink:#1d2433;--ok:#1f9d55;--bad:#d64545;--card:#ffffff;--bg:#f4f1ea;}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{width:100vw;height:100vh;overflow:hidden;background:var(--bg);color:var(--ink);
+  font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC","Heiti TC",sans-serif}
+button{font-family:inherit;cursor:pointer;border:none}
+#app{position:fixed;inset:0;display:flex;flex-direction:column}
+/* top bar */
+.top{height:11vh;min-height:60px;display:flex;align-items:center;gap:1.2vw;padding:0 1.6vw;background:var(--main);color:#fff}
+.top h1{font-size:clamp(18px,2.6vh + 0.6vw,40px);font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.top .stage-tag{font-size:clamp(14px,1.9vh + .3vw,26px);background:rgba(255,255,255,.22);padding:.6vh 1.1vw;border-radius:99px;white-space:nowrap}
+.tb{font-size:clamp(15px,2.3vh + .4vw,34px);font-weight:700;background:#fff;color:var(--main);padding:1.1vh 1.2vw;border-radius:1.2vh;min-width:6vw;white-space:nowrap}
+.tb.on{background:#ffe066;color:#5a4300}
+.tb:disabled{opacity:.4}
+.tb.icon{min-width:auto;padding:1.1vh 1vw}
+/* progress */
+.prog{height:1.4vh;background:rgba(0,0,0,.08)}
+.prog i{display:block;height:100%;background:#ffb703;width:0;transition:width .4s}
+/* main */
+.main{flex:1;position:relative;padding:2.6vh 3vw 3vh;display:flex;flex-direction:column;min-height:0}
+.screen{flex:1;display:flex;flex-direction:column;min-height:0;animation:fade .35s}
+@keyframes fade{from{opacity:0;transform:translateY(1.5vh)}to{opacity:1;transform:none}}
+.q-head{display:flex;align-items:flex-start;gap:1.4vw;margin-bottom:2.2vh}
+.q-no{flex:none;font-size:clamp(18px,3vh + .5vw,46px);font-weight:900;color:#fff;background:var(--main);border-radius:1.6vh;padding:.8vh 1.2vw}
+.q-text{font-size:clamp(22px,3.6vh + .8vw,58px);font-weight:800;line-height:1.35}
+.q-type{display:inline-block;font-size:.5em;background:var(--soft);color:var(--main);border-radius:99px;padding:.2em .7em;margin-left:.4em;vertical-align:middle}
+/* option grid */
+.grid{flex:1;display:grid;gap:2vh 1.6vw;min-height:0}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.opt{background:var(--card);border:.5vh solid #d9d4c7;border-radius:2.2vh;font-size:clamp(20px,3.1vh + .7vw,50px);font-weight:700;
+  display:flex;align-items:center;justify-content:center;text-align:center;padding:1.5vh 1.4vw;line-height:1.3;box-shadow:0 .7vh 0 #d9d4c7;transition:transform .12s}
+.opt:active{transform:translateY(.5vh);box-shadow:0 .2vh 0 #d9d4c7}
+.opt .k{flex:none;width:2em;height:2em;border-radius:50%;background:var(--soft);color:var(--main);display:inline-flex;align-items:center;justify-content:center;margin-right:.6em;font-size:.75em}
+.opt.ok{border-color:var(--ok);background:#e3f6ea;box-shadow:0 .7vh 0 var(--ok)}
+.opt.bad{border-color:var(--bad);background:#fde8e8;box-shadow:0 .7vh 0 var(--bad);animation:shake .4s}
+.opt.sel{border-color:var(--main);background:var(--soft);box-shadow:0 .7vh 0 var(--main)}
+.opt.done{opacity:.35;pointer-events:none}
+@keyframes shake{20%,60%{transform:translateX(-1vw)}40%,80%{transform:translateX(1vw)}}
+/* order */
+.slots{display:flex;gap:1vw;margin-bottom:2vh;min-height:13vh}
+.slot{flex:1;border:.4vh dashed #b9b2a2;border-radius:2vh;display:flex;align-items:center;justify-content:center;text-align:center;
+  font-size:clamp(16px,2.4vh + .5vw,38px);font-weight:700;padding:1vh .6vw;color:#9a927f;background:rgba(255,255,255,.5)}
+.slot.fill{border-style:solid;border-color:var(--ok);color:var(--ink);background:#e3f6ea}
+.slot b{color:var(--main);margin-right:.3em}
+/* match / sort */
+.cols{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:2.4vw;min-height:0}
+.col{display:flex;flex-direction:column;gap:1.6vh;min-height:0}
+.col .opt{flex:1}
+.buckets{display:grid;gap:1.6vw;margin-top:2vh;height:20vh}
+.bucket{border-radius:2.2vh;background:var(--main);color:#fff;font-size:clamp(20px,3.2vh + .6vw,50px);font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6vh;padding:1vh}
+.bucket small{font-size:.5em;font-weight:600;opacity:.95;text-align:center;line-height:1.3}
+.bucket:nth-child(2){background:#3d5a80}.bucket:nth-child(3){background:#8d5a97}
+/* intro cards */
+.intro-grid{flex:1;display:grid;gap:2vw;min-height:0;margin-bottom:11vh}
+.flip{perspective:1600px;min-height:0}
+.flip-in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.flip.open .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:2.6vh;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2.4vh 1.6vw;text-align:center}
+.front{background:var(--main);color:#fff;box-shadow:0 1vh 0 rgba(0,0,0,.18)}
+.front .em{font-size:clamp(40px,11vh,140px);line-height:1}
+.front h3{font-size:clamp(22px,4vh + .6vw,62px);margin-top:2vh;font-weight:900}
+.front p{font-size:clamp(14px,2.2vh + .3vw,32px);margin-top:1.4vh;opacity:.9}
+.back{background:#fff;transform:rotateY(180deg);border:.6vh solid var(--main);font-size:clamp(18px,2.9vh + .55vw,46px);font-weight:700;line-height:1.5}
+.back b{color:var(--main)}
+/* title & summary */
+.hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:3vh}
+.hero .unit{font-size:clamp(18px,3vh + .4vw,44px);font-weight:700;color:var(--main);background:var(--soft);padding:.8vh 2vw;border-radius:99px}
+.hero h2{font-size:clamp(36px,8vh + 1vw,120px);font-weight:900;line-height:1.15}
+.hero p{font-size:clamp(18px,3.2vh + .5vw,48px);color:#555;max-width:80vw;line-height:1.45}
+.big{font-size:clamp(22px,4vh + .6vw,60px);font-weight:900;color:#fff;background:var(--main);padding:2vh 4vw;border-radius:2.4vh;box-shadow:0 1vh 0 rgba(0,0,0,.2)}
+.big:active{transform:translateY(.6vh);box-shadow:0 .3vh 0 rgba(0,0,0,.2)}
+.sum-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8vw;width:88vw}
+.sum-card{background:#fff;border-radius:2.2vh;border-top:1.2vh solid var(--main);padding:2.2vh 1.4vw;font-size:clamp(17px,2.7vh + .5vw,42px);font-weight:700;line-height:1.45;text-align:left;min-height:22vh}
+.sum-card b{color:var(--main)}
+.sum-card .h{display:block;color:var(--main);font-size:1.1em;font-weight:900;margin-bottom:.8vh}
+.stars{font-size:clamp(30px,7vh,100px);letter-spacing:.2em}
+/* bubble & hint */
+.bubble{position:absolute;left:50%;bottom:13vh;transform:translateX(-50%) scale(.9);opacity:0;pointer-events:none;transition:all .25s;
+  max-width:78vw;background:#fff4e5;border:.5vh solid #f4a261;border-radius:3vh;padding:2vh 2.4vw;font-size:clamp(18px,3vh + .6vw,48px);font-weight:700;line-height:1.4;box-shadow:0 1.2vh 3vh rgba(0,0,0,.18);z-index:20;display:flex;gap:1vw;align-items:flex-start}
+.bubble.show{opacity:1;transform:translateX(-50%) scale(1);pointer-events:auto}
+.bubble.good{background:#e3f6ea;border-color:var(--ok)}
+.bubble .ic{flex:none;font-size:1.3em}
+.bubble .x{flex:none;margin-left:1vw;font-size:.8em;background:#f4a261;color:#fff;border-radius:1vh;padding:.4vh .8vw}
+.bubble.good .x{background:var(--ok)}
+.hint{display:none;margin-top:-.8vh;margin-bottom:1.8vh;background:#fffbe0;border-left:1vw solid #ffd43b;border-radius:1.4vh;padding:1.2vh 1.4vw;font-size:clamp(16px,2.6vh + .45vw,40px);font-weight:700;color:#5a4300}
+body.hints .hint{display:block}
+.nav-next{position:absolute;right:3vw;bottom:3vh;z-index:15;display:none}
+.nav-next.show{display:block;animation:fade .3s}
+.explain{position:absolute;left:3vw;right:22vw;bottom:3.6vh;font-size:clamp(16px,2.6vh + .45vw,40px);font-weight:700;color:var(--ok);line-height:1.3}
+.screen.q{padding-bottom:10vh}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="top">
+    <h1 id="ttl"></h1>
+    <span class="stage-tag" id="stage"></span>
+    <button class="tb" id="bHint" aria-pressed="false">💡 鷹架提示</button>
+    <button class="tb" id="bPrev">◀ 上一題</button>
+    <button class="tb" id="bNext">下一題 ▶</button>
+    <button class="tb" id="bReset">↺ 重新開始</button>
+    <button class="tb icon" id="bMute" aria-label="靜音">🔊</button>
+  </div>
+  <div class="prog"><i id="bar"></i></div>
+  <div class="main" id="main"></div>
+</div>
+<div class="bubble" id="bubble"><span class="ic" id="bIc">💭</span><span id="bTx"></span><button class="x" id="bX">知道了</button></div>
+<script id="data" type="application/json">{"unit": "社會第三單元｜臺灣的物產資源", "title": "單元三 探究實作｜家鄉物產守護計畫", "subtitle": "如何讓臺灣物產資源和地方生活永續發展？", "introPrompt": "點一點卡片，翻開探究實作的三個關鍵步驟！", "intro": [{"icon": "🔍", "title": "找線索", "text": "從**包裝、菜單、旅遊照片**找到物產和產地。"}, {"icon": "✅", "title": "查可信度", "text": "資料要看：**政府或專業單位、有日期、有證據**。"}, {"icon": "🤝", "title": "設計方案", "text": "兼顧**環境保護、居民生計、文化教育**三個面向。"}], "questions": [{"type": "sort", "prompt": "這些物產屬於哪一類？", "buckets": ["農產", "漁產", "林產"], "hint": "從哪裡來？田裡、海裡，還是森林？", "items": [["龍潭茶", 0], ["拉拉山水蜜桃", 0], ["觀音蓮花", 0], ["永安漁港的海鮮", 1], ["烏魚子", 1], ["檜木", 2]], "myth": "想想它是**種出來**、**捕撈來**，還是**從森林來**的？", "explain": "桃園就有很多農產和漁產！"}, {"type": "choice", "prompt": "下面哪一個資料來源，可信度最高？", "hint": "可信度檢核：政府或專業單位、有日期、有證據或數據。", "options": ["農業部網站上有日期和數據的報告", "網友在留言區說的", "沒有作者的轉傳圖片", "聽說的"], "answer": 0, "myths": {"1": "網友留言**沒有證據**，要再查證。", "2": "沒有作者和日期的圖片很可能是錯的。", "3": "「聽說」不能當作證據。"}, "explain": "政府或專業單位、有日期、有數據，可信度最高。"}, {"type": "order", "prompt": "單元整理表的思考順序，依序點卡片", "hint": "先問「為什麼能發展」，最後才想「怎麼改善」。", "items": ["為什麼能發展？", "帶來哪些好處？", "面臨什麼問題？", "可以如何改善？"], "myth": "整理表有因果：先知道**原因和好處**，才看得出**問題**，再想**改善**。", "explain": "原因 → 好處 → 問題 → 改善，五欄要有因果關係。"}, {"type": "match", "prompt": "林田山整理表：把問題和答案配對", "hint": "林田山是林業聚落。", "pairs": [["為什麼能發展？", "森林資源豐富，興建運材鐵道"], ["帶來哪些好處？", "工作機會多，曾聚集兩千多人"], ["面臨什麼問題？", "森林大火、禁伐，人口外流"], ["可以如何改善？", "轉型為林業文化園區"]], "myth": "再想想：這句話是在說**原因、好處、問題**，還是**改善方法**？", "explain": "這就是一份因果完整的整理表。"}, {"type": "sort", "prompt": "方案的做法，是在照顧哪一個面向？", "buckets": ["環境保護", "居民生計", "文化教育"], "hint": "保護自然？讓居民有收入？還是讓更多人認識在地文化？", "items": [["減少農藥、友善耕作", 0], ["淨灘、控制捕撈量", 0], ["開發在地伴手禮", 1], ["辦農產市集", 1], ["開設採茶體驗課", 2], ["製作物產故事地圖", 2]], "myth": "看看這個做法主要幫到**自然環境、居民收入**，還是**文化傳承**？", "explain": "好方案要三個面向都兼顧。"}, {"type": "choice", "prompt": "畫廊漫步「一讚一問」，哪一句是好的回饋？", "hint": "讚要具體、問要能幫助對方改進。", "options": ["讚：你們有找到政府資料；問：辦市集需要多少經費？", "你們做得很爛", "好棒棒", "我看不懂所以不想講"], "answer": 0, "myths": {"1": "回饋要**尊重、具體**，不批評人。", "2": "太籠統了，說說**好在哪裡**。", "3": "看不懂可以**提問**，這也是好回饋！"}, "explain": "具體的讚＋能幫助改進的問題，就是好回饋。"}, {"type": "choice", "tf": true, "prompt": "「物產要永續，只要政府努力就好。」對嗎？", "hint": "提案單上，需要哪些人一起合作？", "options": ["對", "不對"], "answer": 1, "myths": {"0": "還需要**當地居民、業者、消費者、學校**一起努力。"}, "explain": "永續發展需要大家一起合作，包括我們消費者。"}], "summary": [{"title": "找資料", "text": "有來源、有日期、有證據，才是**可信的資料**。"}, {"title": "整理表", "text": "原因 → 好處 → 問題 → 改善，要有**因果關係**。"}, {"title": "我的行動", "text": "買東西時看產地、支持**在地永續**的物產。"}]}</script>
+<script>
+(function(){
+const D=JSON.parse(document.getElementById('data').textContent);
+const $=id=>document.getElementById(id);
+const main=$('main');
+main.addEventListener('pointerdown',()=>{ if(!document.getElementById('bubble').classList.contains('good')) hideBubble(); },{capture:true});
+document.title=D.title;$('ttl').textContent=D.title;
+// screens: 0 title, 1 intro, 2..n+1 questions, n+2 summary
+const N=D.questions.length, LAST=N+2;
+let cur=0, muted=false, solved=new Array(N).fill(false), firstTry=new Array(N).fill(true);
+// ---------- audio ----------
+let ac=null;
+function tone(seq){ if(muted)return; try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+  let t=ac.currentTime; seq.forEach(([f,d,type,vol])=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.value=f;
+  g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol||0.25,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+d);
+  o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+0.02);t+=d*0.85;});}catch(e){} }
+const sOk=()=>tone([[880,.12,'triangle'],[1175,.12,'triangle'],[1568,.22,'triangle']]);
+const sBad=()=>tone([[330,.18,'sine',.18],[262,.26,'sine',.15]]);
+const sTap=()=>tone([[660,.06,'square',.06]]);
+const sWin=()=>tone([[523,.12,'triangle'],[659,.12,'triangle'],[784,.12,'triangle'],[1047,.35,'triangle']]);
+$('bMute').onclick=()=>{muted=!muted;$('bMute').textContent=muted?'🔇':'🔊';};
+$('bHint').onclick=()=>{const on=document.body.classList.toggle('hints');$('bHint').classList.toggle('on',on);$('bHint').setAttribute('aria-pressed',on);};
+$('bPrev').onclick=()=>go(cur-1);
+$('bNext').onclick=()=>go(cur+1);
+$('bReset').onclick=()=>{solved.fill(false);firstTry.fill(true);go(0);};
+$('bX').onclick=hideBubble;
+let bt=null;
+function bubble(txt,good){const b=$('bubble');$('bTx').innerHTML=txt;$('bIc').textContent=good?'🎉':'💭';b.classList.toggle('good',!!good);b.classList.add('show');clearTimeout(bt);if(good)bt=setTimeout(hideBubble,2600);}
+function hideBubble(){$('bubble').classList.remove('show');}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function rich(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function go(n){ n=Math.max(0,Math.min(LAST,n)); cur=n; hideBubble(); render(); }
+function bar(){ $('bar').style.width=(100*solved.filter(Boolean).length/N)+'%'; }
+function solveDone(i,expl){ const first=firstTry[i]; solved[i]=true; bar(); sOk();
+  bubble((first?'太棒了，一次就答對！':'答對了！')+(expl?'<br>'+rich(expl):''),true);
+  const nb=document.querySelector('.nav-next'); if(nb) nb.classList.add('show'); }
+function miss(i,txt){ hideBubble(); firstTry[i]=false; sBad(); bubble(rich(txt||'再想一想，看看提示！')); }
+function head(i,q,label){ return `<div class="q-head"><span class="q-no">${i+1}/${N}</span><div class="q-text">${rich(q.prompt)}<span class="q-type">${label}</span></div></div>`+
+  `<div class="hint">💡 ${rich(q.hint||'')}</div>`; }
+function nextBtn(){ return `<button class="big nav-next">${cur===LAST-1?'看總結 ▶':'下一題 ▶'}</button>`; }
+function render(){
+  $('bPrev').disabled=cur===0; $('bNext').disabled=cur===LAST;
+  $('stage').textContent = cur===0?'開始' : cur===1?'① 觀念破冰' : cur===LAST?'③ 過關總結' : '② 迷思挑戰';
+  bar();
+  let h='';
+  if(cur===0){
+    h=`<div class="screen hero"><div class="unit">${esc(D.unit)}</div><h2>${esc(D.title)}</h2><p>${rich(D.subtitle)}</p><button class="big" id="go1">開始闖關 ▶</button></div>`;
+    main.innerHTML=h; $('go1').onclick=()=>{sTap();go(1);}; return;
+  }
+  if(cur===1){
+    const n=D.intro.length;
+    h=`<div class="screen"><div class="q-head"><span class="q-no">破冰</span><div class="q-text">${rich(D.introPrompt||'點一點卡片，翻開今天的關鍵觀念！')}</div></div>`+
+      `<div class="intro-grid" style="grid-template-columns:repeat(${n},1fr)">`+
+      D.intro.map((c,k)=>`<div class="flip" data-k="${k}"><div class="flip-in"><div class="face front"><div class="em">${esc(c.icon)}</div><h3>${esc(c.title)}</h3><p>點我翻開</p></div><div class="face back"><div>${rich(c.text)}</div></div></div></div>`).join('')+
+      `</div></div><button class="big nav-next show" id="goQ">開始挑戰 ▶</button>`;
+    main.innerHTML=h;
+    main.querySelectorAll('.flip').forEach(f=>f.onclick=()=>{f.classList.toggle('open');sTap();});
+    $('goQ').onclick=()=>go(2); return;
+  }
+  if(cur===LAST){
+    const ok=firstTry.filter((v,i)=>v&&solved[i]).length, all=solved.filter(Boolean).length;
+    const star=all<N?1:(ok>=N*0.8?3:ok>=N*0.5?2:1);
+    h=`<div class="screen hero"><div class="stars">${'⭐'.repeat(star)}${'☆'.repeat(3-star)}</div>`+
+      `<h2 style="font-size:clamp(30px,6vh + .8vw,90px)">過關總結</h2>`+
+      `<p>完成 ${all}/${N} 關，一次答對 ${ok} 關</p>`+
+      `<div class="sum-grid">${D.summary.map(s=>`<div class="sum-card"><span class="h">${esc(s.title)}</span>${rich(s.text)}</div>`).join('')}</div></div>`;
+    main.innerHTML=h; if(all===N) sWin(); return;
+  }
+  const i=cur-2, q=D.questions[i];
+  if(q.type==='choice'){
+    const cols=q.options.length===2?'g2':q.options.length===3?'g3':'g2';
+    const keys='ABCD';
+    h=`<div class="screen q">${head(i,q,'選擇')}<div class="grid ${cols}">`+
+      q.options.map((o,k)=>`<button class="opt" data-k="${k}"><span class="k">${q.options.length===2&&q.tf?['○','✕'][k]:keys[k]}</span><span>${rich(o)}</span></button>`).join('')+
+      `</div><div class="explain" id="ex"></div></div>${nextBtn()}`;
+    main.innerHTML=h;
+    main.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ if(solved[i]&&b.classList.contains('ok'))return; const k=+b.dataset.k;
+      if(k===q.answer){b.classList.add('ok');main.querySelectorAll('.opt').forEach(x=>{if(x!==b)x.classList.add('done')});$('ex').innerHTML='✔ '+rich(q.explain||'');solveDone(i);}
+      else{b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');miss(i,(q.myths&&q.myths[k])||q.myth);} });
+    if(solved[i]){const b=main.querySelector(`.opt[data-k="${q.answer}"]`);b.classList.add('ok');main.querySelectorAll('.opt').forEach(x=>{if(x!==b)x.classList.add('done')});$('ex').innerHTML='✔ '+rich(q.explain||'');main.querySelector('.nav-next').classList.add('show');}
+  }
+  else if(q.type==='order'){
+    const items=q.items.map((t,k)=>({t,k})); const sh=shuffle(items);
+    let step=0;
+    h=`<div class="screen q">${head(i,q,'排順序')}<div class="slots">`+q.items.map((_,k)=>`<div class="slot" id="s${k}"><b>${k+1}</b></div>`).join('')+
+      `</div><div class="grid ${q.items.length>4?'g3':'g2'}">`+sh.map(o=>`<button class="opt" data-k="${o.k}">${rich(o.t)}</button>`).join('')+
+      `</div><div class="explain" id="ex"></div></div>${nextBtn()}`;
+    main.innerHTML=h;
+    const fill=(k)=>{const s=$('s'+step);s.classList.add('fill');s.innerHTML=`<b>${step+1}</b>${rich(q.items[k])}`;step++;};
+    main.querySelectorAll('.grid .opt').forEach(b=>b.onclick=()=>{ const k=+b.dataset.k;
+      if(k===step){b.classList.add('done');fill(k);sTap(); if(step===q.items.length){$('ex').innerHTML='✔ '+rich(q.explain||'');solveDone(i);} }
+      else{b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');miss(i,q.myth);} });
+    if(solved[i]){q.items.forEach((_,k)=>{fill(k);});main.querySelectorAll('.grid .opt').forEach(b=>b.classList.add('done'));$('ex').innerHTML='✔ '+rich(q.explain||'');main.querySelector('.nav-next').classList.add('show');}
+  }
+  else if(q.type==='match'){
+    const L=q.pairs.map((p,k)=>({t:p[0],k})), R=shuffle(q.pairs.map((p,k)=>({t:p[1],k})));
+    let sel=null, left=q.pairs.length;
+    h=`<div class="screen q">${head(i,q,'配對')}<div class="cols"><div class="col">`+L.map(o=>`<button class="opt L" data-k="${o.k}">${rich(o.t)}</button>`).join('')+
+      `</div><div class="col">`+R.map(o=>`<button class="opt R" data-k="${o.k}">${rich(o.t)}</button>`).join('')+`</div></div><div class="explain" id="ex"></div></div>${nextBtn()}`;
+    main.innerHTML=h;
+    main.querySelectorAll('.opt.L').forEach(b=>b.onclick=()=>{main.querySelectorAll('.opt.L').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=+b.dataset.k;sTap();});
+    main.querySelectorAll('.opt.R').forEach(b=>b.onclick=()=>{ if(sel===null){bubble('先點左邊一張卡，再點右邊配對的卡！');return;}
+      const k=+b.dataset.k;
+      if(k===sel){const l=main.querySelector(`.opt.L[data-k="${k}"]`);l.classList.remove('sel');l.classList.add('ok','done');b.classList.add('ok','done');sel=null;left--;sTap();
+        if(!left){$('ex').innerHTML='✔ '+rich(q.explain||'');solveDone(i);} }
+      else{b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');miss(i,(q.myths&&q.myths[sel])||q.myth);} });
+    if(solved[i]){main.querySelectorAll('.opt').forEach(b=>b.classList.add('ok','done'));$('ex').innerHTML='✔ '+rich(q.explain||'');main.querySelector('.nav-next').classList.add('show');}
+  }
+  else if(q.type==='sort'){
+    const it=shuffle(q.items.map((x,k)=>({t:x[0],b:x[1],k}))); let sel=null, left=it.length;
+    h=`<div class="screen q">${head(i,q,'分類')}<div class="grid ${it.length>6?'g4':'g3'}">`+it.map(o=>`<button class="opt I" data-k="${o.k}" data-b="${o.b}">${rich(o.t)}</button>`).join('')+
+      `</div><div class="buckets" style="grid-template-columns:repeat(${q.buckets.length},1fr)">`+q.buckets.map((b,k)=>`<button class="bucket" data-b="${k}">${esc(b)}<small id="bk${k}"></small></button>`).join('')+
+      `</div><div class="explain" id="ex"></div></div>${nextBtn()}`;
+    main.innerHTML=h;
+    const counts=q.buckets.map(()=>[]);
+    main.querySelectorAll('.opt.I').forEach(b=>b.onclick=()=>{main.querySelectorAll('.opt.I').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=b;sTap();});
+    main.querySelectorAll('.bucket').forEach(bk=>bk.onclick=()=>{ if(!sel){bubble('先點上面一張卡，再點它屬於的籃子！');return;}
+      const want=+sel.dataset.b, got=+bk.dataset.b;
+      if(want===got){sel.classList.remove('sel');sel.classList.add('done');counts[got].push(sel.textContent);$('bk'+got).textContent=counts[got].join('、');sel=null;left--;sTap();
+        if(!left){$('ex').innerHTML='✔ '+rich(q.explain||'');solveDone(i);} }
+      else{const m=(q.myths&&q.myths[sel.dataset.k])||q.myth; sel.classList.remove('bad');void sel.offsetWidth;sel.classList.add('bad');miss(i,m);} });
+    if(solved[i]){q.items.forEach(x=>counts[x[1]].push(x[0]));counts.forEach((c,k)=>$('bk'+k).textContent=c.join('、'));main.querySelectorAll('.opt.I').forEach(b=>b.classList.add('done'));$('ex').innerHTML='✔ '+rich(q.explain||'');main.querySelector('.nav-next').classList.add('show');}
+  }
+  const nb=main.querySelector('.nav-next'); if(nb) nb.onclick=()=>go(cur+1);
+}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);});
+render();
+})();
+</script>
+</body>
+</html>
