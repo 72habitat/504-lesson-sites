@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>4-3 大航海時期對臺的影響｜大屏互動</title>
+<style>
+:root{--main:#5f4b8b;--soft:#e7e0f5;--ink:#1d2433;--ok:#1f9d55;--bad:#d64545;--card:#ffffff;--bg:#f4f1ea;}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{width:100vw;height:100vh;overflow:hidden;background:var(--bg);color:var(--ink);
+  font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC","Heiti TC",sans-serif}
+button{font-family:inherit;cursor:pointer;border:none}
+#app{position:fixed;inset:0;display:flex;flex-direction:column}
+/* top bar */
+.top{height:11vh;min-height:60px;display:flex;align-items:center;gap:1.2vw;padding:0 1.6vw;background:var(--main);color:#fff}
+.top h1{font-size:clamp(18px,2.6vh + 0.6vw,40px);font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.top .stage-tag{font-size:clamp(14px,1.9vh + .3vw,26px);background:rgba(255,255,255,.22);padding:.6vh 1.1vw;border-radius:99px;white-space:nowrap}
+.tb{font-size:clamp(15px,2.3vh + .4vw,34px);font-weight:700;background:#fff;color:var(--main);padding:1.1vh 1.2vw;border-radius:1.2vh;min-width:6vw;white-space:nowrap}
+.tb.on{background:#ffe066;color:#5a4300}
+.tb:disabled{opacity:.4}
+.tb.icon{min-width:auto;padding:1.1vh 1vw}
+/* progress */
+.prog{height:1.4vh;background:rgba(0,0,0,.08)}
+.prog i{display:block;height:100%;background:#ffb703;width:0;transition:width .4s}
+/* main */
+.main{flex:1;position:relative;padding:2.6vh 3vw 3vh;display:flex;flex-direction:column;min-height:0}
+.screen{flex:1;display:flex;flex-direction:column;min-height:0;animation:fade .35s}
+@keyframes fade{from{opacity:0;transform:translateY(1.5vh)}to{opacity:1;transform:none}}
+.q-head{display:flex;align-items:flex-start;gap:1.4vw;margin-bottom:2.2vh}
+.q-no{flex:none;font-size:clamp(18px,3vh + .5vw,46px);font-weight:900;color:#fff;background:var(--main);border-radius:1.6vh;padding:.8vh 1.2vw}
+.q-text{font-size:clamp(22px,3.6vh + .8vw,58px);font-weight:800;line-height:1.35}
+.q-type{display:inline-block;font-size:.5em;background:var(--soft);color:var(--main);border-radius:99px;padding:.2em .7em;margin-left:.4em;vertical-align:middle}
+/* option grid */
+.grid{flex:1;display:grid;gap:2vh 1.6vw;min-height:0}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.opt{background:var(--card);border:.5vh solid #d9d4c7;border-radius:2.2vh;font-size:clamp(20px,3.1vh + .7vw,50px);font-weight:700;
+  display:flex;align-items:center;justify-content:center;text-align:center;padding:1.5vh 1.4vw;line-height:1.3;box-shadow:0 .7vh 0 #d9d4c7;transition:transform .12s}
+.opt:active{transform:translateY(.5vh);box-shadow:0 .2vh 0 #d9d4c7}
+.opt .k{flex:none;width:2em;height:2em;border-radius:50%;background:var(--soft);color:var(--main);display:inline-flex;align-items:center;justify-content:center;margin-right:.6em;font-size:.75em}
+.opt.ok{border-color:var(--ok);background:#e3f6ea;box-shadow:0 .7vh 0 var(--ok)}
+.opt.bad{border-color:var(--bad);background:#fde8e8;box-shadow:0 .7vh 0 var(--bad);animation:shake .4s}
+.opt.sel{border-color:var(--main);background:var(--soft);box-shadow:0 .7vh 0 var(--main)}
+.opt.done{opacity:.35;pointer-events:none}
+@keyframes shake{20%,60%{transform:translateX(-1vw)}40%,80%{transform:translateX(1vw)}}
+/* order */
+.slots{display:flex;gap:1vw;margin-bottom:2vh;min-height:13vh}
+.slot{flex:1;border:.4vh dashed #b9b2a2;border-radius:2vh;display:flex;align-items:center;justify-content:center;text-align:center;
+  font-size:clamp(16px,2.4vh + .5vw,38px);font-weight:700;padding:1vh .6vw;color:#9a927f;background:rgba(255,255,255,.5)}
+.slot.fill{border-style:solid;border-color:var(--ok);color:var(--ink);background:#e3f6ea}
+.slot b{color:var(--main);margin-right:.3em}
+/* match / sort */
+.cols{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:2.4vw;min-height:0}
+.col{display:flex;flex-direction:column;gap:1.6vh;min-height:0}
+.col .opt{flex:1}
+.buckets{display:grid;gap:1.6vw;margin-top:2vh;height:20vh}
+.bucket{border-radius:2.2vh;background:var(--main);color:#fff;font-size:clamp(20px,3.2vh + .6vw,50px);font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6vh;padding:1vh}
+.bucket small{font-size:.5em;font-weight:600;opacity:.95;text-align:center;line-height:1.3}
+.bucket:nth-child(2){background:#3d5a80}.bucket:nth-child(3){background:#8d5a97}
+/* intro cards */
+.intro-grid{flex:1;display:grid;gap:2vw;min-height:0;margin-bottom:11vh}
+.flip{perspective:1600px;min-height:0}
+.flip-in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.flip.open .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:2.6vh;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2.4vh 1.6vw;text-align:center}
+.front{background:var(--main);color:#fff;box-shadow:0 1vh 0 rgba(0,0,0,.18)}
+.front .em{font-size:clamp(40px,11vh,140px);line-height:1}
+.front h3{font-size:clamp(22px,4vh + .6vw,62px);margin-top:2vh;font-weight:900}
+.front p{font-size:clamp(14px,2.2vh + .3vw,32px);margin-top:1.4vh;opacity:.9}
+.back{background:#fff;transform:rotateY(180deg);border:.6vh solid var(--main);font-size:clamp(18px,2.9vh + .55vw,46px);font-weight:700;line-height:1.5}
+.back b{color:var(--main)}
+/* title & summary */
+.hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:3vh}
+.hero .unit{font-size:clamp(18px,3vh + .4vw,44px);font-weight:700;color:var(--main);background:var(--soft);padding:.8vh 2vw;border-radius:99px}
+.hero h2{font-size:clamp(36px,8vh + 1vw,120px);font-weight:900;line-height:1.15}
+.hero p{font-size:clamp(18px,3.2vh + .5vw,48px);color:#555;max-width:80vw;line-height:1.45}
+.big{font-size:clamp(22px,4vh + .6vw,60px);font-weight:900;color:#fff;background:var(--main);padding:2vh 4vw;border-radius:2.4vh;box-shadow:0 1vh 0 rgba(0,0,0,.2)}
+.big:active{transform:translateY(.6vh);box-shadow:0 .3vh 0 rgba(0,0,0,.2)}
+.sum-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8vw;width:88vw}
+.sum-card{background:#fff;border-radius:2.2vh;border-top:1.2vh solid var(--main);padding:2.2vh 1.4vw;font-size:clamp(17px,2.7vh + .5vw,42px);font-weight:700;line-height:1.45;text-align:left;min-height:22vh}
+.sum-card b{color:var(--main)}
+.sum-card .h{display:block;color:var(--main);font-size:1.1em;font-weight:900;margin-bottom:.8vh}
+.stars{font-size:clamp(30px,7vh,100px);letter-spacing:.2em}
+/* bubble & hint */
+.bubble{position:absolute;left:50%;bottom:13vh;transform:translateX(-50%) scale(.9);opacity:0;pointer-events:none;transition:all .25s;
+  max-width:78vw;background:#fff4e5;border:.5vh solid #f4a261;border-radius:3vh;padding:2vh 2.4vw;font-size:clamp(18px,3vh + .6vw,48px);font-weight:700;line-height:1.4;box-shadow:0 1.2vh 3vh rgba(0,0,0,.18);z-index:20;display:flex;gap:1vw;align-items:flex-start}
+.bubble.show{opacity:1;transform:translateX(-50%) scale(1);pointer-events:auto}
+.bubble.good{background:#e3f6ea;border-color:var(--ok)}
+.bubble .ic{flex:none;font-size:1.3em}
+.bubble .x{flex:none;margin-left:1vw;font-size:.8em;background:#f4a261;color:#fff;border-radius:1vh;padding:.4vh .8vw}
+.bubble.good .x{background:var(--ok)}
+.hint{display:none;margin-top:-.8vh;margin-bottom:1.8vh;background:#fffbe0;border-left:1vw solid #ffd43b;border-radius:1.4vh;padding:1.2vh 1.4vw;font-size:clamp(16px,2.6vh + .45vw,40px);font-weight:700;color:#5a4300}
+body.hints .hint{display:block}
+.nav-next{position:absolute;right:3vw;bottom:3vh;z-index:15;display:none}
+.nav-next.show{display:block;animation:fade .3s}
+.explain{position:absolute;left:3vw;right:22vw;bottom:3.6vh;font-size:clamp(16px,2.6vh + .45vw,40px);font-weight:700;color:var(--ok);line-height:1.3}
+.screen.q{padding-bottom:10vh}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="top">
+    <h1 id="ttl"></h1>
+    <span class="stage-tag" id="stage"></span>
+    <button class="tb" id="bHint" aria-pressed="false">💡 鷹架提示</button>
+    <button class="tb" id="bPrev">◀ 上一題</button>
+    <button class="tb" id="bNext">下一題 ▶</button>
+    <button class="tb" id="bReset">↺ 重新開始</button>
+    <button class="tb icon" id="bMute" aria-label="靜音">🔊</button>
+  </div>
+  <div class="prog"><i id="bar"></i></div>
+  <div class="main" id="main"></div>
+</div>
+<div class="bubble" id="bubble"><span class="ic" id="bIc">💭</span><span id="bTx"></span><button class="x" id="bX">知道了</button></div>
+<script id="data" type="application/json">{"unit": "社會第四單元｜看見福爾摩沙", "title": "4-3 大航海時期對臺的影響", "subtitle": "貿易、開墾與族群互動：大航海時期怎麼改變了臺灣？", "introPrompt": "點一點卡片，翻開 4-3 的三個關鍵觀念！", "intro": [{"icon": "⚖️", "title": "國際貿易", "text": "荷蘭人輸出**蔗糖、鹿皮**，轉賣瓷器、絲綢、銀、香料。"}, {"icon": "🌾", "title": "大量開墾", "text": "荷蘭為**蔗糖貿易**、鄭氏為**軍民糧食**開墾土地。"}, {"icon": "🏛️", "title": "族群與文化", "text": "族群互動有衝突；鄭氏建**孔廟、學校**，奠定漢人文化。"}], "questions": [{"type": "choice", "prompt": "荷蘭人在臺灣對外輸出的兩項主要物產是？", "hint": "課本 p.80。", "options": ["蔗糖、鹿皮", "茶葉、樟腦", "稻米、香蕉", "石油、煤礦"], "answer": 0, "myths": {"1": "茶葉、樟腦是更晚以後的出口品。", "2": "稻米主要給來臺漢人吃。", "3": "這不是當時的出口品。"}, "explain": "荷蘭人輸出蔗糖、鹿皮，也轉賣其他地方的商品。"}, {"type": "match", "prompt": "開墾農田的理由：把政權和理由配對", "hint": "p.81 想一想。", "pairs": [["荷蘭人", "國際市場需要糖，發展蔗糖貿易賺錢"], ["鄭氏政權", "解決軍民糧食不足"]], "myth": "荷蘭重**貿易獲利**，鄭氏重**軍隊糧食**。", "explain": "同樣是開墾，目的不一樣。"}, {"type": "sort", "prompt": "這些作為是誰做的？", "buckets": ["荷蘭人", "西班牙人", "鄭氏政權"], "hint": "想想各政權的目的。", "items": [["招募漢人種甘蔗", 0], ["引進耕牛、豌豆", 0], ["召開地方會議、頒授權杖", 0], ["北部傳播天主教", 1], ["交易取得硫磺", 1], ["建全臺第一座孔廟", 2], ["軍隊駐紮地開墾", 2]], "myth": "再想想：這件事符合哪個政權的**目的**？", "explain": "不同政權留下不同的影響。"}, {"type": "choice", "prompt": "今天的哪個地名，和鄭氏軍隊駐守開墾有關？", "hint": "有「營」或「鎮」字。", "options": ["左營", "板橋", "淡水", "花蓮"], "answer": 0, "myths": {"1": "板橋在北部，不是鄭氏軍屯地名。", "2": "淡水是西班牙人來過的地方。", "3": "花蓮不在鄭氏的開墾範圍。"}, "explain": "新營、左鎮、左營、前鎮，都和軍隊駐守開墾有關。"}, {"type": "order", "prompt": "郭懷一事件：依發生順序點卡片", "hint": "先有什麼，才引發反抗？", "items": ["荷蘭人向開墾的漢人徵稅", "生活過不下去，郭懷一率眾反抗（1652）", "荷蘭武器精良，漢人死傷慘重", "荷蘭人興建普羅民遮堡加強防備"], "myth": "事件有因果：先有**重稅**，才有**反抗**，最後荷蘭人**加強防備**。", "explain": "重稅 → 反抗 → 鎮壓 → 加強防備。"}, {"type": "choice", "prompt": "大肚王國後來為什麼逐漸消失？", "hint": "p.83 鄭氏政權來臺後發生了什麼？", "options": ["鄭氏政權多次攻打，占領土地糧食，族人被迫遷移", "族人自己搬到國外", "被颱風摧毀", "荷蘭人把它改名"], "answer": 0, "myths": {"1": "族人是**被迫**遷往南投山區等地。", "2": "不是天災，是**戰爭和奪取土地**。", "3": "荷蘭人與大肚王國結盟，沒有讓它消失。"}, "explain": "鄭氏為了軍糧多次攻打，大肚王國逐漸在歷史上消失。"}, {"type": "choice", "prompt": "4F 思考：哪一句是「Feeling 感受」？", "hint": "Fact 是事實；Feeling 是當事人的感覺。", "options": ["失去家園的族人可能感到悲傷、無奈", "鄭氏政權多次派兵攻打", "權力不平等會讓弱勢失去空間", "我們要尊重原住民族文化"], "answer": 0, "myths": {"1": "這是**Fact 事實**：發生了什麼事。", "2": "這是**Finding 發現**：看出的問題。", "3": "這是**Future 未來**：現在可以怎麼做。"}, "explain": "站在當事人的角度想感受，就是同理。"}, {"type": "choice", "prompt": "荷蘭和西班牙先來，為什麼後來漢人文化影響比較多？", "hint": "p.84：鄭經時期做了哪些事？", "options": ["鄭氏政權統治二十多年，建孔廟、設學校、考試制度", "歐洲人都不會寫字", "荷蘭人禁止歐洲文化", "漢人比較多所以自動變成"], "answer": 0, "myths": {"1": "荷蘭人留下很多**文字紀錄**，還用羅馬字母拼寫原住民語。", "2": "沒有這回事。", "3": "文化影響來自**制度與教育**的建立。"}, "explain": "鄭氏推展文教，為漢人制度與文化打下基礎。"}], "summary": [{"title": "經濟改變", "text": "國際貿易興盛，荷蘭人輸出**蔗糖、鹿皮**；大量開墾土地。"}, {"title": "族群互動", "text": "大肚王國、郭懷一事件：站在當事人角度**同理感受**。"}, {"title": "文化痕跡", "text": "孔廟、城堡、地名、文字紀錄，形塑臺灣**多元文化**。"}]}</script>
+<script>
+(function(){
+const D=JSON.parse(document.getElementById('data').textContent);
+const $=id=>document.getElementById(id);
+const main=$('main');
+main.addEventListener('pointerdown',()=>{ if(!document.getElementById('bubble').classList.contains('good')) hideBubble(); },{capture:true});
+document.title=D.title;$('ttl').textContent=D.title;
+// screens: 0 title, 1 intro, 2..n+1 questions, n+2 summary
+const N=D.questions.length, LAST=N+2;
+let cur=0, muted=false, solved=new Array(N).fill(false), firstTry=new Array(N).fill(true);
+// ---------- audio ----------
+let ac=null;
+function tone(seq){ if(muted)return; try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+  let t=ac.currentTime; seq.forEach(([f,d,type,vol])=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.value=f;
+  g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol||0.25,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+d);
+  o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+0.02);t+=d*0.85;});}catch(e){} }
+const sOk=()=>tone([[880,.12,'triangle'],[1175,.12,'triangle'],[1568,.22,'triangle']]);
+const sBad=()=>tone([[330,.18,'sine',.18],[262,.26,'sine',.15]]);
+const sTap=()=>tone([[660,.06,'square',.06]]);
+const sWin=()=>tone([[523,.12,'triangle'],[659,.12,'triangle'],[784,.12,'triangle'],[1047,.35,'triangle']]);
+$('bMute').onclick=()=>{muted=!muted;$('bMute').textContent=muted?'🔇':'🔊';};
+$('bHint').onclick=()=>{const on=document.body.classList.toggle('hints');$('bHint').classList.toggle('on',on);$('bHint').setAttribute('aria-pressed',on);};
+$('bPrev').onclick=()=>go(cur-1);
+$('bNext').onclick=()=>go(cur+1);
+$('bReset').onclick=()=>{solved.fill(false);firstTry.fill(true);go(0);};
+$('bX').onclick=hideBubble;
+let bt=null;
+function bubble(txt,good){const b=$('bubble');$('bTx').innerHTML=txt;$('bIc').textContent=good?'🎉':'💭';b.classList.toggle('good',!!good);b.classList.add('show');clearTimeout(bt);if(good)bt=setTimeout(hideBubble,2600);}
+function hideBubble(){$('bubble').classList.remove('show');}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function rich(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function go(n){ n=Math.max(0,Math.min(LAST,n)); cur=n; hideBubble(); render(); }
+function bar(){ $('bar').style.width=(100*solved.filter(Boolean).length/N)+'%'; }
+function solveDone(i,expl){ const first=firstTry[i]; solved[i]=true; bar(); sOk();
+  bubble((first?'太棒了，一次就答對！':'答對了！')+(expl?'<br>'+rich(expl):''),true);
+  const nb=document.querySelector('.nav-next'); if(nb) nb.classList.add('show'); }
+function miss(i,txt){ hideBubble(); firstTry[i]=false; sBad(); bubble(rich(txt||'再想一想，看看提示！')); }
+function head(i,q,label){ return `<div class="q-head"><span class="q-no">${i+1}/${N}</span><div class="q-text">${rich(q.prompt)}<span class="q-type">${label}</span></div></div>`+
+  `<div class="hint">💡 ${rich(q.hint||'')}</div>`; }
+function nextBtn(){ return `<button class="big nav-next">${cur===LAST-1?'看總結 ▶':'下一題 ▶'}</button>`; }
+function render(){
+  $('bPrev').disabled=cur===0; $('bNext').disabled=cur===LAST;
+  $('stage').textContent = cur===0?'開始' : cur===1?'① 觀念破冰' : cur===LAST?'③ 過關總結' : '② 迷思挑戰';
+  bar();
+  let h='';
+  if(cur===0){
+    h=`<div class="screen hero"><div class="unit">${esc(D.unit)}</div><h2>${esc(D.title)}</h2><p>${rich(D.subtitle)}</p><button class="big" id="go1">開始闖關 ▶</button></div>`;
+    main.innerHTML=h; $('go1').onclick=()=>{sTap();go(1);}; return;
+  }
+  if(cur===1){
+    const n=D.intro.length;
+    h=`<div class="screen"><div class="q-head"><span class="q-no">破冰</span><div class="q-text">${rich(D.introPrompt||'點一點卡片，翻開今天的關鍵觀念！')}</div></div>`+
+      `<div class="intro-grid" style="grid-template-columns:repeat(${n},1fr)">`+
+      D.intro.map((c,k)=>`<div class="flip" data-k="${k}"><div class="flip-in"><div class="face front"><div class="em">${esc(c.icon)}</div><h3>${esc(c.title)}</h3><p>點我翻開</p></div><div class="face back"><div>${rich(c.text)}</div></div></div></div>`).join('')+
+      `</div></div><button class="big nav-next show" id="goQ">開始挑戰 ▶</button>`;
+    main.innerHTML=h;
+    main.querySelectorAll('.flip').forEach(f=>f.onclick=()=>{f.classList.toggle('open');sTap();});
+    $('goQ').onclick=()=>go(2); return;
+  }
+  if(cur===LAST){
+    const ok=firstTry.filter((v,i)=>v&&solved[i]).length, all=solved.filter(Boolean).length;
+    const star=all<N?1:(ok>=N*0.8?3:ok>=N*0.5?2:1);
+    h=`<div class="screen hero"><div class="stars">${'⭐'.repeat(star)}${'☆'.repeat(3-star)}</div>`+
+      `<h2 style="font-size:clamp(30px,6vh + .8vw,90px)">過關總結</h2>`+
+      `<p>完成 ${all}/${N} 關，一次答對 ${ok} 關</p>`+
+      `<div class="sum-grid">${D.summary.map(s=>`<div class="sum-card"><span class="h">${esc(s.title)}</span>${rich(s.text)}</div>`).join('')}</div></div>`;
+    main.innerHTML=h; if(all===N) sWin(); return;
+  }
+  const i=cur-2, q=D.questions[i];
+  if(q.type==='choice'){
+    const cols=q.options.length===2?'g2':q.options.length===3?'g3':'g2';
+    const keys='ABCD';
+    h=`<div class="screen q">${head(i,q,'選擇')}<div class="grid ${cols}">`+
+      q.options.map((o,k)=>`<button class="opt" data-k="${k}"><span class="k">${q.options.length===2&&q.tf?['○','✕'][k]:keys[k]}</span><span>${rich(o)}</span></button>`).join('')+
+      `</div><div class="explain" id="ex"></div></div>${nextBtn()}`;
+    main.innerHTML=h;
+    main.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ if(solved[i]&&b.classList.contains('ok'))return; const k=+b.dataset.k;
+      if(k===q.answer){b.classList.add('ok');main.querySelectorAll('.opt').forEach(x=>{if(x!==b)x.classList.add('done')});$('ex').innerHTML='✔ '+rich(q.explain||'');solveDone(i);}
+      else{b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');miss(i,(q.myths&&q.myths[k])||q.myth);} });
+    if(solved[i]){const b=main.querySelector(`.opt[data-k="${q.answer}"]`);b.classList.add('ok');main.querySelectorAll('.opt').forEach(x=>{if(x!==b)x.classList.add('done')});$('ex').innerHTML='✔ '+rich(q.explain||'');main.querySelector('.nav-next').classList.add('show');}
+  }
+  else if(q.type==='order'){
+    const items=q.items.map((t,k)=>({t,k})); const sh=shuffle(items);
+    let step=0;
+    h=`<div class="screen q">${head(i,q,'排順序')}<div class="slots">`+q.items.map((_,k)=>`<div class="slot" id="s${k}"><b>${k+1}</b></div>`).join('')+
+      `</div><div class="grid ${q.items.length>4?'g3':'g2'}">`+sh.map(o=>`<button class="opt" data-k="${o.k}">${rich(o.t)}</button>`).join('')+
+      `</div><div class="explain" id="ex"></div></div>${nextBtn()}`;
+    main.innerHTML=h;
+    const fill=(k)=>{const s=$('s'+step);s.classList.add('fill');s.innerHTML=`<b>${step+1}</b>${rich(q.items[k])}`;step++;};
+    main.querySelectorAll('.grid .opt').forEach(b=>b.onclick=()=>{ const k=+b.dataset.k;
+      if(k===step){b.classList.add('done');fill(k);sTap(); if(step===q.items.length){$('ex').innerHTML='✔ '+rich(q.explain||'');solveDone(i);} }
+      else{b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');miss(i,q.myth);} });
+    if(solved[i]){q.items.forEach((_,k)=>{fill(k);});main.querySelectorAll('.grid .opt').forEach(b=>b.classList.add('done'));$('ex').innerHTML='✔ '+rich(q.explain||'');main.querySelector('.nav-next').classList.add('show');}
+  }
+  else if(q.type==='match'){
+    const L=q.pairs.map((p,k)=>({t:p[0],k})), R=shuffle(q.pairs.map((p,k)=>({t:p[1],k})));
+    let sel=null, left=q.pairs.length;
+    h=`<div class="screen q">${head(i,q,'配對')}<div class="cols"><div class="col">`+L.map(o=>`<button class="opt L" data-k="${o.k}">${rich(o.t)}</button>`).join('')+
+      `</div><div class="col">`+R.map(o=>`<button class="opt R" data-k="${o.k}">${rich(o.t)}</button>`).join('')+`</div></div><div class="explain" id="ex"></div></div>${nextBtn()}`;
+    main.innerHTML=h;
+    main.querySelectorAll('.opt.L').forEach(b=>b.onclick=()=>{main.querySelectorAll('.opt.L').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=+b.dataset.k;sTap();});
+    main.querySelectorAll('.opt.R').forEach(b=>b.onclick=()=>{ if(sel===null){bubble('先點左邊一張卡，再點右邊配對的卡！');return;}
+      const k=+b.dataset.k;
+      if(k===sel){const l=main.querySelector(`.opt.L[data-k="${k}"]`);l.classList.remove('sel');l.classList.add('ok','done');b.classList.add('ok','done');sel=null;left--;sTap();
+        if(!left){$('ex').innerHTML='✔ '+rich(q.explain||'');solveDone(i);} }
+      else{b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');miss(i,(q.myths&&q.myths[sel])||q.myth);} });
+    if(solved[i]){main.querySelectorAll('.opt').forEach(b=>b.classList.add('ok','done'));$('ex').innerHTML='✔ '+rich(q.explain||'');main.querySelector('.nav-next').classList.add('show');}
+  }
+  else if(q.type==='sort'){
+    const it=shuffle(q.items.map((x,k)=>({t:x[0],b:x[1],k}))); let sel=null, left=it.length;
+    h=`<div class="screen q">${head(i,q,'分類')}<div class="grid ${it.length>6?'g4':'g3'}">`+it.map(o=>`<button class="opt I" data-k="${o.k}" data-b="${o.b}">${rich(o.t)}</button>`).join('')+
+      `</div><div class="buckets" style="grid-template-columns:repeat(${q.buckets.length},1fr)">`+q.buckets.map((b,k)=>`<button class="bucket" data-b="${k}">${esc(b)}<small id="bk${k}"></small></button>`).join('')+
+      `</div><div class="explain" id="ex"></div></div>${nextBtn()}`;
+    main.innerHTML=h;
+    const counts=q.buckets.map(()=>[]);
+    main.querySelectorAll('.opt.I').forEach(b=>b.onclick=()=>{main.querySelectorAll('.opt.I').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=b;sTap();});
+    main.querySelectorAll('.bucket').forEach(bk=>bk.onclick=()=>{ if(!sel){bubble('先點上面一張卡，再點它屬於的籃子！');return;}
+      const want=+sel.dataset.b, got=+bk.dataset.b;
+      if(want===got){sel.classList.remove('sel');sel.classList.add('done');counts[got].push(sel.textContent);$('bk'+got).textContent=counts[got].join('、');sel=null;left--;sTap();
+        if(!left){$('ex').innerHTML='✔ '+rich(q.explain||'');solveDone(i);} }
+      else{const m=(q.myths&&q.myths[sel.dataset.k])||q.myth; sel.classList.remove('bad');void sel.offsetWidth;sel.classList.add('bad');miss(i,m);} });
+    if(solved[i]){q.items.forEach(x=>counts[x[1]].push(x[0]));counts.forEach((c,k)=>$('bk'+k).textContent=c.join('、'));main.querySelectorAll('.opt.I').forEach(b=>b.classList.add('done'));$('ex').innerHTML='✔ '+rich(q.explain||'');main.querySelector('.nav-next').classList.add('show');}
+  }
+  const nb=main.querySelector('.nav-next'); if(nb) nb.onclick=()=>go(cur+1);
+}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);});
+render();
+})();
+</script>
+</body>
+</html>
