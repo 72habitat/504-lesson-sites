@@ -1,0 +1,4262 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>南一五上國語｜全冊句型仿寫練功坊（1～12課）</title>
+<style>
+  :root {
+    --bg-cream: #fffdf4;
+    --dot-color: #fde68a;
+    --ink: #292524;
+    --ink-soft: #57534e;
+    --ink-muted: #78716c;
+    --card-bg: #ffffff;
+    --yellow-border: #facc15;
+    --yellow-soft: #fefce8;
+    --green-border: #4ade80;
+    --green-soft: #f0fdf4;
+    --green-deep: #15803d;
+    --orange-main: #ea580c;
+    --orange-soft: #fff7ed;
+    --radius-xl: 24px;
+    --radius-lg: 18px;
+    --radius-md: 14px;
+    --shadow-card: 0 6px 18px rgba(120, 90, 30, 0.08);
+    --shadow-hover: 0 12px 26px rgba(120, 90, 30, 0.14);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+    color: var(--ink);
+    background-color: var(--bg-cream);
+    background-image: radial-gradient(var(--dot-color) 2.2px, transparent 2.2px);
+    background-size: 26px 26px;
+    min-height: 100vh;
+    line-height: 1.65;
+    transition: font-size 0.2s ease;
+  }
+
+  body.projector-mode {
+    font-size: 19px;
+  }
+  body.projector-mode .pattern-card-title { font-size: 1.4rem; }
+  body.projector-mode .example-text { font-size: 1.35rem; line-height: 1.85; }
+  body.projector-mode textarea.write-box { font-size: 1.35rem; }
+
+  /* Top Bar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(255, 253, 244, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 2px solid #fef08a;
+  }
+  .topbar-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .brand-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #fde047, #fb923c);
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    box-shadow: 0 3px 10px rgba(251, 146, 60, 0.3);
+  }
+  .brand-title {
+    font-weight: 800;
+    font-size: 1.15rem;
+    color: #422006;
+    letter-spacing: 0.02em;
+  }
+  .brand-sub {
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+    font-weight: 600;
+  }
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .pill-btn {
+    appearance: none;
+    border: 2px solid #e7e5e4;
+    background: #ffffff;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding: 7px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.16s ease;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  }
+  .pill-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    border-color: #facc15;
+  }
+  .pill-btn.active-sound {
+    background: #fef9c3;
+    border-color: #facc15;
+    color: #854d0e;
+  }
+  .pill-btn.active-proj {
+    background: #e0f2fe;
+    border-color: #38bdf8;
+    color: #0369a1;
+  }
+  .pill-btn.btn-portfolio {
+    background: #f0fdf4;
+    border-color: #4ade80;
+    color: #166534;
+  }
+
+  .container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 22px 20px 64px;
+  }
+
+  /* Hero Card (matching observed yellow rounded border + green progress box) */
+  .hero-card {
+    background: linear-gradient(135deg, #ffffff 0%, #fffbeb 100%);
+    border: 3px solid var(--yellow-border);
+    border-radius: var(--radius-xl);
+    padding: 24px 28px;
+    box-shadow: var(--shadow-card);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 20px;
+    align-items: center;
+    margin-bottom: 22px;
+  }
+  @media (max-width: 760px) {
+    .hero-card {
+      grid-template-columns: 1fr;
+      padding: 20px;
+    }
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #fef08a;
+    color: #854d0e;
+    font-weight: 800;
+    font-size: 0.85rem;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .hero-title {
+    margin: 0 0 8px;
+    font-size: 1.75rem;
+    font-weight: 900;
+    color: #422006;
+    line-height: 1.3;
+  }
+  .hero-desc {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 1rem;
+  }
+  .progress-box {
+    background: var(--green-soft);
+    border: 2.5px solid var(--green-border);
+    border-radius: 20px;
+    padding: 16px 22px;
+    min-width: 240px;
+    text-align: center;
+  }
+  .progress-label {
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: var(--green-deep);
+    margin-bottom: 4px;
+  }
+  .progress-numbers {
+    font-size: 1.85rem;
+    font-weight: 900;
+    color: #14532d;
+    line-height: 1.2;
+  }
+  .progress-sub {
+    font-size: 0.82rem;
+    color: #15803d;
+    font-weight: 700;
+    margin-top: 4px;
+  }
+  .progress-track {
+    height: 10px;
+    background: #dcfce7;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 10px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #22c55e, #16a34a);
+    border-radius: 999px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+
+  /* Filter Panel */
+  .filter-panel {
+    background: rgba(255, 255, 255, 0.92);
+    border: 2px solid #f5f5f4;
+    border-radius: var(--radius-lg);
+    padding: 16px 18px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    margin-bottom: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .filter-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .filter-row-label {
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--ink-muted);
+    min-width: 56px;
+  }
+  .chip {
+    border: 2px solid #e7e5e4;
+    background: #fafaf9;
+    color: var(--ink-soft);
+    font-family: inherit;
+    font-size: 0.86rem;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .chip:hover {
+    border-color: #fbbf24;
+    background: #fffbeb;
+  }
+  .chip.active {
+    background: #f59e0b;
+    border-color: #d97706;
+    color: #ffffff;
+    box-shadow: 0 3px 8px rgba(245, 158, 11, 0.28);
+  }
+  .chip.lesson-chip {
+    font-size: 0.83rem;
+    padding: 4px 11px;
+  }
+  .chip.lesson-chip.active {
+    background: #0ea5e9;
+    border-color: #0284c7;
+    color: #ffffff;
+    box-shadow: 0 3px 8px rgba(14, 165, 233, 0.25);
+  }
+  .filter-tools {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-top: 6px;
+    border-top: 1px dashed #e7e5e4;
+  }
+  .search-input, .type-select {
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 12px;
+    border: 2px solid #e7e5e4;
+    background: #ffffff;
+    color: var(--ink);
+    outline: none;
+  }
+  .search-input:focus, .type-select:focus {
+    border-color: #f59e0b;
+  }
+  .search-input {
+    flex: 1;
+    min-width: 180px;
+  }
+  .filter-count {
+    margin-left: auto;
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: var(--ink-soft);
+  }
+
+  /* 2-Column Pattern Card Grid */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  @media (max-width: 780px) {
+    .cards-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Color themes for cards (pastel borders & pills like the original) */
+  .theme-0 { --c-border: #7dd3fc; --c-pill-bg: #e0f2fe; --c-pill-text: #0369a1; --c-soft: #f0f9ff; }
+  .theme-1 { --c-border: #6ee7b7; --c-pill-bg: #d1fae5; --c-pill-text: #047857; --c-soft: #ecfdf5; }
+  .theme-2 { --c-border: #fdba74; --c-pill-bg: #ffedd5; --c-pill-text: #c2410c; --c-soft: #fff7ed; }
+  .theme-3 { --c-border: #c4b5fd; --c-pill-bg: #ede9fe; --c-pill-text: #6d28d9; --c-soft: #f5f3ff; }
+  .theme-4 { --c-border: #fda4af; --c-pill-bg: #ffe4e6; --c-pill-text: #be123c; --c-soft: #fff1f2; }
+  .theme-5 { --c-border: #5eead4; --c-pill-bg: #ccfbf1; --c-pill-text: #0f766e; --c-soft: #f0fdfa; }
+
+  .pattern-card {
+    background: var(--card-bg);
+    border: 3px solid var(--c-border);
+    border-radius: var(--radius-xl);
+    padding: 20px 22px;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    cursor: pointer;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+    position: relative;
+  }
+  .pattern-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+  }
+  .pattern-card.completed-card {
+    background: linear-gradient(180deg, #ffffff 0%, #f0fdf4 100%);
+  }
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .pattern-pill {
+    display: inline-block;
+    background: var(--c-pill-bg);
+    color: var(--c-pill-text);
+    font-weight: 900;
+    font-size: 1.15rem;
+    padding: 5px 14px;
+    border-radius: 999px;
+    letter-spacing: 0.02em;
+  }
+  .card-badges {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .progress-pill {
+    font-size: 0.82rem;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #f5f5f4;
+    color: #57534e;
+    border: 1.5px solid #e7e5e4;
+  }
+  .progress-pill.has-some {
+    background: #fef9c3;
+    color: #854d0e;
+    border-color: #fde047;
+  }
+  .progress-pill.all-done {
+    background: #dcfce7;
+    color: #166534;
+    border-color: #4ade80;
+  }
+  .lesson-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--ink-muted);
+  }
+  .type-tag {
+    background: #f5f5f4;
+    color: #44403c;
+    padding: 2px 9px;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    font-weight: 800;
+  }
+  .card-desc {
+    margin: 0;
+    color: var(--ink);
+    font-size: 0.96rem;
+    font-weight: 600;
+  }
+  .card-preview {
+    background: var(--c-soft);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    border-left: 4px solid var(--c-border);
+  }
+  .card-footer {
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1.5px dashed #f0ece4;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .kw-meta {
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: var(--ink-soft);
+  }
+  .start-link {
+    font-size: 0.96rem;
+    font-weight: 900;
+    color: var(--orange-main);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .pattern-card:hover .start-link {
+    transform: translateX(3px);
+    transition: transform 0.15s ease;
+  }
+
+  /* Highlighted keyword inside examples */
+  .kw-hl {
+    background: #fef08a;
+    color: #9a3412;
+    font-weight: 900;
+    padding: 1px 5px;
+    border-radius: 6px;
+    box-shadow: inset 0 -2px 0 #fbbf24;
+  }
+
+  /* ================= Practice View ================= */
+  .hidden { display: none !important; }
+
+  .practice-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+  .back-btn {
+    border: 2px solid #facc15;
+    background: #ffffff;
+    color: #713f12;
+    font-family: inherit;
+    font-weight: 800;
+    font-size: 0.95rem;
+    padding: 9px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+  }
+  .back-btn:hover { background: #fefce8; }
+  .prev-next-group {
+    display: flex;
+    gap: 8px;
+  }
+
+  .practice-header {
+    background: #ffffff;
+    border: 3px solid var(--c-border, #facc15);
+    border-radius: var(--radius-xl);
+    padding: 20px 24px;
+    box-shadow: var(--shadow-card);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .practice-title-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+  .practice-pattern-title {
+    font-size: 1.55rem;
+    font-weight: 900;
+    padding: 5px 16px;
+    border-radius: 999px;
+    background: var(--c-pill-bg, #fef08a);
+    color: var(--c-pill-text, #854d0e);
+  }
+  .practice-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 20px;
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .practice-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .panel-box {
+    background: #ffffff;
+    border: 2.5px solid #e7e5e4;
+    border-radius: var(--radius-xl);
+    padding: 20px 22px;
+    box-shadow: var(--shadow-card);
+  }
+  .panel-box.examples-panel {
+    border-color: #93c5fd;
+  }
+  .panel-box.try-panel {
+    border-color: #fbbf24;
+  }
+  .section-heading {
+    margin: 0 0 14px;
+    font-size: 1.12rem;
+    font-weight: 900;
+    color: #422006;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  /* Example Cards */
+  .example-card {
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+  .example-card.textbook-ex {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+  }
+  .example-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+  }
+  .ex-badge {
+    font-size: 0.78rem;
+    font-weight: 900;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #dbeafe;
+    color: #1d4ed8;
+  }
+  .ex-badge.extra {
+    background: #e0f2fe;
+    color: #0369a1;
+  }
+  .tts-btn {
+    border: 1.5px solid #cbd5e1;
+    background: #ffffff;
+    color: #334155;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .tts-btn:hover {
+    background: #fef9c3;
+    border-color: #facc15;
+    color: #854d0e;
+  }
+  .example-text {
+    margin: 0;
+    font-size: 1.05rem;
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* Warmup Cloze Quiz */
+  .warmup-box {
+    margin-top: 16px;
+    background: #fdf4ff;
+    border: 2px dashed #d8b4fe;
+    border-radius: 16px;
+    padding: 14px 16px;
+  }
+  .warmup-title {
+    font-size: 0.94rem;
+    font-weight: 900;
+    color: #6b21a8;
+    margin: 0 0 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .warmup-sentence {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #3b0764;
+    line-height: 1.9;
+    margin-bottom: 10px;
+  }
+  .blank-slot {
+    display: inline-block;
+    min-width: 64px;
+    text-align: center;
+    padding: 1px 10px;
+    margin: 0 3px;
+    border-bottom: 3px solid #9333ea;
+    background: #ffffff;
+    border-radius: 8px;
+    color: #7e22ce;
+    font-weight: 900;
+    cursor: pointer;
+  }
+  .blank-slot.filled {
+    background: #f3e8ff;
+    border-bottom-color: #7e22ce;
+  }
+  .blank-slot.correct {
+    background: #dcfce7;
+    border-bottom-color: #16a34a;
+    color: #15803d;
+  }
+  .warmup-choices {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .choice-chip {
+    border: 2px solid #c084fc;
+    background: #ffffff;
+    color: #6b21a8;
+    font-family: inherit;
+    font-weight: 800;
+    font-size: 0.92rem;
+    padding: 5px 13px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .choice-chip:hover { background: #f3e8ff; }
+  .choice-chip:disabled { opacity: 0.4; cursor: default; }
+  .warmup-feedback {
+    font-size: 0.88rem;
+    font-weight: 800;
+    min-height: 22px;
+  }
+
+  /* 5 Guided Paths ("換你試試看") */
+  .path-tabs {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 560px) {
+    .path-tabs {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .path-tab {
+    border: 2px solid #e7e5e4;
+    background: #fafaf9;
+    border-radius: 14px;
+    padding: 8px 6px;
+    cursor: pointer;
+    text-align: center;
+    font-family: inherit;
+    transition: all 0.15s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+  .path-tab:hover {
+    border-color: #fbbf24;
+    background: #fffbeb;
+  }
+  .path-tab.active {
+    background: #fef08a;
+    border-color: #eab308;
+    box-shadow: 0 3px 10px rgba(234, 179, 8, 0.25);
+  }
+  .path-tab.done {
+    border-color: #4ade80;
+    background: #f0fdf4;
+  }
+  .path-tab.done.active {
+    background: #bbf7d0;
+    border-color: #16a34a;
+  }
+  .path-num {
+    font-size: 0.78rem;
+    font-weight: 900;
+    color: var(--ink-muted);
+  }
+  .path-tab.active .path-num { color: #713f12; }
+  .path-tab.done .path-num { color: #166534; }
+  .path-name {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+
+  .path-guide-box {
+    background: #fffbeb;
+    border: 2px solid #fde68a;
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+  }
+  .guide-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+  }
+  .guide-title {
+    font-weight: 900;
+    font-size: 1rem;
+    color: #92400e;
+  }
+  .scaffold-toggle {
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1.5px solid #fbbf24;
+    background: #ffffff;
+    color: #b45309;
+    cursor: pointer;
+  }
+  .scaffold-toggle:hover { background: #fef3c7; }
+  .guide-hint {
+    margin: 0 0 8px;
+    font-size: 0.92rem;
+    color: #78350f;
+    font-weight: 600;
+  }
+  .scaffold-box {
+    background: #ffffff;
+    border: 1.5px dashed #f59e0b;
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 0.94rem;
+    color: #9a3412;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .insert-scaffold-btn {
+    border: none;
+    background: #ffedd5;
+    color: #c2410c;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .insert-scaffold-btn:hover { background: #fed7aa; }
+
+  /* Keyword Live Checklist */
+  .kw-checklist {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .kw-check-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    background: #f5f5f4;
+    color: #78716c;
+    border: 2px solid #e7e5e4;
+    transition: all 0.2s ease;
+    cursor: pointer;
+  }
+  .kw-check-item:hover { border-color: #f59e0b; }
+  .kw-check-item.ok {
+    background: #dcfce7;
+    color: #15803d;
+    border-color: #4ade80;
+  }
+
+  textarea.write-box {
+    width: 100%;
+    min-height: 120px;
+    border: 2.5px solid #d6d3d1;
+    border-radius: 16px;
+    padding: 14px 16px;
+    font-family: inherit;
+    font-size: 1.08rem;
+    font-weight: 600;
+    color: var(--ink);
+    resize: vertical;
+    outline: none;
+    line-height: 1.75;
+    background: #ffffff;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  textarea.write-box:focus {
+    border-color: #f59e0b;
+    box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.2);
+  }
+
+  .write-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+  .primary-btn {
+    border: none;
+    background: linear-gradient(135deg, #f97316, #ea580c);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 900;
+    padding: 11px 22px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 5px 14px rgba(234, 88, 12, 0.3);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .primary-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(234, 88, 12, 0.36);
+  }
+  .secondary-btn {
+    border: 2px solid #e7e5e4;
+    background: #ffffff;
+    color: var(--ink-soft);
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 800;
+    padding: 9px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .secondary-btn:hover { background: #fafaf9; border-color: #d6d3d1; }
+
+  .feedback-banner {
+    margin-top: 12px;
+    padding: 12px 15px;
+    border-radius: 14px;
+    font-weight: 800;
+    font-size: 0.94rem;
+    display: none;
+  }
+  .feedback-banner.show { display: block; animation: popIn 0.22s ease; }
+  .feedback-banner.success {
+    background: #dcfce7;
+    border: 2px solid #4ade80;
+    color: #14532d;
+  }
+  .feedback-banner.warn {
+    background: #fff7ed;
+    border: 2px solid #fdba74;
+    color: #9a3412;
+  }
+  @keyframes popIn {
+    from { opacity: 0; transform: translateY(4px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* Saved Sentences for Current Pattern */
+  .saved-list-section {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 2px dashed #f5f5f4;
+  }
+  .saved-item {
+    background: #f0fdf4;
+    border: 1.5px solid #bbf7d0;
+    border-radius: 14px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .saved-item-body {
+    flex: 1;
+  }
+  .saved-item-tag {
+    font-size: 0.76rem;
+    font-weight: 900;
+    color: #15803d;
+    margin-bottom: 2px;
+  }
+  .saved-item-text {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: #1c1917;
+  }
+  .saved-item-btns {
+    display: flex;
+    gap: 4px;
+  }
+  .mini-icon-btn {
+    border: 1px solid #d6d3d1;
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 4px 8px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    font-weight: 700;
+  }
+  .mini-icon-btn:hover { background: #fef9c3; }
+
+  /* Modal (Portfolio / Export) */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(28, 25, 23, 0.55);
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    background: #ffffff;
+    border: 3px solid #facc15;
+    border-radius: 24px;
+    max-width: 820px;
+    width: 100%;
+    max-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+  }
+  .modal-head {
+    padding: 16px 22px;
+    background: #fefce8;
+    border-bottom: 2px solid #fef08a;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .modal-head h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 900;
+    color: #422006;
+  }
+  .modal-body {
+    padding: 18px 22px;
+    overflow-y: auto;
+    flex: 1;
+  }
+  .student-info-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+    background: #fafaf9;
+    padding: 12px;
+    border-radius: 14px;
+    border: 1.5px solid #e7e5e4;
+  }
+  .student-info-row input {
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 700;
+    padding: 6px 10px;
+    border: 1.5px solid #d6d3d1;
+    border-radius: 10px;
+    width: 140px;
+  }
+  .modal-foot {
+    padding: 14px 22px;
+    border-top: 2px solid #f5f5f4;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+    background: #fafaf9;
+  }
+  .portfolio-group {
+    margin-bottom: 16px;
+    border: 1.5px solid #e7e5e4;
+    border-radius: 14px;
+    padding: 12px 14px;
+  }
+  .portfolio-group-title {
+    font-weight: 900;
+    color: #0369a1;
+    margin-bottom: 6px;
+  }
+  .portfolio-row {
+    padding: 6px 0;
+    border-top: 1px dashed #e7e5e4;
+    font-size: 0.95rem;
+  }
+  .empty-state {
+    text-align: center;
+    padding: 36px 20px;
+    color: var(--ink-muted);
+    font-weight: 700;
+  }
+
+  /* Celebration Confetti Canvas */
+  #confettiCanvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 200;
+  }
+
+  /* Print Stylesheet */
+  @media print {
+    body { background: #ffffff !important; }
+    .topbar, #homeView, #practiceView, .modal-foot, .no-print { display: none !important; }
+    .modal-backdrop {
+      position: static !important;
+      background: transparent !important;
+      display: block !important;
+      padding: 0 !important;
+    }
+    .modal-card {
+      max-height: none !important;
+      border: none !important;
+      box-shadow: none !important;
+      max-width: 100% !important;
+    }
+    .modal-body { overflow: visible !important; }
+  }
+</style>
+</head>
+<body>
+<canvas id="confettiCanvas"></canvas>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand" id="brandHomeBtn" title="回到句型總覽">
+      <div class="brand-icon">✏️</div>
+      <div>
+        <div class="brand-title">南一五上國語｜全冊句型仿寫練功坊</div>
+        <div class="brand-sub">青埔國小 504 班｜第 1～12 課・39 個必學句型</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="pill-btn active-sound" id="soundToggleBtn" type="button">🔊 音效開</button>
+      <button class="pill-btn" id="projectorToggleBtn" type="button">🖥️ 投影大字</button>
+      <button class="pill-btn btn-portfolio" id="portfolioBtn" type="button">📋 我的作品集 (<span id="portfolioCountBadge">0</span>)</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- ==================== HOME VIEW ==================== -->
+  <section id="homeView">
+    <div class="hero-card">
+      <div>
+        <div class="hero-badge">📚 南一版國小國語五上（第 1～12 課全冊）</div>
+        <h1 class="hero-title">看例句、學句型，寫出仿寫句！</h1>
+        <p class="hero-desc">
+          完整收錄五上 4 個單元、12 課共 <strong>39 個句型</strong>（含課文例句、補充例句與語音朗讀）。每個句型在「換你試試看」提供 <strong>5 條生活情境引導路徑</strong>，即時檢查指定詞，陪你寫出精彩好句子！
+        </p>
+      </div>
+      <div class="progress-box">
+        <div class="progress-label">🌟 累計完成進度</div>
+        <div class="progress-numbers"><span id="totalDoneNum">0</span> / <span id="totalTargetNum">195</span></div>
+        <div class="progress-sub" id="masteredPatternsText">已練習 0 / 39 個句型</div>
+        <div class="progress-track">
+          <div class="progress-fill" id="totalProgressBar"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="filter-panel">
+      <div class="filter-row" id="unitFilterRow">
+        <span class="filter-row-label">單元篩選</span>
+        <button class="chip active" data-unit="ALL" type="button">全部單元（1～12課）</button>
+        <button class="chip" data-unit="第壹單元" type="button">第壹單元・品格小學堂（1–3課）</button>
+        <button class="chip" data-unit="第貳單元" type="button">第貳單元・自然筆記（4–6課）</button>
+        <button class="chip" data-unit="第參單元" type="button">第參單元・用心看世界（7–9課）</button>
+        <button class="chip" data-unit="第肆單元" type="button">第肆單元・作家風華（10–12課）</button>
+      </div>
+      <div class="filter-row" id="lessonFilterRow">
+        <span class="filter-row-label">課次選擇</span>
+      </div>
+      <div class="filter-tools">
+        <input type="search" id="searchInput" class="search-input" placeholder="🔍 搜尋句型、關聯詞或例句（例如：即使、不僅、高第…）" />
+        <select id="typeSelect" class="type-select" aria-label="依複句類型篩選">
+          <option value="ALL">全部複句類型</option>
+        </select>
+        <select id="statusSelect" class="type-select" aria-label="依完成狀態篩選">
+          <option value="ALL">全部進度</option>
+          <option value="TODO">尚未滿分（未達5句）</option>
+          <option value="STARTED">已開始練習</option>
+          <option value="DONE">已完成（5/5句）</option>
+        </select>
+        <span class="filter-count" id="filterCountText">顯示 39 個句型</span>
+      </div>
+    </div>
+
+    <div class="cards-grid" id="cardsGrid"></div>
+  </section>
+
+  <!-- ==================== PRACTICE VIEW ==================== -->
+  <section id="practiceView" class="hidden">
+    <div class="practice-nav">
+      <button class="back-btn" id="backToHomeBtn" type="button">← 返回句型總表</button>
+      <div class="prev-next-group">
+        <button class="pill-btn" id="prevPatternBtn" type="button">◀ 上一個句型</button>
+        <button class="pill-btn" id="nextPatternBtn" type="button">下一個句型 ▶</button>
+      </div>
+    </div>
+
+    <div class="practice-header" id="practiceHeader">
+      <div>
+        <div class="practice-title-row">
+          <span class="practice-pattern-title" id="pPatternTitle"></span>
+          <span class="type-tag" id="pTypeTag"></span>
+          <span class="lesson-meta" id="pLessonMeta"></span>
+        </div>
+        <p class="card-desc" id="pDesc"></p>
+      </div>
+      <div>
+        <span class="progress-pill" id="pProgressPill" style="font-size:0.98rem; padding:7px 14px;">進度 0 / 5 句</span>
+      </div>
+    </div>
+
+    <div class="practice-layout">
+      <!-- Left: Examples + Warmup -->
+      <div class="panel-box examples-panel">
+        <h2 class="section-heading">
+          <span>📖 課文例句與補充例句</span>
+          <span style="font-size:0.8rem; color:#64748b; font-weight:700;">點「朗讀」聽示範</span>
+        </h2>
+        <div id="examplesContainer"></div>
+
+        <div class="warmup-box">
+          <div class="warmup-title">
+            <span>🧩 暖身小挑戰：填入正確指定詞</span>
+            <button class="scaffold-toggle" id="nextWarmupBtn" type="button" style="border-color:#c084fc; color:#6b21a8;">換一題</button>
+          </div>
+          <div class="warmup-sentence" id="warmupSentence"></div>
+          <div class="warmup-choices" id="warmupChoices"></div>
+          <div class="warmup-feedback" id="warmupFeedback"></div>
+        </div>
+      </div>
+
+      <!-- Right: Try It Yourself (5 Paths) -->
+      <div class="panel-box try-panel">
+        <h2 class="section-heading">
+          <span>✍️ 換你試試看（5 條情境路徑）</span>
+          <span id="currentPathStatus" style="font-size:0.84rem; font-weight:800; color:#b45309;">路徑 1 / 5</span>
+        </h2>
+
+        <div class="path-tabs" id="pathTabs"></div>
+
+        <div class="path-guide-box">
+          <div class="guide-top">
+            <span class="guide-title" id="guideTitle"></span>
+            <button class="scaffold-toggle" id="toggleScaffoldBtn" type="button">💡 隱藏句型提示框</button>
+          </div>
+          <p class="guide-hint" id="guideHint"></p>
+          <div class="scaffold-box" id="scaffoldBox">
+            <span id="scaffoldText"></span>
+            <button class="insert-scaffold-btn" id="insertScaffoldBtn" type="button">帶入開頭句架</button>
+          </div>
+        </div>
+
+        <div style="font-size:0.86rem; font-weight:800; color:#57534e; margin-bottom:6px;">
+          🎯 指定詞即時檢核（點擊可快速插入游標處）：
+        </div>
+        <div class="kw-checklist" id="kwChecklist"></div>
+
+        <textarea id="writeInput" class="write-box" placeholder="在這裡寫下你的仿寫句吧！記得用上所有指定詞，並在句尾加上標點符號喔。"></textarea>
+
+        <div class="write-actions">
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="secondary-btn" id="readMineBtn" type="button">🔊 念念看我的句子</button>
+            <button class="secondary-btn" id="clearInputBtn" type="button">🧹 清空</button>
+          </div>
+          <button class="primary-btn" id="submitSentenceBtn" type="button">✨ 檢查並儲存句子</button>
+        </div>
+
+        <div class="feedback-banner" id="feedbackBanner"></div>
+
+        <div class="saved-list-section">
+          <div class="section-heading" style="font-size:0.98rem; margin-bottom:10px;">
+            <span>🌟 本句型已完成的仿寫句</span>
+          </div>
+          <div id="patternSavedList"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ==================== PORTFOLIO MODAL ==================== -->
+<div class="modal-backdrop" id="portfolioModal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2>📋 我的南一五上句型仿寫作品集</h2>
+      <button class="pill-btn no-print" id="closePortfolioBtn" type="button">✕ 關閉</button>
+    </div>
+    <div class="modal-body">
+      <div class="student-info-row">
+        <label>班級：<input type="text" id="studentClass" value="504" placeholder="例如 504" /></label>
+        <label>座號：<input type="text" id="studentNo" placeholder="例如 08" /></label>
+        <label>姓名：<input type="text" id="studentName" placeholder="請輸入姓名" /></label>
+      </div>
+      <div id="portfolioContent"></div>
+    </div>
+    <div class="modal-foot no-print">
+      <button class="secondary-btn" id="resetAllBtn" type="button" style="margin-right:auto; color:#b91c1c; border-color:#fecaca;">🗑️ 清除全部進度</button>
+      <button class="secondary-btn" id="copyPortfolioBtn" type="button">📋 複製全部文字</button>
+      <button class="secondary-btn" id="downloadTxtBtn" type="button">💾 下載文字檔 (.txt)</button>
+      <button class="primary-btn" id="printPortfolioBtn" type="button" style="padding:9px 18px; font-size:0.92rem;">🖨️ 列印學習單</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const PATTERNS = [
+  {
+    "id": "L01-1",
+    "unit": "第壹單元",
+    "unitName": "品格小學堂",
+    "lessonNum": 1,
+    "lessonName": "幸福筆記本",
+    "pattern": "……接著……",
+    "type": "連貫複句",
+    "keywords": [
+      "接著"
+    ],
+    "keywordDisplay": "接著",
+    "desc": "用「接著」連接先後連續發生的動作，前後順序不可顛倒。",
+    "textbookEx": "進門時，孩子們一擁而上，帶著燦爛的笑臉，給我大大的擁抱，接著興高采烈的分享當天在學校做的事。",
+    "extraEx": [
+      "大掃除時，我們將桌椅搬出去，接著開始刷教室的地板。",
+      "這棵樹的枝椏先是冒出綠芽，接著長出了茂密的綠葉。"
+    ],
+    "requireQuestion": false,
+    "paths": [
+      {
+        "tag": "校園生活",
+        "title": "放學回到家",
+        "hint": "先做哪一件事，再接著做什麼？",
+        "scaffold": "放學回到家，我先＿＿＿＿，接著＿＿＿＿。"
+      },
+      {
+        "tag": "打掃合作",
+        "title": "班級大掃除",
+        "hint": "描寫打掃教室的先後步驟。",
+        "scaffold": "打掃時間一到，我們＿＿＿＿，接著＿＿＿＿。"
+      },
+      {
+        "tag": "自然觀察",
+        "title": "植物的成長",
+        "hint": "描寫種子發芽或天氣變化的順序。",
+        "scaffold": "春天來了，花園裡＿＿＿＿，接著＿＿＿＿。"
+      },
+      {
+        "tag": "廚藝體驗",
+        "title": "動手做點心",
+        "hint": "試著寫出做早餐或點心的連續動作。",
+        "scaffold": "做三明治時，我把＿＿＿＿，接著＿＿＿＿。"
+      },
+      {
+        "tag": "比賽時刻",
+        "title": "運動會賽跑",
+        "hint": "寫出鳴槍起跑後發生的連續畫面。",
+        "scaffold": "裁判一吹哨，選手們＿＿＿＿，接著＿＿＿＿。"
+      }
+    ]
+  },
+  {
+    "id": "L01-2",
+    "unit": "第壹單元",
+    "unitName": "品格小學堂",
+    "lessonNum": 1,
+    "lessonName": "幸福筆記本",
+    "pattern": "即使……也……",
+    "type": "假設複句",
+    "keywords": [
+      "即使",
+      "也"
+    ],
+    "keywordDisplay": "即使、也",
+    "desc": "面對生活中的困難或考驗，用「即使……也……」表達依然堅持、不改變的態度。",
+    "textbookEx": "有時，即使遇上不好的事，也能有機會感受幸福。",
+    "extraEx": [
+      "小可很期待明天開始的連假，即使可能下雨，也不減她想出遊的興致。",
+      "即使這件事情難以完成，小安也會盡最大的力量去做好它。"
+    ],
+    "requireQuestion": false,
+    "paths": [
+      {
+        "tag": "勇敢堅持",
+        "title": "遇到困難不放棄",
+        "hint": "假設遇到很困難的功課或比賽，你會怎麼做？",
+        "scaffold": "即使＿＿＿＿，我也＿＿＿＿。"
+      },
+      {
+        "tag": "天氣變化",
+        "title": "風雨無阻的約定",
+        "hint": "如果出遊或上學時天氣不好，心情或行動會如何？",
+        "scaffold": "即使明天＿＿＿＿，我們也＿＿＿＿。"
+      },
+      {
+        "tag": "學習態度",
+        "title": "練習新才藝",
+        "hint": "學樂器、畫畫或運動跌倒時，仍然堅持下去。",
+        "scaffold": "練習＿＿＿＿時，即使＿＿＿＿，也＿＿＿＿。"
+      },
+      {
+        "tag": "溫暖親情",
+        "title": "家人的陪伴",
+        "hint": "家人很忙碌或很疲累，依然默默關心你。",
+        "scaffold": "即使爸爸媽媽＿＿＿＿，他們也＿＿＿＿。"
+      },
+      {
+        "tag": "友誼可貴",
+        "title": "好朋友的情誼",
+        "hint": "即使分隔兩地或偶爾意見不同，友誼仍然不變。",
+        "scaffold": "即使我們＿＿＿＿，也＿＿＿＿。"
+      }
+    ]
+  },
+  {
+    "id": "L01-3",
+    "unit": "第壹單元",
+    "unitName": "品格小學堂",
+    "lessonNum": 1,
+    "lessonName": "幸福筆記本",
+    "pattern": "要是……就……",
+    "type": "假設複句",
+    "keywords": [
+      "要是",
+      "就"
+    ],
+    "keywordDisplay": "要是、就",
+    "desc": "先提出一個假設的情況，再推論在這種情況下會發生的結果。",
+    "textbookEx": "要是能再謹慎一點，多注意死角，或是再找個更好停的車位，這樣的事也許就不會發生。",
+    "extraEx": [
+      "要是這個假日天氣轉晴，我們全家就會去山上露營。",
+      "要是我前一天先整理好書包、早點上床睡覺，今天就不會慌慌張張的出門上學。"
+    ],
+    "requireQuestion": false,
+    "paths": [
+      {
+        "tag": "假日計畫",
+        "title": "週末好天氣",
+        "hint": "假設假日天氣很好，你想和家人去哪裡？",
+        "scaffold": "要是這個週末＿＿＿＿，我們就＿＿＿＿。"
+      },
+      {
+        "tag": "自我反省",
+        "title": "提早做好準備",
+        "hint": "回想一次粗心或忘東忘西的經驗，如果早點準備會怎樣？",
+        "scaffold": "要是我昨天＿＿＿＿，今天就不＿＿＿＿。"
+      },
+      {
+        "tag": "考試複習",
+        "title": "認真複習功課",
+        "hint": "假設考前有按部就班複習，結果會如何？",
+        "scaffold": "要是段考前＿＿＿＿，就＿＿＿＿。"
+      },
+      {
+        "tag": "環保愛地球",
+        "title": "愛護環境行動",
+        "hint": "假設每個人都能做到節能減碳，地球會變怎樣？",
+        "scaffold": "要是每個人都能＿＿＿＿，地球就＿＿＿＿。"
+      },
+      {
+        "tag": "奇思妙想",
+        "title": "如果我有超能力",
+        "hint": "發揮想像力，假設你能飛或會魔法，你想做什麼？",
+        "scaffold": "要是我擁有＿＿＿＿，我就＿＿＿＿。"
+      }
+    ]
+  },
+  {
+    "id": "L01-4",
+    "unit": "第壹單元",
+    "unitName": "品格小學堂",
+    "lessonNum": 1,
+    "lessonName": "幸福筆記本",
+    "pattern": "……或是……",
+    "type": "選擇複句",
+    "keywords": [
+      "或是"
+    ],
+    "keywordDisplay": "或是",
+    "desc": "列出兩個以上的選項，表示從中挑選其中一項。",
+    "textbookEx": "要是能再謹慎一點，多注意死角，或是再找個更好停的車位，這樣的事也許就不會發生。",
+    "extraEx": [
+      "放學後，我想去文具店買文具，或是到書店買書。",
+      "今天晚上，你想要吃中式料理、日式料理或是義式料理？"
+    ],
+    "requireQuestion": false,
+    "paths": [
+      {
+        "tag": "課後時光",
+        "title": "放學後的安排",
+        "hint": "寫出放學後你常做的兩種休閒選擇。",
+        "scaffold": "放學寫完功課後，我喜歡＿＿＿＿，或是＿＿＿＿。"
+      },
+      {
+        "tag": "美食選擇",
+        "title": "今晚吃什麼",
+        "hint": "列出兩種想吃的餐點來挑選。",
+        "scaffold": "今天的晚餐，我們可以吃＿＿＿＿，或是＿＿＿＿。"
+      },
+      {
+        "tag": "旅遊規畫",
+        "title": "假日去哪玩",
+        "hint": "寫出兩個想去的旅遊景點做選擇。",
+        "scaffold": "連假時，全家打算去＿＿＿＿，或是去＿＿＿＿。"
+      },
+      {
+        "tag": "社團活動",
+        "title": "下課做什麼",
+        "hint": "下課十分鐘你通常會選哪兩件事？",
+        "scaffold": "下課鐘響，同學們會去＿＿＿＿，或是留在教室＿＿＿＿。"
+      },
+      {
+        "tag": "閱讀喜好",
+        "title": "挑選課外書",
+        "hint": "到圖書館時，你喜歡挑哪兩類書籍？",
+        "scaffold": "來到圖書館，我常借＿＿＿＿，或是＿＿＿＿。"
+      }
+    ]
+  },
+  {
+    "id": "L01-5",
+    "unit": "第壹單元",
+    "unitName": "品格小學堂",
+    "lessonNum": 1,
+    "lessonName": "幸福筆記本",
+    "pattern": "沒有……也沒有……甚至……",
+    "type": "遞進複句",
+    "keywords": [
+      "沒有",
+      "也沒有",
+      "甚至"
+    ],
+    "keywordDisplay": "沒有、也沒有、甚至",
+    "desc": "先連續否定兩件事，再用「甚至」帶出程度更深一層的表現或結果。",
+    "textbookEx": "車主沒有責怪我，也沒有索取賠償，甚至分享停車技巧。",
+    "extraEx": [
+      "妹妹因為生病，沒有食慾，也沒有精神，甚至連轉開瓶蓋的力氣都沒有。",
+      "我們輸了比賽，教練沒有露出失望的表情，也沒有責罵我們，甚至笑著拍拍我們的肩膀，鼓勵大家繼續努力。"
+    ],
+    "requireQuestion": false,
+    "paths": [
+      {
+        "tag": "寬容體貼",
+        "title": "犯錯時的包容",
+        "hint": "寫一次你不小心做錯事，對方卻溫柔原諒還幫助你的經驗。",
+        "scaffold": "我不小心＿＿＿＿，＿＿沒有＿＿＿＿，也沒有＿＿＿＿，甚至＿＿＿＿。"
+      },
+      {
+        "tag": "生病體驗",
+        "title": "感冒不舒服",
+        "hint": "描寫生病時全身無力、程度越來越深的狀態。",
+        "scaffold": "弟弟發燒時，沒有＿＿＿＿，也沒有＿＿＿＿，甚至＿＿＿＿。"
+      },
+      {
+        "tag": "面對挫折",
+        "title": "輸球後的鼓勵",
+        "hint": "比賽沒得名時，老師或隊友如何暖心安慰大家？",
+        "scaffold": "雖然比賽落敗，＿＿沒有＿＿＿＿，也沒有＿＿＿＿，甚至＿＿＿＿。"
+      },
+      {
+        "tag": "專心致志",
+        "title": "投入一件事",
+        "hint": "寫出非常專心做某件事、完全不受干擾的樣子。",
+        "scaffold": "哥哥拼模型時，沒有＿＿＿＿，也沒有＿＿＿＿，甚至＿＿＿＿。"
+      },
+      {
+        "tag": "動物觀察",
+        "title": "害羞的小動物",
+        "hint": "描寫剛來到新環境的小貓或小狗的反應。",
+        "scaffold": "這隻剛來的小狗沒有＿＿＿＿，也沒有＿＿＿＿，甚至＿＿＿＿。"
+      }
+    ]
+  },
+  {
+    "id": "L02-1",
+    "unit": "第壹單元",
+    "unitName": "品格小學堂",
+    "lessonNum": 2,
+    "lessonName": "做人做事做長久",
+    "pattern": "……才……",
+    "type": "連貫複句",
+    "keywords": [
+      "才"
+    ],
+    "keywordDisplay": "才",
+    "desc": "用「才」連接先後進行的動作，強調必須先完成前一步，接著才進行下一步。",
+    "textbookEx": "小師傅先將所有必用工具，一件件按使用順序在窗口下排好，才爬上鐵梯開始工作。",
+    "extraEx": [
+      "裁縫師傅用粉筆在布料上做好記號後，才開始裁剪布料。",
+      "這群學生看見行人交通號誌綠燈亮起，確認左右無來車後，才過馬路。"
+    ],
+    "requireQuestion": false,
+    "paths": [
+      {
+        "tag": "交通安全",
+        "title": "平安過馬路",
+        "hint": "過馬路前要先確認什麼，才邁開腳步？",
+        "scaffold": "過馬路前，我先＿＿＿＿，才＿＿＿＿。"
+      },
+      {
+        "tag": "學習習慣",
+        "title": "完成作業再玩",
+        "hint": "寫出先完成該做的事，才去放鬆的自律習慣。",
+        "scaffold": "每天回家，我都會先把＿＿＿＿，才＿＿＿＿。"
+      },
+      {
+        "tag": "敬業職人",
+        "title": "仔細的事前準備",
+        "hint": "觀察廚師、畫家或理髮師工作前的準備動作。",
+        "scaffold": "師傅先將＿＿＿＿，才＿＿＿＿。"
+      },
+      {
+        "tag": "考試細心",
+        "title": "檢查考卷",
+        "hint": "寫完考卷後要先做什麼動作，才交卷？",
+        "scaffold": "寫完考卷後，我仔細＿＿＿＿，才＿＿＿＿。"
+      },
+      {
+        "tag": "衛生習慣",
+        "title": "用餐前的準備",
+        "hint": "吃飯前必須先做哪些清潔動作？",
+        "scaffold": "開動前，大家先＿＿＿＿，才＿＿＿＿。"
+      }
+    ]
+  },
+  {
+    "id": "L02-2",
+    "unit": "第壹單元",
+    "unitName": "品格小學堂",
+    "lessonNum": 2,
+    "lessonName": "做人做事做長久",
+    "pattern": "……再……",
+    "type": "連貫複句",
+    "keywords": [
+      "再"
+    ],
+    "keywordDisplay": "再",
+    "desc": "表示兩個動作依先後順序連續發生，讓敘述更有條理。",
+    "textbookEx": "他以自備的小掃把清掃地板，再拿抹布清潔牆壁，表現非常敬業。",
+    "extraEx": [
+      "寫作文時，要先擬好大綱，再開始下筆。",
+      "距離電影開始還有半小時，我們決定先買爆米花，再入場。"
+    ],
+    "requireQuestion": false,
+    "paths": [
+      {
+        "tag": "寫作步驟",
+        "title": "寫作文的方法",
+        "hint": "寫作或畫畫時，先做什麼步驟，再做下一步？",
+        "scaffold": "寫作文時，我會先＿＿＿＿，再＿＿＿＿。"
+      },
+      {
+        "tag": "家事小幫手",
+        "title": "幫忙整理家裡",
+        "hint": "描寫你幫忙掃地、洗碗或摺衣服的順序。",
+        "scaffold": "週末幫忙做家事，我先＿＿＿＿，再＿＿＿＿。"
+      },
+      {
+        "tag": "出遊規劃",
+        "title": "逛樂園或看電影",
+        "hint": "到遊樂園或電影院時，先去哪裡再做什麼？",
+        "scaffold": "來到＿＿＿＿，我們決定先＿＿＿＿，再＿＿＿＿。"
+      },
+      {
+        "tag": "運動暖身",
+        "title": "體育課開始前",
+        "hint": "上體育課打球或跑步前，先做什麼再上場？",
+        "scaffold": "打球以前，大家要先＿＿＿＿，再＿＿＿＿。"
+      },
+      {
+        "tag": "美勞創作",
+        "title": "做卡片送給朋友",
+        "hint": "描寫製作手工卡片的兩個步驟。",
+        "scaffold": "做生日卡片時，我先＿＿＿＿，再＿＿＿＿。"
+      }
+    ]
+  },
+  {
+    "id": "L02-3",
+    "unit": "第壹單元",
+    "unitName": "品格小學堂",
+    "lessonNum": 2,
+    "lessonName": "做人做事做長久",
+    "pattern": "只要……可以……",
+    "type": "條件複句",
+    "keywords": [
+      "只要",
+      "可以"
+    ],
+    "keywordDisplay": "只要、可以",
+    "desc": "前面提出一個做得到的條件，後面說明達成後可以獲得的好結果。",
+    "textbookEx": "只要保持他精確、完善的工作態度和服務精神，在累積更長久的經驗後，我們可以預見他的成功。",
+    "extraEx": [
+      "只要同學間彼此關心、互相幫助，就可以建立良好的友誼。",
+      "只要我們願意專心一致、努力不懈的練習，就可以在這次運動會上奪得亮眼的佳績。"
+    ],
+    "requireQuestion": false,
+    "paths": [
+      {
+        "tag": "人際相處",
+        "title": "建立好人緣",
+        "hint": "同學之間做到什麼條件，就可以成為好朋友？",
+        "scaffold": "只要同學之間＿＿＿＿，就可以＿＿＿＿。"
+      },
+      {
+        "tag": "運動目標",
+        "title": "練習帶來進步",
+        "hint": "只要每天堅持練習什麼，就可以有什麼成果？",
+        "scaffold": "只要每天＿＿＿＿，就可以＿＿＿＿。"
+      },
+      {
+        "tag": "班級合作",
+        "title": "分工合作更有效率",
+        "hint": "小組討論或大掃除時，做到什麼就能順利完成？",
+        "scaffold": "只要全組＿＿＿＿，就可以＿＿＿＿。"
+      },
+      {
+        "tag": "生活技能",
+        "title": "存錢或時間管理",
+        "hint": "只要養成什麼好習慣，就可以達成什麼心願？",
+        "scaffold": "只要養成＿＿＿＿的好習慣，就可以＿＿＿＿。"
+      },
+      {
+        "tag": "探索發現",
+        "title": "細心觀察生活",
+        "hint": "只要用心觀察身邊，就可以發現什麼美好？",
+        "scaffold": "只要我們細心＿＿＿＿，就可以發現＿＿＿＿。"
+      }
+    ]
+  },
+  {
+    "id": "L03-1",
+    "unit": "第壹單元",
+    "unitName": "品格小學堂",
+    "lessonNum": 3,
+    "lessonName": "孔雀錯了",
+    "pattern": "……尤其……",
+    "type": "遞進複句",
+    "keywords": [
+      "尤其"
+    ],
+    "keywordDisplay": "尤其",
+    "desc": "先說出整體的情況，再用「尤其」特別強調其中最突出、最讓人印象深刻的部分。",
+    "textbookEx": "我念初中的時候，每回作文發下來，都是密密麻麻的連排紅圈圈。尤其是那個大大的「甲」字，好像張著四四方方的嘴在對我笑。",
+    "extraEx": [
+      "爸爸很重視子女的教育，尤其是品行，要求特別嚴格。",
+      "媽媽做的菜餚很美味，尤其是紅燒獅子頭，吃過的人皆讚不絕口。"
+    ],
+    "requireQuestion": false,
+    "paths": [
+      {
+        "tag": "拿手美食",
+        "title": "最愛的一道菜",
+        "hint": "先說家裡或夜市有很多美食，再特別點出你最愛的一道。",
+        "scaffold": "＿＿＿＿的美食都很可口，尤其是＿＿＿＿，讓人＿＿＿＿。"
+      },
+      {
+        "tag": "校園科目",
+        "title": "最喜歡的課程",
+        "hint": "學校有很多有趣的課，你最期待哪一堂？",
+        "scaffold": "我很喜歡上學，尤其是＿＿＿＿課，因為＿＿＿＿。"
+      },
+      {
+        "tag": "四季風景",
+        "title": "最美的季節",
+        "hint": "四季各有特色，你特別喜歡哪個季節的景色？",
+        "scaffold": "臺灣的四季都很迷人，尤其是＿＿＿＿，＿＿＿＿。"
+      },
+      {
+        "tag": "運動項目",
+        "title": "最擅長的運動",
+        "hint": "寫出你喜歡的球類或運動，特別強調最拿手的一項。",
+        "scaffold": "我平常喜歡運動，尤其是＿＿＿＿，每次玩都＿＿＿＿。"
+      },
+      {
+        "tag": "品格細節",
+        "title": "令人佩服的優點",
+        "hint": "稱讚一位同學或長輩的優點，並用「尤其」點出最突出的一項。",
+        "scaffold": "小美有很多優點，尤其是＿＿＿＿，讓大家＿＿＿＿。"
+      }
+    ]
+  },
+  {
+    "id": "L03-2",
+    "unit": "第壹單元",
+    "unitName": "品格小學堂",
+    "lessonNum": 3,
+    "lessonName": "孔雀錯了",
+    "pattern": "如果……那麼……",
+    "type": "假設複句",
+    "keywords": [
+      "如果",
+      "那麼"
+    ],
+    "keywordDisplay": "如果、那麼",
+    "desc": "前句提出假設條件，後句用「那麼」引導出合乎邏輯的推論結果。",
+    "textbookEx": "如果她的英文沒有這樣好，那麼我不就是全班第一個「文學家」了嗎？",
+    "extraEx": [
+      "如果每天練跑時，我們能培養良好的默契，那麼就有機會贏得這場比賽。",
+      "如果把人生比作變幻莫測的天氣，那麼既會有萬里晴空，也會有狂風驟雨。"
+    ],
+    "requireQuestion": false,
+    "paths": [
+      {
+        "tag": "團隊默契",
+        "title": "大隊接力奪冠",
+        "hint": "假設全班在接棒或練習時做到某件事，結果會如何？",
+        "scaffold": "如果大家能＿＿＿＿，那麼＿＿＿＿。"
+      },
+      {
+        "tag": "友誼省思",
+        "title": "懂得欣賞別人",
+        "hint": "結合〈孔雀錯了〉的啟發，如果不妒忌別人而是互相學習會怎樣？",
+        "scaffold": "如果我們懂得＿＿＿＿，那麼＿＿＿＿。"
+      },
+      {
+        "tag": "比喻聯想",
+        "title": "把書本比喻成……",
+        "hint": "像補充例句一樣，用假設句來寫一個優美的比喻！",
+        "scaffold": "如果把＿＿＿＿比作＿＿＿＿，那麼＿＿＿＿。"
+      },
+      {
+        "tag": "時間規劃",
+        "title": "珍惜每天時間",
+        "hint": "如果每天多花十分鐘閱讀或運動，長久下來會如何？",
+        "scaffold": "如果每天都能＿＿＿＿，那麼一年後＿＿＿＿。"
+      },
+      {
+        "tag": "環境守護",
+        "title": "減少塑膠垃圾",
+        "hint": "假設每個人都自備環保杯與餐具，環境會有什麼改變？",
+        "scaffold": "如果人人都能＿＿＿＿，那麼海洋就＿＿＿＿。"
+      }
+    ]
+  },
+  {
+    "id": "L03-3",
+    "unit": "第壹單元",
+    "unitName": "品格小學堂",
+    "lessonNum": 3,
+    "lessonName": "孔雀錯了",
+    "pattern": "如果……不就是……",
+    "type": "假設複句",
+    "keywords": [
+      "如果",
+      "不就是"
+    ],
+    "keywordDisplay": "如果、不就是（句尾加問號）",
+    "desc": "前句提出假設，後句用「不就是」以反問語氣加強肯定的推論，句尾要加上「？」。",
+    "textbookEx": "牠們心裡都想，如果同伴的羽毛沒有自己的美麗，自己不就是第一美了嗎？",
+    "extraEx": [
+      "如果能不斷達成每次設定的目標，不就是一直在超越自己嗎？",
+      "如果小華數學也考一百分，加上其他科目的分數，他不就是全校第一名了嗎？"
+    ],
+    "requireQuestion": true,
+    "paths": [
+      {
+        "tag": "自我突破",
+        "title": "超越昨天的自己",
+        "hint": "假設每天比昨天進步一點點，這不就是……？（記得加問號！）",
+        "scaffold": "如果每天都比昨天＿＿＿＿，不就是＿＿＿＿嗎？"
+      },
+      {
+        "tag": "成績榮譽",
+        "title": "全能小達人",
+        "hint": "假設某位同學又會讀書又會運動，他不就是……？",
+        "scaffold": "如果他連＿＿＿＿也能＿＿＿＿，不就是＿＿＿＿嗎？"
+      },
+      {
+        "tag": "生活提醒",
+        "title": "粗心帶來的後果",
+        "hint": "假設出門忘了帶傘又遇上下雨，那不就是……？",
+        "scaffold": "如果現在不＿＿＿＿，等一下不就是＿＿＿＿嗎？"
+      },
+      {
+        "tag": "閱讀收穫",
+        "title": "多讀好書的好處",
+        "hint": "透過書本認識世界各地，不就是……？",
+        "scaffold": "如果能透過閱讀＿＿＿＿，不就是＿＿＿＿嗎？"
+      },
+      {
+        "tag": "助人為樂",
+        "title": "幫助別人的意義",
+        "hint": "幫助別人時自己也感到開心，這不就是……？",
+        "scaffold": "如果幫助別人能讓＿＿＿＿，這不就是＿＿＿＿嗎？"
+      }
+    ]
+  },
+  {
+    "id": "L04-1",
+    "unit": "第貳單元",
+    "unitName": "自然筆記",
+    "lessonNum": 4,
+    "lessonName": "特別的海",
+    "pattern": "是……還是……",
+    "type": "選擇複句",
+    "keywords": [
+      "是",
+      "還是"
+    ],
+    "keywordDisplay": "是、還是（常為問句）",
+    "desc": "提出兩種不同的選項讓人二選一，常用來引起讀者好奇或詢問意見。",
+    "textbookEx": "說到海，你會聯想到什麼樣的畫面呢？是被海風吹出的層層湛藍？還是擊打沿岸的道道白浪？",
+    "extraEx": [
+      "提到中秋節，你先想到的是月餅，還是柚子呢？",
+      "今天的晚餐，不知道爸爸是買巷口自助餐的便當，還是小吃店的水餃和酸辣湯？"
+    ],
+    "requireQuestion": true,
+    "paths": [
+      {
+        "tag": "節慶聯想",
+        "title": "說到過年或端午",
+        "hint": "提到某個傳統節日，你會先想到哪兩種畫面或食物？",
+        "scaffold": "提到＿＿＿＿節，你先想到的是＿＿＿＿，還是＿＿＿＿呢？"
+      },
+      {
+        "tag": "自然美景",
+        "title": "山林與海洋",
+        "hint": "寫一個問句，詢問大家喜歡哪一種大自然風景。",
+        "scaffold": "假日出遊，你比較喜歡的是＿＿＿＿，還是＿＿＿＿呢？"
+      },
+      {
+        "tag": "校園生活",
+        "title": "喜歡的閱讀角落",
+        "hint": "詢問同學下課喜歡去哪兩個地方。",
+        "scaffold": "下課時，你是比較想去＿＿＿＿，還是想去＿＿＿＿呢？"
+      },
+      {
+        "tag": "美食探險",
+        "title": "點心二選一",
+        "hint": "寫一個詢問點心或飲料選擇的句子。",
+        "scaffold": "下午茶時間，你想點的是＿＿＿＿，還是＿＿＿＿呢？"
+      },
+      {
+        "tag": "推理解謎",
+        "title": "猜猜是誰做的",
+        "hint": "看到一件好事發生，猜猜是誰默默幫忙的。",
+        "scaffold": "教室整理得這麼乾淨，不知道是＿＿＿＿，還是＿＿＿＿？"
+      }
+    ]
+  },
+  {
+    "id": "L04-2",
+    "unit": "第貳單元",
+    "unitName": "自然筆記",
+    "lessonNum": 4,
+    "lessonName": "特別的海",
+    "pattern": "……因此……",
+    "type": "因果複句",
+    "keywords": [
+      "因此"
+    ],
+    "keywordDisplay": "因此",
+    "desc": "先說明事情的原因，再用「因此」帶出所產生的結果。",
+    "textbookEx": "臺灣擁有大大小小的島，海因此成為輕易可見的風景。",
+    "extraEx": [
+      "今日降雨機率偏高，因此出門要記得攜帶雨具。",
+      "阿里山的日出美景聞名中外，因此吸引許多遊客慕名前往。"
+    ],
+    "requireQuestion": false,
+    "paths": [
+      {
+        "tag": "天氣提醒",
+        "title": "出門前的準備",
+        "hint": "因為今天天氣如何，因此要做什麼準備？",
+        "scaffold": "今天天氣＿＿＿＿，因此出門前＿＿＿＿。"
+      },
+      {
+        "tag": "臺灣景點",
+        "title": "迷人的家鄉風景",
+        "hint": "介紹一個臺灣景點的特色，因此吸引很多人前來。",
+        "scaffold": "＿＿＿＿的風景十分迷人，因此＿＿＿＿。"
+      },
+      {
+        "tag": "健康作息",
+        "title": "早睡早起的好處",
+        "hint": "因為昨晚睡得很飽（或太晚睡），因此今天精神如何？",
+        "scaffold": "我昨晚＿＿＿＿，因此今天上課時＿＿＿＿。"
+      },
+      {
+        "tag": "努力成果",
+        "title": "認真練習的收穫",
+        "hint": "因為花了很多時間練習，因此比賽結果很棒。",
+        "scaffold": "他每天都＿＿＿＿，因此＿＿＿＿。"
+      },
+      {
+        "tag": "自然現象",
+        "title": "生態與氣候",
+        "hint": "寫出一個自然界的原因和結果（例如連日大雨、季風吹拂）。",
+        "scaffold": "這幾天＿＿＿＿，因此＿＿＿＿。"
+      }
+    ]
+  },
+  {
+    "id": "L04-3",
+    "unit": "第貳單元",
+    "unitName": "自然筆記",
+    "lessonNum": 4,
+    "lessonName": "特別的海",
+    "pattern": "不是……而是……",
+    "type": "並列複句",
+    "keywords": [
+      "不是",
+      "而是"
+    ],
+    "keywordDisplay": "不是、而是",
+    "desc": "先否定一個表面或錯誤的看法，再用「而是」點出真正的事實或理由。",
+    "textbookEx": "在龜山島前端流動的那片海水，竟然不是深濃的墨水藍，而是像牛奶一樣的乳白色。",
+    "extraEx": [
+      "讀書不是為了讓父母開心，而是為了讓自己的未來有更多的選擇。",
+      "藝術家羅丹說：「世界不是缺少美，而是缺少發現美的眼睛。」"
+    ],
+    "requireQuestion": false,
+    "paths": [
+      {
+        "tag": "學習意義",
+        "title": "為什麼要學習",
+        "hint": "說明讀書或寫作業真正的原因是什麼。",
+        "scaffold": "認真學習不是為了＿＿＿＿，而是為了＿＿＿＿。"
+      },
+      {
+        "tag": "自然觀察",
+        "title": "特別的顏色或形狀",
+        "hint": "像課文描寫牛奶海一樣，描寫某種出乎意料的自然景物。",
+        "scaffold": "遠看那片＿＿＿＿，竟然不是＿＿＿＿，而是＿＿＿＿。"
+      },
+      {
+        "tag": "成功關鍵",
+        "title": "成功靠的是什麼",
+        "hint": "否定只靠運氣，肯定努力與堅持。",
+        "scaffold": "她的成功不是靠＿＿＿＿，而是靠＿＿＿＿。"
+      },
+      {
+        "tag": "解決誤會",
+        "title": "澄清事實",
+        "hint": "向朋友解釋一個小誤會，說明你真正的用意。",
+        "scaffold": "我剛剛不是在＿＿＿＿，而是在＿＿＿＿。"
+      },
+      {
+        "tag": "團隊精神",
+        "title": "比賽的真正價值",
+        "hint": "比賽最重要的不是輸贏，而是什麼？",
+        "scaffold": "參加比賽最重要的不是＿＿＿＿，而是＿＿＿＿。"
+      }
+    ]
+  },
+  {
+    "id": "L04-4",
+    "unit": "第貳單元",
+    "unitName": "自然筆記",
+    "lessonNum": 4,
+    "lessonName": "特別的海",
+    "pattern": "一會兒……一會兒……",
+    "type": "並列複句",
+    "keywords": [
+      "一會兒",
+      "一會兒"
+    ],
+    "keywordDisplay": "一會兒、一會兒（需出現2次）",
+    "desc": "描寫在短時間內交替變化、接連出現的兩種動作或狀態。",
+    "textbookEx": "格子忽大忽小，一會兒是長方形，一會兒是菱形。",
+    "extraEx": [
+      "妹妹一會兒跑步，一會兒跳舞，真是體力過人。",
+      "今天外頭一會兒下起綿綿細雨，一會兒豔陽高照，真是奇怪。"
+    ],
+    "requireQuestion": false,
+    "paths": [
+      {
+        "tag": "多變天氣",
+        "title": "捉摸不定的天空",
+        "hint": "描寫春天或夏天的天氣忽晴忽雨。",
+        "scaffold": "今天的天氣真善變，一會兒＿＿＿＿，一會兒＿＿＿＿。"
+      },
+      {
+        "tag": "活潑動物",
+        "title": "調皮的小寵物",
+        "hint": "寫小貓、小狗或松鼠忙進忙出的可愛模樣。",
+        "scaffold": "這隻小貓咪活力十足，一會兒＿＿＿＿，一會兒＿＿＿＿。"
+      },
+      {
+        "tag": "天空雲朵",
+        "title": "千變萬化的白雲",
+        "hint": "抬頭看雲朵不斷變換形狀的畫面。",
+        "scaffold": "天空中的白雲一會兒變成＿＿＿＿，一會兒變成＿＿＿＿。"
+      },
+      {
+        "tag": "下課操場",
+        "title": "忙碌的弟弟妹妹",
+        "hint": "描寫在公園或操場上玩得停不下來的小朋友。",
+        "scaffold": "弟弟在公園裡一會兒＿＿＿＿，一會兒＿＿＿＿，玩得好開心。"
+      },
+      {
+        "tag": "舞台表演",
+        "title": "精采的魔術或音樂",
+        "hint": "描寫音樂節奏或燈光顏色的快速切換。",
+        "scaffold": "這首曲子的節奏一會兒＿＿＿＿，一會兒＿＿＿＿，非常動聽。"
+      }
+    ]
+  },
+  {
+    "id": "L04-5",
+    "unit": "第貳單元",
+    "unitName": "自然筆記",
+    "lessonNum": 4,
+    "lessonName": "特別的海",
+    "pattern": "由於……",
+    "type": "因果複句",
+    "keywords": [
+      "由於"
+    ],
+    "keywordDisplay": "由於",
+    "desc": "用「由於」放在句首或分句開頭，清楚交代原因，接著說明產生的結果。",
+    "textbookEx": "由於地形與海流關係，西莒島沙灘與近旁小島之間的海在漲潮時，海浪會從不同的方向前來交會。這兩組交錯的波浪，一行一列，就形成了特殊的方格海。",
+    "extraEx": [
+      "由於阿虎的努力與堅持，造就他今日的輝煌成就。",
+      "由於低溫與水氣旺盛，高山下起今年的第一場雪。"
+    ],
+    "requireQuestion": false,
+    "paths": [
+      {
+        "tag": "自然奇景",
+        "title": "氣候造成的現象",
+        "hint": "說明天氣條件（低溫、豪雨、颱風等）造成了什麼自然現象。",
+        "scaffold": "由於＿＿＿＿，山上（或街道）＿＿＿＿。"
+      },
+      {
+        "tag": "活動調整",
+        "title": "因雨改期通知",
+        "hint": "練習寫一句正式又清楚的班級活動變更說明。",
+        "scaffold": "由於＿＿＿＿，原本的＿＿＿＿改到＿＿＿＿舉行。"
+      },
+      {
+        "tag": "努力成就",
+        "title": "成功的背後原因",
+        "hint": "說明某個人或團隊成功的原因。",
+        "scaffold": "由於全隊的＿＿＿＿，終於＿＿＿＿。"
+      },
+      {
+        "tag": "交通路況",
+        "title": "出遊塞車經驗",
+        "hint": "因為連假人潮多，造成什麼情況？",
+        "scaffold": "由於連假出遊的車潮眾多，＿＿＿＿。"
+      },
+      {
+        "tag": "生態變化",
+        "title": "保護棲地見效",
+        "hint": "因為大家用心保育環境，帶來了什麼好改變？",
+        "scaffold": "由於居民們用心＿＿＿＿，這裡重新＿＿＿＿。"
+      }
+    ]
+  },
+  {
+    "id": "L05-1",
+    "unit": "第貳單元",
+    "unitName": "自然筆記",
+    "lessonNum": 5,
+    "lessonName": "漫遊花東",
+    "pattern": "時而……時而……",
+    "type": "並列複句",
+    "keywords": [
+      "時而",
+      "時而"
+    ],
+    "keywordDisplay": "時而、時而（需出現2次）",
+    "desc": "用較具文采的「時而……時而……」描寫有時這樣、有時那樣的動態變化。",
+    "textbookEx": "我們隨興的在太魯閣裡移動，時而欣賞窗外風光，時而下車走走看看。",
+    "extraEx": [
+      "天上的雲朵變化萬千，時而像小狗，時而像小貓，真是有趣。",
+      "舞臺上，演員時而做出滑稽動作，時而展現誇張的表情，逗得臺下的觀眾哈哈大笑。"
+    ],
+    "requireQuestion": false,
+    "paths": [
+      {
+        "tag": "悠閒旅行",
+        "title": "漫步風景區",
+        "hint": "寫出旅行時一下做這件事、一下做那件事的愜意感。",
+        "scaffold": "我們悠閒的在＿＿＿＿漫步，時而＿＿＿＿，時而＿＿＿＿。"
+      },
+      {
+        "tag": "天空景色",
+        "title": "山間的雲霧",
+        "hint": "描寫雲霧、海浪或微風時快時慢、時濃時淡的變化。",
+        "scaffold": "山谷間的雲霧時而＿＿＿＿，時而＿＿＿＿，宛如仙境。"
+      },
+      {
+        "tag": "鳥兒飛翔",
+        "title": "空中的小鳥",
+        "hint": "觀察鳥兒或蝴蝶在空中飛舞的兩種姿態。",
+        "scaffold": "燕子在天空中時而＿＿＿＿，時而＿＿＿＿，十分自在。"
+      },
+      {
+        "tag": "舞台演出",
+        "title": "音樂會或戲劇",
+        "hint": "描寫樂聲時而輕柔、時而激昂，或演員生動的表演。",
+        "scaffold": "這場表演精彩極了，＿＿時而＿＿＿＿，時而＿＿＿＿。"
+      },
+      {
+        "tag": "海邊戲水",
+        "title": "浪花的節奏",
+        "hint": "描寫海浪拍打沙灘的兩種不同樣子。",
+        "scaffold": "海浪拍打著岸邊，時而＿＿＿＿，時而＿＿＿＿。"
+      }
+    ]
+  },
+  {
+    "id": "L05-2",
+    "unit": "第貳單元",
+    "unitName": "自然筆記",
+    "lessonNum": 5,
+    "lessonName": "漫遊花東",
+    "pattern": "……卻是……",
+    "type": "轉折複句",
+    "keywords": [
+      "卻是"
+    ],
+    "keywordDisplay": "卻是",
+    "desc": "表示前後意思相反或出乎意料，用來形成鮮明的對比效果。",
+    "textbookEx": "池上的稻米相當有名，綠油油的初夏，黃澄澄的金秋，是許多旅人難忘的景色，而我卻是頭一回見到。",
+    "extraEx": [
+      "阿幸工作時總是不苟言笑，私底下卻是朋友公認的開心果。",
+      "他們剛開始感情並不好，現在卻是無話不談的好朋友。"
+    ],
+    "requireQuestion": false,
+    "paths": [
+      {
+        "tag": "反差人物",
+        "title": "意想不到的個性",
+        "hint": "描寫某個人外表看起來嚴肅或安靜，私底下卻很不同。",
+        "scaffold": "他看起來＿＿＿＿，私底下卻是＿＿＿＿。"
+      },
+      {
+        "tag": "關係轉變",
+        "title": "從陌生到知己",
+        "hint": "以前感情普通或常常吵架，現在卻變成最好的朋友。",
+        "scaffold": "我們剛認識時＿＿＿＿，現在卻是＿＿＿＿。"
+      },
+      {
+        "tag": "初體驗",
+        "title": "久聞大名第一次見",
+        "hint": "模仿課文，寫一個很有名、大家都去過，但我卻是第一次體驗的事物。",
+        "scaffold": "＿＿＿＿遠近馳名，而我卻是＿＿＿＿。"
+      },
+      {
+        "tag": "物品外觀",
+        "title": "外表普通內在珍貴",
+        "hint": "這件東西外觀看起來不起眼，其實卻很珍貴。",
+        "scaffold": "這份禮物外表看起來＿＿＿＿，裡面裝的卻是＿＿＿＿。"
+      },
+      {
+        "tag": "氣候反差",
+        "title": "早晚溫差大",
+        "hint": "白天天氣炎熱，夜晚卻是涼爽宜人。",
+        "scaffold": "山上的白天＿＿＿＿，到了夜晚卻是＿＿＿＿。"
+      }
+    ]
+  },
+  {
+    "id": "L06-1",
+    "unit": "第貳單元",
+    "unitName": "自然筆記",
+    "lessonNum": 6,
+    "lessonName": "護送螃蟹過馬路",
+    "pattern": "……然後……",
+    "type": "連貫複句",
+    "keywords": [
+      "然後"
+    ],
+    "keywordDisplay": "然後",
+    "desc": "連接兩個有先後順序的動作或事件，前一步完成後才進行下一步。",
+    "textbookEx": "海洋是螃蟹的育兒室，螃蟹媽媽會把寶寶放入海水中，寶寶們經過幾次脫殼後，就會變成小螃蟹，然後自行回到父母生活的地方。",
+    "extraEx": [
+      "灰濛濛的天空颳起了風，然後雨就嘩啦啦的下了起來。",
+      "美食旅遊節目的主持人詳細的介紹餐廳的料理，然後開始大快朵頤。"
+    ],
+    "requireQuestion": false,
+    "paths": [
+      {
+        "tag": "自然觀察",
+        "title": "毛毛蟲變蝴蝶",
+        "hint": "寫出一種動物成長或天氣變化的先後過程。",
+        "scaffold": "毛毛蟲先＿＿＿＿，然後＿＿＿＿。"
+      },
+      {
+        "tag": "天氣變化",
+        "title": "午後雷陣雨",
+        "hint": "描寫下大雨前先閃電打雷或起風，然後大雨落下。",
+        "scaffold": "午後的天空＿＿＿＿，然後＿＿＿＿。"
+      },
+      {
+        "tag": "美食分享",
+        "title": "品嘗甜點",
+        "hint": "寫出吃美食前先聞香或拍照，然後大口品嘗的畫面。",
+        "scaffold": "蛋糕一端上桌，我先＿＿＿＿，然後＿＿＿＿。"
+      },
+      {
+        "tag": "早晨例行",
+        "title": "起床準備上學",
+        "hint": "寫出早上起床後的連續步驟。",
+        "scaffold": "每天早上，我先＿＿＿＿，然後＿＿＿＿。"
+      },
+      {
+        "tag": "手作實驗",
+        "title": "自然課做實驗",
+        "hint": "記錄一次自然課操作實驗的步驟。",
+        "scaffold": "做實驗時，我們先＿＿＿＿，然後觀察＿＿＿＿。"
+      }
+    ]
+  },
+  {
+    "id": "L06-2",
+    "unit": "第貳單元",
+    "unitName": "自然筆記",
+    "lessonNum": 6,
+    "lessonName": "護送螃蟹過馬路",
+    "pattern": "……然而……",
+    "type": "轉折複句",
+    "keywords": [
+      "然而"
+    ],
+    "keywordDisplay": "然而",
+    "desc": "用較書面、有力的「然而」連接前後相反或轉折的情況。",
+    "textbookEx": "千百年來，這裡的陸蟹都是沿著同一路線去繁殖後代，然而這條路如今卻變得愈加漫長。",
+    "extraEx": [
+      "阿興特別提早出門，然而因為大塞車，他還是遲到了。",
+      "奶奶雖已離開人世，然而她和藹的笑容永遠留存在我心中。"
+    ],
+    "requireQuestion": false,
+    "paths": [
+      {
+        "tag": "環境反思",
+        "title": "今昔環境對比",
+        "hint": "模仿課文，對比以前的自然環境與現在的變化。",
+        "scaffold": "從前這片＿＿＿＿，然而如今＿＿＿＿。"
+      },
+      {
+        "tag": "意外插曲",
+        "title": "計畫趕不上變化",
+        "hint": "原本提早準備或很期待某件事，然而卻發生意外。",
+        "scaffold": "我們原本＿＿＿＿，然而＿＿＿＿。"
+      },
+      {
+        "tag": "深厚情感",
+        "title": "永遠留存的記憶",
+        "hint": "即使時間流逝或分開了，然而某份回憶依然溫暖。",
+        "scaffold": "雖然＿＿＿＿已經過去，然而＿＿＿＿依然留在我心中。"
+      },
+      {
+        "tag": "挑戰過程",
+        "title": "看似簡單其實不易",
+        "hint": "一件事起初以為很容易，實際做起來卻充滿挑戰。",
+        "scaffold": "這道題目看起來＿＿＿＿，然而實際＿＿＿＿。"
+      },
+      {
+        "tag": "堅持精神",
+        "title": "過程艱辛仍不退縮",
+        "hint": "登山或比賽過程很累，然而大家沒有放棄。",
+        "scaffold": "登山的路途＿＿＿＿，然而我們＿＿＿＿。"
+      }
+    ]
+  },
+  {
+    "id": "L06-3",
+    "unit": "第貳單元",
+    "unitName": "自然筆記",
+    "lessonNum": 6,
+    "lessonName": "護送螃蟹過馬路",
+    "pattern": "讓……也讓……",
+    "type": "並列複句",
+    "keywords": [
+      "讓",
+      "也讓"
+    ],
+    "keywordDisplay": "讓、也讓",
+    "desc": "說明同一件事或行動，同時帶來了兩種並列的好處或影響。",
+    "textbookEx": "川流不息的車潮，讓許多使命未達的螃蟹命喪輪底，也讓數十萬個小生命，再也無法長大。",
+    "extraEx": [
+      "養成運動的習慣，讓睡眠品質變得更好，也讓身體愈來愈健康。",
+      "這間二手商店，讓獨居的老婆婆有了生活重心，也讓這些二手物品物盡其用。"
+    ],
+    "requireQuestion": false,
+    "paths": [
+      {
+        "tag": "健康習慣",
+        "title": "規律運動的好處",
+        "hint": "寫出運動、喝水或早睡帶來的兩個好處。",
+        "scaffold": "養成＿＿＿＿的習慣，讓＿＿＿＿，也讓＿＿＿＿。"
+      },
+      {
+        "tag": "閱讀樂趣",
+        "title": "閱讀帶來的收穫",
+        "hint": "多看課外書讓你的知識和寫作有哪些進步？",
+        "scaffold": "每天閱讀課外書，讓我的＿＿＿＿，也讓＿＿＿＿。"
+      },
+      {
+        "tag": "班級活動",
+        "title": "校外教學或露營",
+        "hint": "一次精彩的班級活動，對同學帶來哪兩種收穫？",
+        "scaffold": "這次＿＿＿＿活動，讓同學們＿＿＿＿，也讓大家＿＿＿＿。"
+      },
+      {
+        "tag": "環保惜物",
+        "title": "資源回收與二手交換",
+        "hint": "愛惜物品或淨灘對環境與人們有什麼雙重好處？",
+        "scaffold": "參與＿＿＿＿行動，讓＿＿＿＿，也讓＿＿＿＿。"
+      },
+      {
+        "tag": "溫暖善舉",
+        "title": "一句鼓勵的話",
+        "hint": "老師或朋友的鼓勵，讓你的心情和表現有何改變？",
+        "scaffold": "老師溫暖的鼓勵，讓我＿＿＿＿，也讓我＿＿＿＿。"
+      }
+    ]
+  },
+  {
+    "id": "L06-4",
+    "unit": "第貳單元",
+    "unitName": "自然筆記",
+    "lessonNum": 6,
+    "lessonName": "護送螃蟹過馬路",
+    "pattern": "有些……有些……",
+    "type": "並列複句",
+    "keywords": [
+      "有些",
+      "有些"
+    ],
+    "keywordDisplay": "有些、有些（需出現2次）",
+    "desc": "同時描寫同一場景中，不同群體或事物各自呈現的樣貌。",
+    "textbookEx": "這些螃蟹順利過馬路，來到了海邊。有些螃蟹繼續向前，快步走入水中，有些則在沙石灘上停下了腳步。",
+    "extraEx": [
+      "一早的教室裡，有些同學在閱讀區安靜的看課外讀物，有些同學在益智區輕聲的玩桌遊。",
+      "百貨公司裡，有些人在服飾專櫃挑選保暖的外套，有些人在寢具專櫃選著保暖的棉被。"
+    ],
+    "requireQuestion": false,
+    "paths": [
+      {
+        "tag": "校園下課",
+        "title": "熱鬧的操場",
+        "hint": "描寫下課時操場上不同同學在玩的活動。",
+        "scaffold": "下課時的操場好熱鬧，有些同學＿＿＿＿，有些同學＿＿＿＿。"
+      },
+      {
+        "tag": "晨光教室",
+        "title": "早自習的教室",
+        "hint": "描寫早上進教室時大家各自在做的事。",
+        "scaffold": "一早的教室裡，有些同學＿＿＿＿，有些同學＿＿＿＿。"
+      },
+      {
+        "tag": "自然生態",
+        "title": "公園裡的花草鳥蟲",
+        "hint": "觀察公園裡盛開的花朵或活動的小動物。",
+        "scaffold": "春天的花園裡，有些花朵＿＿＿＿，有些花朵＿＿＿＿。"
+      },
+      {
+        "tag": "假日市集",
+        "title": "熱鬧的夜市或商場",
+        "hint": "描寫逛夜市或百貨公司時人群的樣貌。",
+        "scaffold": "假日的夜市裡，有些人＿＿＿＿，有些人＿＿＿＿。"
+      },
+      {
+        "tag": "圖書館一角",
+        "title": "安靜的閱讀空間",
+        "hint": "描寫圖書館裡不同讀者的專注模樣。",
+        "scaffold": "圖書館裡非常安靜，有些人＿＿＿＿，有些人＿＿＿＿。"
+      }
+    ]
+  },
+  {
+    "id": "L07-1",
+    "unit": "第參單元",
+    "unitName": "用心看世界",
+    "lessonNum": 7,
+    "lessonName": "高第的魔法建築",
+    "pattern": "一……就……",
+    "type": "連貫複句",
+    "keywords": [
+      "一",
+      "就"
+    ],
+    "keywordDisplay": "一、就",
+    "desc": "表示兩個動作緊接著發生，只要前面一發生，後面立刻跟著出現。",
+    "textbookEx": "我曾經想像一走進建築物，就能進入森林探險、在海洋中悠遊，走上天臺，就能看見屋頂上有噴火龍。",
+    "extraEx": [
+      "他打完球過於疲累，一回到家，就迅速的躺在床上睡著了。",
+      "一看到照片，我就想起去年與家人到日本旅遊的快樂時光。",
+      "爸爸一看時間來不及，早餐還沒吃就匆匆的拿著公事包出門去了。"
+    ],
+    "requireQuestion": false,
+    "paths": [
+      {
+        "tag": "校園瞬間",
+        "title": "下課鐘聲響起",
+        "hint": "鐘聲一響，教室裡立刻發生什麼事？",
+        "scaffold": "下課鐘聲一響，同學們就＿＿＿＿。"
+      },
+      {
+        "tag": "美好回憶",
+        "title": "看到照片或紀念品",
+        "hint": "一看到某樣東西，就讓你想起哪一段快樂回憶？",
+        "scaffold": "一看到＿＿＿＿，我就想起＿＿＿＿。"
+      },
+      {
+        "tag": "美食誘惑",
+        "title": "聞到廚房香味",
+        "hint": "一聞到媽媽煮菜的香味，你就做出什麼反應？",
+        "scaffold": "我一走進家門，聞到＿＿＿＿，就＿＿＿＿。"
+      },
+      {
+        "tag": "運動疲累",
+        "title": "打完球回家",
+        "hint": "運動完非常累，一回到家立刻做什麼？",
+        "scaffold": "今天運動量超大，我一回到家，就＿＿＿＿。"
+      },
+      {
+        "tag": "驚奇美景",
+        "title": "走進奇幻景點",
+        "hint": "模仿課文，一踏進某個特別的地方，就看見什麼？",
+        "scaffold": "一走進＿＿＿＿，就能看見＿＿＿＿。"
+      }
+    ]
+  },
+  {
+    "id": "L07-2",
+    "unit": "第參單元",
+    "unitName": "用心看世界",
+    "lessonNum": 7,
+    "lessonName": "高第的魔法建築",
+    "pattern": "不僅……還……",
+    "type": "遞進複句",
+    "keywords": [
+      "不僅",
+      "還"
+    ],
+    "keywordDisplay": "不僅、還",
+    "desc": "前句先說出一個特點或情況，後句用「還」補充更進一層的特色。",
+    "textbookEx": "外圍高入天際的立門和高塔，不僅造型獨特，還充滿精細又生動的雕刻，讓我看得目瞪口呆。",
+    "extraEx": [
+      "偏食的小玉不僅長得十分瘦小，還常常生病。",
+      "偶爾到外地走走，不僅可以放鬆心情，還可以拓展視野。",
+      "這個城市不僅擁有美麗的風景，還是文化藝術的重要中心，吸引許多人口移入。"
+    ],
+    "requireQuestion": false,
+    "paths": [
+      {
+        "tag": "建築風景",
+        "title": "介紹特色建築或公園",
+        "hint": "像介紹高第建築一樣，說出某個地方的兩個迷人特色。",
+        "scaffold": "這座＿＿＿＿不僅＿＿＿＿，還＿＿＿＿。"
+      },
+      {
+        "tag": "旅行意義",
+        "title": "出門旅行的好處",
+        "hint": "到外地旅行除了放鬆，還能得到什麼收穫？",
+        "scaffold": "假日到戶外走走，不僅能＿＿＿＿，還能＿＿＿＿。"
+      },
+      {
+        "tag": "健康提醒",
+        "title": "壞習慣的影響",
+        "hint": "熬夜或偏食不僅造成一個問題，還會帶來什麼後果？",
+        "scaffold": "常常＿＿＿＿的人，不僅＿＿＿＿，還容易＿＿＿＿。"
+      },
+      {
+        "tag": "優秀人物",
+        "title": "誇獎好朋友",
+        "hint": "稱讚一位同學或家人的兩項優點。",
+        "scaffold": "班長不僅＿＿＿＿，還＿＿＿＿，是大家的好榜樣。"
+      },
+      {
+        "tag": "美食評價",
+        "title": "色香味俱全的料理",
+        "hint": "形容一道好吃又好看的料理。",
+        "scaffold": "這道料理不僅＿＿＿＿，還＿＿＿＿，讓人一口接一口。"
+      }
+    ]
+  },
+  {
+    "id": "L07-3",
+    "unit": "第參單元",
+    "unitName": "用心看世界",
+    "lessonNum": 7,
+    "lessonName": "高第的魔法建築",
+    "pattern": "不僅……更……",
+    "type": "遞進複句",
+    "keywords": [
+      "不僅",
+      "更"
+    ],
+    "keywordDisplay": "不僅、更",
+    "desc": "後句用「更」加強程度，表達比前句更深一層的讚嘆、感動或價值。",
+    "textbookEx": "親自參觀高第的建築，讓我不僅愛上他的奇思妙想，更佩服他對作品的投入與堅持。",
+    "extraEx": [
+      "故宮不僅是收藏文物的寶庫，更是知識的殿堂。",
+      "這家餐館裝潢得古色古香，不僅本地人喜歡來此用餐，更吸引許多外國人前來探訪。",
+      "參觀這座博物館，不僅學習到了歷史和文化，更感受到館方對保存文物的用心和努力。"
+    ],
+    "requireQuestion": false,
+    "paths": [
+      {
+        "tag": "參觀心得",
+        "title": "參觀博物館或展覽",
+        "hint": "參觀某個展館後，學到了什麼，更感受到什麼？",
+        "scaffold": "參觀這座＿＿＿＿，讓我不僅＿＿＿＿，更＿＿＿＿。"
+      },
+      {
+        "tag": "閱讀啟發",
+        "title": "讀完一本好書",
+        "hint": "讀完某本書或人物故事，讓你喜歡什麼，更佩服什麼？",
+        "scaffold": "讀完這個故事，我不僅＿＿＿＿，更佩服＿＿＿＿。"
+      },
+      {
+        "tag": "家鄉特色",
+        "title": "介紹桃園或臺灣名勝",
+        "hint": "介紹一個深受本地人與外國遊客喜愛的景點或美食。",
+        "scaffold": "＿＿＿＿不僅＿＿＿＿，更吸引＿＿＿＿。"
+      },
+      {
+        "tag": "學校回憶",
+        "title": "校園的意義",
+        "hint": "仿照補充例句「不僅是……更是……」，形容學校或圖書館。",
+        "scaffold": "學校不僅是＿＿＿＿，更是＿＿＿＿。"
+      },
+      {
+        "tag": "感謝師長",
+        "title": "老師或家人的付出",
+        "hint": "表達你對老師或父母的感謝，層次更深入。",
+        "scaffold": "媽媽不僅＿＿＿＿，更＿＿＿＿，讓我好感動。"
+      }
+    ]
+  },
+  {
+    "id": "L08-1",
+    "unit": "第參單元",
+    "unitName": "用心看世界",
+    "lessonNum": 8,
+    "lessonName": "嘗嘗我的家鄉味",
+    "pattern": "先……再……",
+    "type": "連貫複句",
+    "keywords": [
+      "先",
+      "再"
+    ],
+    "keywordDisplay": "先、再",
+    "desc": "用「先……再……」清楚交代前後兩個步驟的順序，常用於料理、遊戲規則或操作說明。",
+    "textbookEx": "圓滾滾的大白菜／呼朋引伴　在大缸裡玩遊戲／先和鹽巴來個暖身操／拉拉筋、出出汗／再與辣椒、大蒜和菜頭／一層一層疊羅漢。",
+    "extraEx": [
+      "晚餐時，我先吃一口青菜，再喝一口美味的味噌湯，感到十分滿足。",
+      "比賽開始前，裁判先說明規則，再請選手互相敬禮問好。"
+    ],
+    "requireQuestion": false,
+    "paths": [
+      {
+        "tag": "家鄉料理",
+        "title": "美食料理步驟",
+        "hint": "像課文寫做泡菜一樣，寫一道你喜歡的家鄉美食怎麼做或怎麼吃！",
+        "scaffold": "吃＿＿＿＿時，我喜歡先＿＿＿＿，再＿＿＿＿。"
+      },
+      {
+        "tag": "餐桌享受",
+        "title": "幸福的晚餐",
+        "hint": "描寫你享用晚餐時先吃什麼、再喝什麼的滿足感。",
+        "scaffold": "晚餐時，我先＿＿＿＿，再＿＿＿＿，覺得好滿足。"
+      },
+      {
+        "tag": "比賽規則",
+        "title": "公平的競賽",
+        "hint": "比賽或遊戲開始前，會先做什麼、再做什麼？",
+        "scaffold": "比賽開始前，大家要先＿＿＿＿，再＿＿＿＿。"
+      },
+      {
+        "tag": "擬人童詩",
+        "title": "幫食材寫可愛步驟",
+        "hint": "試著用擬人法寫煮水餃、煎蛋或烤吐司的「先……再……」！",
+        "scaffold": "可愛的＿＿＿＿先＿＿＿＿，再＿＿＿＿。"
+      },
+      {
+        "tag": "整理書包",
+        "title": "睡前好習慣",
+        "hint": "睡前先整理什麼、再檢查什麼，明天才不會忘記？",
+        "scaffold": "每天睡前，我先＿＿＿＿，再＿＿＿＿。"
+      }
+    ]
+  },
+  {
+    "id": "L09-1",
+    "unit": "第參單元",
+    "unitName": "用心看世界",
+    "lessonNum": 9,
+    "lessonName": "小小力量將世界照亮",
+    "pattern": "只要……也能……",
+    "type": "條件複句",
+    "keywords": [
+      "只要",
+      "也能"
+    ],
+    "keywordDisplay": "只要、也能",
+    "desc": "前句提出條件，後句用「也能」鼓勵與肯定：就算是微小的行動，也能帶來美好的成果。",
+    "textbookEx": "只要願意跨出第一步，這世界也能被你照亮。",
+    "extraEx": [
+      "只要我們互相幫助，再大的困難也能克服。",
+      "只要我們堅持不懈的努力學習，也能有機會達成原先設定的目標。"
+    ],
+    "requireQuestion": false,
+    "paths": [
+      {
+        "tag": "小小善行",
+        "title": "溫暖別人的力量",
+        "hint": "哪怕是微笑或一句關心，只要願意做，也能帶來什麼溫暖？",
+        "scaffold": "只要願意＿＿＿＿，＿＿＿＿也能＿＿＿＿。"
+      },
+      {
+        "tag": "團結合作",
+        "title": "克服困難",
+        "hint": "只要全班同心協力，再難的任務也能完成。",
+        "scaffold": "只要大家＿＿＿＿，再大的困難也能＿＿＿＿。"
+      },
+      {
+        "tag": "堅持夢想",
+        "title": "一步步實現目標",
+        "hint": "只要每天持續努力，平凡的我們也能發光發熱。",
+        "scaffold": "只要我們堅持＿＿＿＿，也能＿＿＿＿。"
+      },
+      {
+        "tag": "愛護地球",
+        "title": "小學生救地球",
+        "hint": "就算年紀小，只要從日常小事做起，也能守護地球。",
+        "scaffold": "只要從＿＿＿＿做起，小學生也能＿＿＿＿。"
+      },
+      {
+        "tag": "勤能補拙",
+        "title": "突破不擅長的事",
+        "hint": "原本不拿手的科目或運動，只要肯多練習，也能進步！",
+        "scaffold": "只要肯花時間＿＿＿＿，原本不擅長的＿＿＿＿也能＿＿＿＿。"
+      }
+    ]
+  },
+  {
+    "id": "L09-2",
+    "unit": "第參單元",
+    "unitName": "用心看世界",
+    "lessonNum": 9,
+    "lessonName": "小小力量將世界照亮",
+    "pattern": "當……便……",
+    "type": "連貫複句",
+    "keywords": [
+      "當",
+      "便"
+    ],
+    "keywordDisplay": "當、便",
+    "desc": "「當」指出某個時間點或情境，「便」承接隨後立即展開的動作或變化，語氣優雅流暢。",
+    "textbookEx": "他聽到以後非常難過，當知道透過捐款能幫助非洲村落開挖水井，便努力的「賺錢」。",
+    "extraEx": [
+      "當微風吹過，風鈴便隨風搖擺，發出清脆悅耳的聲響。",
+      "當天色漸漸昏暗，路燈便紛紛被點亮。"
+    ],
+    "requireQuestion": false,
+    "paths": [
+      {
+        "tag": "自然美景",
+        "title": "微風或夕陽時刻",
+        "hint": "描寫某個自然時刻來臨時，周圍隨即出現的美麗變化。",
+        "scaffold": "當＿＿＿＿，＿＿＿＿便＿＿＿＿。"
+      },
+      {
+        "tag": "傍晚街景",
+        "title": "夜幕低垂",
+        "hint": "當太陽下山、天色暗下來，街上或天空出現什麼畫面？",
+        "scaffold": "當夜幕降臨，＿＿＿＿便＿＿＿＿。"
+      },
+      {
+        "tag": "付諸行動",
+        "title": "得知消息立刻幫忙",
+        "hint": "模仿課文小萊恩，當知道有人需要幫忙時，便立刻行動。",
+        "scaffold": "當他知道＿＿＿＿，便立刻＿＿＿＿。"
+      },
+      {
+        "tag": "四季更迭",
+        "title": "春天或秋天到了",
+        "hint": "當某個季節來到，植物或動物便會有什麼反應？",
+        "scaffold": "當春天來臨，＿＿＿＿便＿＿＿＿。"
+      },
+      {
+        "tag": "音樂氛圍",
+        "title": "熟悉的旋律響起",
+        "hint": "當某首歌響起時，你的心情或動作會如何？",
+        "scaffold": "當這首＿＿＿＿響起，大家便＿＿＿＿。"
+      }
+    ]
+  },
+  {
+    "id": "L09-3",
+    "unit": "第參單元",
+    "unitName": "用心看世界",
+    "lessonNum": 9,
+    "lessonName": "小小力量將世界照亮",
+    "pattern": "不但……還……",
+    "type": "遞進複句",
+    "keywords": [
+      "不但",
+      "還"
+    ],
+    "keywordDisplay": "不但、還",
+    "desc": "連接原本做的事與進一步更貼心、更棒的表現，讓句子的層次更豐富。",
+    "textbookEx": "小萊恩不但把零用錢全部存下來，還幫家人做雜務，為鄰居送東西、打掃環境。",
+    "extraEx": [
+      "那女孩不但會唱歌，還會跳舞，真是多才多藝。",
+      "小谷在運動會上不但贏得金牌，還打破學校紀錄，真厲害。"
+    ],
+    "requireQuestion": false,
+    "paths": [
+      {
+        "tag": "貼心舉動",
+        "title": "主動幫忙家人",
+        "hint": "寫自己或同學不只做好本分，還進一步貼心幫別人做事。",
+        "scaffold": "他不但＿＿＿＿，還主動＿＿＿＿，真是貼心。"
+      },
+      {
+        "tag": "多才多藝",
+        "title": "才華洋溢的同學",
+        "hint": "介紹一位會很多才藝的同學或朋友。",
+        "scaffold": "小晴不但會＿＿＿＿，還會＿＿＿＿，真是多才多藝。"
+      },
+      {
+        "tag": "運動佳績",
+        "title": "表現超亮眼",
+        "hint": "描寫運動會或比賽中雙喜臨門的好表現。",
+        "scaffold": "他在比賽中不但＿＿＿＿，還＿＿＿＿，全場掌聲雷動。"
+      },
+      {
+        "tag": "公益行動",
+        "title": "發揮愛心助人",
+        "hint": "像小萊恩一樣，寫出為他人付出的兩個具體行動。",
+        "scaffold": "志工們不但＿＿＿＿，還＿＿＿＿，令人敬佩。"
+      },
+      {
+        "tag": "實用好物",
+        "title": "一舉兩得的設計",
+        "hint": "介紹一個既環保又實用的物品或設計。",
+        "scaffold": "這個環保袋不但＿＿＿＿，還＿＿＿＿，非常方便。"
+      }
+    ]
+  },
+  {
+    "id": "L10-1",
+    "unit": "第肆單元",
+    "unitName": "作家風華",
+    "lessonNum": 10,
+    "lessonName": "男生說，女生說",
+    "pattern": "只有……才……",
+    "type": "條件複句",
+    "keywords": [
+      "只有",
+      "才"
+    ],
+    "keywordDisplay": "只有、才",
+    "desc": "強調前面是唯一必要的條件，必須先做到這一點，後面才會有相應的結果。",
+    "textbookEx": "有一個同學功課不會，大家就去幫他，因為只有同學才知道他哪裡不會。",
+    "extraEx": [
+      "琪琪很懶惰，只有在媽媽提醒以後，才會去整理房間。",
+      "只有在溫度夠低並且水氣充足時，山上才有可能下雪。"
+    ],
+    "requireQuestion": false,
+    "paths": [
+      {
+        "tag": "同儕默契",
+        "title": "最懂你的人",
+        "hint": "什麼事情只有好朋友或家人才懂？",
+        "scaffold": "這件事只有＿＿＿＿，才＿＿＿＿。"
+      },
+      {
+        "tag": "生活習慣",
+        "title": "需要提醒的時刻",
+        "hint": "寫出某個生活趣事（例如只有特定情況才會做某事）。",
+        "scaffold": "弟弟只有在＿＿＿＿的時候，才會乖乖＿＿＿＿。"
+      },
+      {
+        "tag": "自然條件",
+        "title": "大自然形成的條件",
+        "hint": "像下雪、彩虹或藍眼淚，只有滿足什麼條件才看得到？",
+        "scaffold": "只有在＿＿＿＿時，才能看見＿＿＿＿。"
+      },
+      {
+        "tag": "努力哲理",
+        "title": "成功的必要條件",
+        "hint": "強調唯有努力與堅持，才能品嘗成功的果實。",
+        "scaffold": "只有＿＿＿＿，才能＿＿＿＿。"
+      },
+      {
+        "tag": "溝通相處",
+        "title": "化解誤會的方法",
+        "hint": "只有坦誠說出想法，大家才能互相理解。",
+        "scaffold": "只有彼此＿＿＿＿，才能＿＿＿＿。"
+      }
+    ]
+  },
+  {
+    "id": "L10-2",
+    "unit": "第肆單元",
+    "unitName": "作家風華",
+    "lessonNum": 10,
+    "lessonName": "男生說，女生說",
+    "pattern": "……於是……",
+    "type": "連貫複句",
+    "keywords": [
+      "於是"
+    ],
+    "keywordDisplay": "於是",
+    "desc": "前句說明發生的狀況，後句用「於是」帶出順理成章採取的行動。",
+    "textbookEx": "有一個同學生病，大家都擔心他，於是放學後，帶著兩顆蘋果結伴去慰問。",
+    "extraEx": [
+      "下雨了，於是我穿上雨衣走路回家。",
+      "媽媽今天不在家，於是爸爸帶我們去餐廳吃飯。",
+      "爺爺眼睛不好，於是請我念報紙上的字給他聽。"
+    ],
+    "requireQuestion": false,
+    "paths": [
+      {
+        "tag": "關心同學",
+        "title": "互相幫忙的溫暖",
+        "hint": "看到同學遇到困難或生病，於是大家做了什麼？",
+        "scaffold": "班上有同學＿＿＿＿，於是大家＿＿＿＿。"
+      },
+      {
+        "tag": "突發天氣",
+        "title": "突然下起雨",
+        "hint": "出門時遇到下雨或太陽很大，於是你怎麼應變？",
+        "scaffold": "外頭突然＿＿＿＿，於是我＿＿＿＿。"
+      },
+      {
+        "tag": "家庭日常",
+        "title": "週末的小驚喜",
+        "hint": "因為家裡發生某件小事，於是全家人決定怎麼做？",
+        "scaffold": "今天＿＿＿＿，於是爸爸媽媽帶我們＿＿＿＿。"
+      },
+      {
+        "tag": "貼心孝順",
+        "title": "幫長輩分憂",
+        "hint": "看到爺爺奶奶或爸媽很累，於是你主動幫忙。",
+        "scaffold": "我看見＿＿＿＿，於是趕緊＿＿＿＿。"
+      },
+      {
+        "tag": "問題解決",
+        "title": "遇到不會的題目",
+        "hint": "寫作業卡關了，於是你想到什麼解決辦法？",
+        "scaffold": "這道數學題我算了好久都不會，於是我＿＿＿＿。"
+      }
+    ]
+  },
+  {
+    "id": "L10-3",
+    "unit": "第肆單元",
+    "unitName": "作家風華",
+    "lessonNum": 10,
+    "lessonName": "男生說，女生說",
+    "pattern": "只要……立刻……",
+    "type": "條件複句",
+    "keywords": [
+      "只要",
+      "立刻"
+    ],
+    "keywordDisplay": "只要、立刻",
+    "desc": "提出一個條件，再用「立刻」強調結果會馬上、毫不遲疑的出現。",
+    "textbookEx": "大家都講點義氣，不記仇，肯認錯，不管發生了什麼爭執，只要有人勸，說一句「大家都是同學」，立刻就能化解。",
+    "extraEx": [
+      "只要我難過，朋友立刻就會到我身邊安慰我。",
+      "不管我有什麼煩惱，只要一打開琴蓋，手指在黑白鍵之間跳舞，煩人的事立刻煙消雲散。"
+    ],
+    "requireQuestion": false,
+    "paths": [
+      {
+        "tag": "暖心友誼",
+        "title": "第一時間的安慰",
+        "hint": "當你難過或需要幫忙時，好朋友會立刻怎麼做？",
+        "scaffold": "只要我＿＿＿＿，好朋友立刻就會＿＿＿＿。"
+      },
+      {
+        "tag": "紓壓妙方",
+        "title": "趕走壞心情",
+        "hint": "什麼事只要一做，你的煩惱就會立刻消失？",
+        "scaffold": "只要我＿＿＿＿，所有的煩惱立刻＿＿＿＿。"
+      },
+      {
+        "tag": "化解爭執",
+        "title": "和平相處的秘訣",
+        "hint": "同學吵架時，只要有人怎麼做，氣氛就能立刻緩和？",
+        "scaffold": "同學有爭執時，只要＿＿＿＿，立刻就能＿＿＿＿。"
+      },
+      {
+        "tag": "寵物反應",
+        "title": "貪吃的小動物",
+        "hint": "只要拿出零食袋，家裡的寵物會立刻做什麼？",
+        "scaffold": "只要我拿起＿＿＿＿，小狗立刻＿＿＿＿。"
+      },
+      {
+        "tag": "教室秩序",
+        "title": "默契十足的班級",
+        "hint": "只要老師舉手或拍手，全班同學會立刻怎麼做？",
+        "scaffold": "只要老師＿＿＿＿，全班同學立刻＿＿＿＿。"
+      }
+    ]
+  },
+  {
+    "id": "L10-4",
+    "unit": "第肆單元",
+    "unitName": "作家風華",
+    "lessonNum": 10,
+    "lessonName": "男生說，女生說",
+    "pattern": "有的……有的……",
+    "type": "並列複句",
+    "keywords": [
+      "有的",
+      "有的"
+    ],
+    "keywordDisplay": "有的、有的（需出現2次）",
+    "desc": "用來並列描寫同一群人、事物或景點中，各自不同的樣子或動作。",
+    "textbookEx": "現在，這幾個同班同學都長大成人了，有的當了父親，有的當了母親，大家還常常聯繫，互相問候。",
+    "extraEx": [
+      "牧場裡的牛有的在吃草，有的在散步，好愜意。",
+      "這些照片裡，有的是我和朋友扮鬼臉的照片，有的是家人出遊拍攝的合照，都代表許多美好的回憶。"
+    ],
+    "requireQuestion": false,
+    "paths": [
+      {
+        "tag": "動物樂園",
+        "title": "牧場或動物園",
+        "hint": "觀察動物們悠閒的模樣，牠們各自在做什麼？",
+        "scaffold": "動物園裡的＿＿＿＿，有的在＿＿＿＿，有的在＿＿＿＿，真可愛。"
+      },
+      {
+        "tag": "珍貴相簿",
+        "title": "翻看生活照片",
+        "hint": "相簿裡收藏了哪些不同種類的回憶照片？",
+        "scaffold": "這本相簿裡，有的是＿＿＿＿，有的是＿＿＿＿，都好珍貴。"
+      },
+      {
+        "tag": "未來夢想",
+        "title": "長大後的志願",
+        "hint": "像課文寫同學長大一樣，寫出班上同學各自的夢想。",
+        "scaffold": "班上同學各有夢想，有的想當＿＿＿＿，有的想當＿＿＿＿。"
+      },
+      {
+        "tag": "園遊會攤位",
+        "title": "熱鬧的校慶",
+        "hint": "描寫校慶園遊會上各班攤位賣的商品或遊戲。",
+        "scaffold": "校慶園遊會的攤位好豐富，有的賣＿＿＿＿，有的玩＿＿＿＿。"
+      },
+      {
+        "tag": "雲朵與星空",
+        "title": "形狀各異的石頭或雲",
+        "hint": "描寫海邊的貝殼、奇石或天上的雲朵。",
+        "scaffold": "海邊的石頭奇形怪狀，有的像＿＿＿＿，有的像＿＿＿＿。"
+      }
+    ]
+  },
+  {
+    "id": "L11-1",
+    "unit": "第肆單元",
+    "unitName": "作家風華",
+    "lessonNum": 11,
+    "lessonName": "耶誕禮物",
+    "pattern": "每當……總是……",
+    "type": "條件複句",
+    "keywords": [
+      "每當",
+      "總是"
+    ],
+    "keywordDisplay": "每當、總是",
+    "desc": "表示每逢某個固定時刻或情境出現，就會習慣性、一定會出現某種溫馨或規律的表現。",
+    "textbookEx": "每當吉姆拖著疲倦的身體下班回家，黛拉總是心疼得趕緊走過去擁抱他。",
+    "extraEx": [
+      "每當週末，我們家總是出門遊山玩水。",
+      "每當冬天快要來臨，螞蟻們總是辛勤的儲存過冬的食物。"
+    ],
+    "requireQuestion": false,
+    "paths": [
+      {
+        "tag": "溫馨家庭",
+        "title": "家人的愛與關懷",
+        "hint": "每當你生病、考不好或回家時，家人總是會怎麼做？",
+        "scaffold": "每當我＿＿＿＿，媽媽（爸爸）總是＿＿＿＿。"
+      },
+      {
+        "tag": "假日慣例",
+        "title": "全家的週末時光",
+        "hint": "每當週末或連假來臨，你們家總是會做什麼？",
+        "scaffold": "每當週末到來，我們家總是＿＿＿＿。"
+      },
+      {
+        "tag": "自然規律",
+        "title": "動植物的季節習慣",
+        "hint": "每當秋天或冬天來臨，候鳥、螞蟻或樹木總是會如何？",
+        "scaffold": "每當＿＿＿＿來臨，＿＿＿＿總是＿＿＿＿。"
+      },
+      {
+        "tag": "懷念時刻",
+        "title": "看見某物想起某人",
+        "hint": "每當看到某樣禮物或照片，你總是會想起誰？",
+        "scaffold": "每當我看見＿＿＿＿，總是會想起＿＿＿＿。"
+      },
+      {
+        "tag": "班級日常",
+        "title": "大考前的教室",
+        "hint": "每當段考快到了，同學們總是會做什麼準備？",
+        "scaffold": "每當段考前夕，大家總是＿＿＿＿。"
+      }
+    ]
+  },
+  {
+    "id": "L11-2",
+    "unit": "第肆單元",
+    "unitName": "作家風華",
+    "lessonNum": 11,
+    "lessonName": "耶誕禮物",
+    "pattern": "如果……一定會……",
+    "type": "假設複句",
+    "keywords": [
+      "如果",
+      "一定會"
+    ],
+    "keywordDisplay": "如果、一定會",
+    "desc": "前句提出假設或想像，後句用「一定會」肯定而有信心地說出會發生的結果。",
+    "textbookEx": "如果埃及豔后住在他們家對面，黛拉一定會不時把她的長頭髮垂掛在窗口外，向埃及豔后炫耀，讓豔后的珍奇珠寶都黯然失色。",
+    "extraEx": [
+      "如果地球會說話，它一定會告訴人類不要再破壞環境了。",
+      "如果兔子和烏龜再比一次賽跑，兔子一定會記取教訓，不會再偷懶了。"
+    ],
+    "requireQuestion": false,
+    "paths": [
+      {
+        "tag": "擬人想像",
+        "title": "如果地球／課桌椅會說話",
+        "hint": "想像一個沒有生命的東西會說話，它一定會對人們說什麼？",
+        "scaffold": "如果＿＿＿＿會說話，它一定會＿＿＿＿。"
+      },
+      {
+        "tag": "童話續寫",
+        "title": "改寫經典故事",
+        "hint": "像龜兔賽跑再比一次，如果故事重來，主角一定會怎麼做？",
+        "scaffold": "如果＿＿＿＿再來一次，＿＿＿＿一定會＿＿＿＿。"
+      },
+      {
+        "tag": "珍惜機會",
+        "title": "下次我會做得更好",
+        "hint": "如果再有一次上臺或比賽的機會，你一定會怎麼表現？",
+        "scaffold": "如果還有機會＿＿＿＿，我一定會＿＿＿＿。"
+      },
+      {
+        "tag": "誇飾趣味",
+        "title": "我最自豪的寶貝",
+        "hint": "模仿課文趣味誇飾，如果某位名人看到你的作品，他一定會……",
+        "scaffold": "如果＿＿＿＿看到＿＿＿＿，一定會＿＿＿＿。"
+      },
+      {
+        "tag": "幫助他人",
+        "title": "中樂透或擁有魔法",
+        "hint": "如果你能實現一個大願望，你一定會先做什麼？",
+        "scaffold": "如果我能＿＿＿＿，我一定會＿＿＿＿。"
+      }
+    ]
+  },
+  {
+    "id": "L11-3",
+    "unit": "第肆單元",
+    "unitName": "作家風華",
+    "lessonNum": 11,
+    "lessonName": "耶誕禮物",
+    "pattern": "為了……",
+    "type": "目的複句",
+    "keywords": [
+      "為了"
+    ],
+    "keywordDisplay": "為了",
+    "desc": "用「為了」清楚點出行為背後的目標或心意，後句說明為此付出的努力。",
+    "textbookEx": "人家為了給你買耶誕禮物，才把長髮賣掉的。",
+    "extraEx": [
+      "哥哥為了通過考試，回到家就專心念書，不敢鬆懈。",
+      "媽媽為了全家人的三餐，每天上市場採買新鮮食材。"
+    ],
+    "requireQuestion": false,
+    "paths": [
+      {
+        "tag": "學習目標",
+        "title": "朝夢想前進",
+        "hint": "為了通過檢定、考出好成績或贏得比賽，你做了哪些努力？",
+        "scaffold": "為了＿＿＿＿，我每天都＿＿＿＿。"
+      },
+      {
+        "tag": "感恩家人",
+        "title": "默默付出的愛",
+        "hint": "寫出父母或長輩為了這個家所做的辛苦付出。",
+        "scaffold": "爸爸（媽媽）為了＿＿＿＿，每天＿＿＿＿。"
+      },
+      {
+        "tag": "準備驚喜",
+        "title": "用心準備禮物",
+        "hint": "模仿課文，為了給重要的人一個驚喜，你付出了什麼心力？",
+        "scaffold": "為了送給＿＿＿＿一份特別的禮物，我＿＿＿＿。"
+      },
+      {
+        "tag": "班級榮譽",
+        "title": "團隊一起打拚",
+        "hint": "為了在比賽中拿到好名次，全班一起怎麼練習？",
+        "scaffold": "全班為了＿＿＿＿，利用下課時間＿＿＿＿。"
+      },
+      {
+        "tag": "守護健康",
+        "title": "養成好習慣",
+        "hint": "為了讓身體更強壯或視力更健康，你做了什麼改變？",
+        "scaffold": "為了保護＿＿＿＿，我決定＿＿＿＿。"
+      }
+    ]
+  },
+  {
+    "id": "L11-4",
+    "unit": "第肆單元",
+    "unitName": "作家風華",
+    "lessonNum": 11,
+    "lessonName": "耶誕禮物",
+    "pattern": "不是……也不是……更不是……",
+    "type": "遞進複句",
+    "keywords": [
+      "不是",
+      "也不是",
+      "更不是"
+    ],
+    "keywordDisplay": "不是、也不是、更不是",
+    "desc": "連續排除三種可能，且語氣一層比一層強烈，用來釐清真相或強調核心價值。",
+    "textbookEx": "我不是難過，也不是生氣，更不是因為你把頭髮剪短而不愛你了。",
+    "extraEx": [
+      "這座檯燈不是瑕疵品，也不是沒電，更不是故障，只是有些接觸不良罷了。",
+      "運動會不是運動高手的個人舞臺，也不是純粹動動身體的戶外活動，更不是吃吃喝喝的同樂會，而是凝聚全班同學向心力的活動。"
+    ],
+    "requireQuestion": false,
+    "paths": [
+      {
+        "tag": "真心告白",
+        "title": "澄清自己的心情",
+        "hint": "模仿課文吉姆的話，溫柔澄清你真正的感受。",
+        "scaffold": "我不是＿＿＿＿，也不是＿＿＿＿，更不是＿＿＿＿，只是＿＿＿＿。"
+      },
+      {
+        "tag": "活動意義",
+        "title": "運動會／校外教學的真諦",
+        "hint": "連用三個否定，再說出某個活動真正的價值！",
+        "scaffold": "＿＿＿＿不是＿＿＿＿，也不是＿＿＿＿，更不是＿＿＿＿，而是＿＿＿＿。"
+      },
+      {
+        "tag": "生活排查",
+        "title": "找出故障原因",
+        "hint": "像補充例句寫檯燈一樣，排除三個原因再揭曉小烏龍。",
+        "scaffold": "這支＿＿＿＿不是＿＿＿＿，也不是＿＿＿＿，更不是＿＿＿＿，原來只是＿＿＿＿。"
+      },
+      {
+        "tag": "真正的朋友",
+        "title": "友誼的定義",
+        "hint": "真正的好朋友不是什麼，也不是什麼，更不是什麼？",
+        "scaffold": "真正的朋友不是＿＿＿＿，也不是＿＿＿＿，更不是＿＿＿＿。"
+      },
+      {
+        "tag": "送禮心意",
+        "title": "禮物的價值",
+        "hint": "結合〈耶誕禮物〉，好禮物不是看價格，更不是為了炫耀。",
+        "scaffold": "一份好禮物不是＿＿＿＿，也不是＿＿＿＿，更不是＿＿＿＿，而是滿滿的心意。"
+      }
+    ]
+  },
+  {
+    "id": "L11-5",
+    "unit": "第肆單元",
+    "unitName": "作家風華",
+    "lessonNum": 11,
+    "lessonName": "耶誕禮物",
+    "pattern": "……同時……",
+    "type": "並列複句",
+    "keywords": [
+      "同時"
+    ],
+    "keywordDisplay": "同時",
+    "desc": "用「同時」連接在同一時間一起進行的兩個動作，或一件事帶來的雙重效果。",
+    "textbookEx": "黛拉把錶鍊拿給吉姆，同時對他說：「這份禮物現在也沒有用了。」",
+    "extraEx": [
+      "姐姐聽著這位歌手的新歌，同時寫下自己的感想。",
+      "旅行能放鬆心情，同時還可以增廣見聞，真是一舉兩得。"
+    ],
+    "requireQuestion": false,
+    "paths": [
+      {
+        "tag": "雙重動作",
+        "title": "邊做邊說的畫面",
+        "hint": "描寫人物做出一個動作的同時，口中說出或手中做著另一件事。",
+        "scaffold": "他把＿＿＿＿遞給我，同時＿＿＿＿。"
+      },
+      {
+        "tag": "一舉兩得",
+        "title": "好活動的雙重收穫",
+        "hint": "寫出一項活動能帶來哪兩種好處，真是一舉兩得。",
+        "scaffold": "＿＿＿＿能夠＿＿＿＿，同時還能＿＿＿＿，真是一舉兩得。"
+      },
+      {
+        "tag": "學習筆記",
+        "title": "專心聽講做筆記",
+        "hint": "描寫一邊欣賞、聆聽或閱讀，同時記錄重點的樣子。",
+        "scaffold": "我一邊＿＿＿＿，同時＿＿＿＿。"
+      },
+      {
+        "tag": "團隊默契",
+        "title": "分工同步進行",
+        "hint": "大掃除或園遊會時，兩組人馬同時忙著不同的工作。",
+        "scaffold": "我們這組負責＿＿＿＿，同時另一組正忙著＿＿＿＿。"
+      },
+      {
+        "tag": "節慶時刻",
+        "title": "倒數與歡呼",
+        "hint": "描寫跨年、生日吹蠟燭或得獎時同時發生的熱鬧畫面。",
+        "scaffold": "煙火在夜空綻放，同時大家＿＿＿＿。"
+      }
+    ]
+  },
+  {
+    "id": "L12-1",
+    "unit": "第肆單元",
+    "unitName": "作家風華",
+    "lessonNum": 12,
+    "lessonName": "漫遊詩情",
+    "pattern": "只要……就……",
+    "type": "條件複句",
+    "keywords": [
+      "只要",
+      "就"
+    ],
+    "keywordDisplay": "只要、就",
+    "desc": "最實用也最經典的條件複句：只要滿足前面的條件，就會出現後面的結果。",
+    "textbookEx": "一早，我告別雲彩繚繞的白帝城，只要一天的時間，就能回到千里之外的江陵。",
+    "extraEx": [
+      "只要水氣充足，加上低溫，合歡山上就有機會見到雪景。",
+      "組裝模型前，只要先將零件井然有序的排列好，就能大幅縮短組裝的時間。"
+    ],
+    "requireQuestion": false,
+    "paths": [
+      {
+        "tag": "自然美景",
+        "title": "遇見雪景或彩虹",
+        "hint": "只要大自然具備什麼條件，就有機會看到什麼美景？",
+        "scaffold": "只要＿＿＿＿，就有機會看見＿＿＿＿。"
+      },
+      {
+        "tag": "做事方法",
+        "title": "事半功倍的訣竅",
+        "hint": "做功課、組裝模型或整理房間，只要先做到哪一步，就能更順利？",
+        "scaffold": "＿＿＿＿之前，只要先＿＿＿＿，就能＿＿＿＿。"
+      },
+      {
+        "tag": "交通便利",
+        "title": "一日生活圈",
+        "hint": "模仿課文「千里江陵一日還」，寫出高鐵或捷運帶來的快速便利！",
+        "scaffold": "搭上高鐵後，只要＿＿＿＿的時間，就能抵達＿＿＿＿。"
+      },
+      {
+        "tag": "勇敢嘗試",
+        "title": "跨出第一步",
+        "hint": "只要勇敢開口或動手嘗試，就會發現沒有想像中困難。",
+        "scaffold": "只要勇敢＿＿＿＿，就會發現＿＿＿＿。"
+      },
+      {
+        "tag": "詩情畫意",
+        "title": "靜心感受自然",
+        "hint": "呼應〈漫遊詩情〉，只要靜下心來，就能聽見大自然的聲音。",
+        "scaffold": "只要靜下心來＿＿＿＿，就能感受到＿＿＿＿。"
+      }
+    ]
+  }
+];
+
+const STORAGE_KEY = "nanyi_g5s1_sentence_studio_v1";
+const PROFILE_KEY = "nanyi_g5s1_student_profile_v1";
+
+const state = {
+  unit: "ALL",
+  lesson: "ALL",
+  type: "ALL",
+  status: "ALL",
+  search: "",
+  soundOn: true,
+  projector: false,
+  currentPatternId: null,
+  currentPathIdx: 0,
+  showScaffold: true,
+  warmupIdx: 0,
+  warmupAnswers: [],
+  saved: {} // { patternId: { "0": "sentence", ... } }
+};
+
+/* ---------- Storage ---------- */
+function loadStorage() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) state.saved = JSON.parse(raw) || {};
+  } catch (e) { state.saved = {}; }
+  try {
+    const p = JSON.parse(localStorage.getItem(PROFILE_KEY) || "{}");
+    if (p.cls) document.getElementById("studentClass").value = p.cls;
+    if (p.no) document.getElementById("studentNo").value = p.no;
+    if (p.name) document.getElementById("studentName").value = p.name;
+  } catch (e) {}
+}
+function saveStorage() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.saved)); } catch (e) {}
+}
+function saveProfile() {
+  try {
+    localStorage.setItem(PROFILE_KEY, JSON.stringify({
+      cls: document.getElementById("studentClass").value.trim(),
+      no: document.getElementById("studentNo").value.trim(),
+      name: document.getElementById("studentName").value.trim()
+    }));
+  } catch (e) {}
+}
+
+/* ---------- Web Audio Sound FX ---------- */
+let audioCtx = null;
+function playTone(freqs, durations, type = "sine", vol = 0.12) {
+  if (!state.soundOn) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    let t = audioCtx.currentTime;
+    freqs.forEach((f, idx) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(f, t);
+      const dur = durations[idx] || 0.12;
+      gain.gain.setValueAtTime(vol, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(t);
+      osc.stop(t + dur);
+      t += dur * 0.85;
+    });
+  } catch (e) {}
+}
+const sfxClick = () => playTone([520], [0.06], "triangle", 0.08);
+const sfxSuccess = () => playTone([523.25, 659.25, 783.99, 1046.5], [0.09, 0.09, 0.1, 0.24], "triangle", 0.13);
+const sfxWarn = () => playTone([320, 260], [0.09, 0.14], "sawtooth", 0.07);
+const sfxClozeOk = () => playTone([587.33, 880], [0.08, 0.18], "sine", 0.11);
+
+/* ---------- TTS Speech ---------- */
+function speakText(text) {
+  if (!("speechSynthesis" in window)) {
+    alert("此瀏覽器不支援語音朗讀功能。");
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const clean = text.replace(/／/g, "，");
+  const u = new SpeechSynthesisUtterance(clean);
+  u.lang = "zh-TW";
+  u.rate = 0.92;
+  const voices = window.speechSynthesis.getVoices();
+  const zhTw = voices.find(v => /zh[-_]?TW/i.test(v.lang)) || voices.find(v => /zh/i.test(v.lang));
+  if (zhTw) u.voice = zhTw;
+  window.speechSynthesis.speak(u);
+}
+
+/* ---------- Confetti Burst ---------- */
+function fireConfetti() {
+  const canvas = document.getElementById("confettiCanvas");
+  const ctx = canvas.getContext("2d");
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const colors = ["#facc15", "#4ade80", "#38bdf8", "#fb923c", "#f472b6", "#a78bfa"];
+  const pieces = Array.from({ length: 55 }, () => ({
+    x: canvas.width * (0.35 + Math.random() * 0.3),
+    y: canvas.height * 0.45,
+    vx: (Math.random() - 0.5) * 12,
+    vy: -6 - Math.random() * 8,
+    size: 6 + Math.random() * 6,
+    color: colors[Math.floor(Math.random() * colors.length)],
+    rot: Math.random() * Math.PI * 2,
+    vr: (Math.random() - 0.5) * 0.25,
+    life: 65
+  }));
+  function tick() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    let alive = false;
+    pieces.forEach(p => {
+      if (p.life <= 0) return;
+      alive = true;
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.32;
+      p.rot += p.vr;
+      p.life--;
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, p.life / 65);
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+      ctx.restore();
+    });
+    if (alive) requestAnimationFrame(tick);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  requestAnimationFrame(tick);
+}
+
+/* ---------- Helpers ---------- */
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function highlightKeywords(text, keywords) {
+  let result = "";
+  let cursor = 0;
+  for (let i = 0; i < keywords.length; i++) {
+    const kw = keywords[i];
+    const idx = text.indexOf(kw, cursor);
+    if (idx === -1) continue;
+    result += escapeHtml(text.slice(cursor, idx));
+    result += `<span class="kw-hl">${escapeHtml(kw)}</span>`;
+    cursor = idx + kw.length;
+  }
+  result += escapeHtml(text.slice(cursor));
+  return result;
+}
+
+function getPatternDoneCount(patternId) {
+  const map = state.saved[patternId] || {};
+  return Object.keys(map).filter(k => map[k] && map[k].trim().length > 0).length;
+}
+
+function getTotalStats() {
+  let totalDone = 0;
+  let practicedPatterns = 0;
+  let fullPatterns = 0;
+  PATTERNS.forEach(p => {
+    const c = getPatternDoneCount(p.id);
+    totalDone += c;
+    if (c > 0) practicedPatterns++;
+    if (c >= 5) fullPatterns++;
+  });
+  return { totalDone, totalTarget: PATTERNS.length * 5, practicedPatterns, fullPatterns };
+}
+
+function checkKeywordsInOrder(text, keywords) {
+  const results = [];
+  let cursor = 0;
+  for (let i = 0; i < keywords.length; i++) {
+    const kw = keywords[i];
+    const foundAt = text.indexOf(kw, cursor);
+    if (foundAt !== -1) {
+      results.push({ kw, ok: true, index: foundAt });
+      cursor = foundAt + kw.length;
+    } else {
+      const existsEarlier = text.indexOf(kw) !== -1;
+      results.push({ kw, ok: false, outOfOrder: existsEarlier });
+    }
+  }
+  return results;
+}
+
+/* ---------- Render Filters & Home ---------- */
+function initFilterControls() {
+  const lessonRow = document.getElementById("lessonFilterRow");
+  const seenLessons = new Map();
+  PATTERNS.forEach(p => {
+    if (!seenLessons.has(p.lessonNum)) {
+      seenLessons.set(p.lessonNum, { num: p.lessonNum, name: p.lessonName, unit: p.unit });
+    }
+  });
+  const allBtn = document.createElement("button");
+  allBtn.type = "button";
+  allBtn.className = "chip lesson-chip active";
+  allBtn.dataset.lesson = "ALL";
+  allBtn.textContent = "全部課次";
+  lessonRow.appendChild(allBtn);
+
+  seenLessons.forEach(l => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "chip lesson-chip";
+    btn.dataset.lesson = String(l.num);
+    btn.dataset.unit = l.unit;
+    btn.textContent = `L${l.num} ${l.name}`;
+    lessonRow.appendChild(btn);
+  });
+
+  const typeSelect = document.getElementById("typeSelect");
+  const types = [...new Set(PATTERNS.map(p => p.type))];
+  types.forEach(t => {
+    const opt = document.createElement("option");
+    opt.value = t;
+    opt.textContent = t;
+    typeSelect.appendChild(opt);
+  });
+
+  document.getElementById("unitFilterRow").addEventListener("click", e => {
+    const btn = e.target.closest(".chip");
+    if (!btn) return;
+    sfxClick();
+    state.unit = btn.dataset.unit;
+    state.lesson = "ALL";
+    syncFilterButtons();
+    renderCards();
+  });
+
+  lessonRow.addEventListener("click", e => {
+    const btn = e.target.closest(".chip");
+    if (!btn) return;
+    sfxClick();
+    state.lesson = btn.dataset.lesson;
+    if (state.lesson !== "ALL" && btn.dataset.unit) {
+      state.unit = btn.dataset.unit;
+    }
+    syncFilterButtons();
+    renderCards();
+  });
+
+  document.getElementById("searchInput").addEventListener("input", e => {
+    state.search = e.target.value.trim();
+    renderCards();
+  });
+  typeSelect.addEventListener("change", e => {
+    state.type = e.target.value;
+    renderCards();
+  });
+  document.getElementById("statusSelect").addEventListener("change", e => {
+    state.status = e.target.value;
+    renderCards();
+  });
+}
+
+function syncFilterButtons() {
+  document.querySelectorAll("#unitFilterRow .chip").forEach(b => {
+    b.classList.toggle("active", b.dataset.unit === state.unit);
+  });
+  document.querySelectorAll("#lessonFilterRow .chip").forEach(b => {
+    const isAll = b.dataset.lesson === "ALL";
+    b.classList.toggle("active", b.dataset.lesson === state.lesson);
+    if (!isAll) {
+      const matchUnit = state.unit === "ALL" || b.dataset.unit === state.unit;
+      b.style.display = matchUnit ? "" : "none";
+    }
+  });
+}
+
+function getFilteredPatterns() {
+  return PATTERNS.filter(p => {
+    if (state.unit !== "ALL" && p.unit !== state.unit) return false;
+    if (state.lesson !== "ALL" && String(p.lessonNum) !== state.lesson) return false;
+    if (state.type !== "ALL" && p.type !== state.type) return false;
+    const done = getPatternDoneCount(p.id);
+    if (state.status === "TODO" && done >= 5) return false;
+    if (state.status === "STARTED" && done === 0) return false;
+    if (state.status === "DONE" && done < 5) return false;
+    if (state.search) {
+      const hay = `${p.pattern} ${p.lessonName} ${p.type} ${p.desc} ${p.textbookEx} ${p.extraEx.join(" ")} ${p.keywordDisplay}`;
+      if (!hay.includes(state.search)) return false;
+    }
+    return true;
+  });
+}
+
+function updateGlobalProgress() {
+  const { totalDone, totalTarget, practicedPatterns, fullPatterns } = getTotalStats();
+  document.getElementById("totalDoneNum").textContent = totalDone;
+  document.getElementById("totalTargetNum").textContent = totalTarget;
+  document.getElementById("portfolioCountBadge").textContent = totalDone;
+  document.getElementById("masteredPatternsText").textContent =
+    `已練習 ${practicedPatterns} / ${PATTERNS.length} 個句型（滿分 ${fullPatterns} 個）`;
+  const pct = totalTarget ? Math.round((totalDone / totalTarget) * 100) : 0;
+  document.getElementById("totalProgressBar").style.width = `${pct}%`;
+}
+
+function renderCards() {
+  updateGlobalProgress();
+  const list = getFilteredPatterns();
+  document.getElementById("filterCountText").textContent = `顯示 ${list.length} / ${PATTERNS.length} 個句型`;
+  const grid = document.getElementById("cardsGrid");
+  if (list.length === 0) {
+    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1; background:#fff; border-radius:20px; border:2px dashed #e7e5e4;">找不到符合條件的句型，試著清除搜尋或切換篩選條件吧！</div>`;
+    return;
+  }
+  grid.innerHTML = list.map((p) => {
+    const idx = PATTERNS.findIndex(x => x.id === p.id);
+    const themeIdx = idx % 6;
+    const done = getPatternDoneCount(p.id);
+    const pillCls = done >= 5 ? "all-done" : (done > 0 ? "has-some" : "");
+    const cardExtraCls = done >= 5 ? "completed-card" : "";
+    return `
+      <article class="pattern-card theme-${themeIdx} ${cardExtraCls}" data-id="${p.id}">
+        <div class="card-top">
+          <span class="pattern-pill">${escapeHtml(p.pattern)}</span>
+          <div class="card-badges">
+            <span class="progress-pill ${pillCls}">${done >= 5 ? "★ " : ""}進度 ${done} / 5 句</span>
+          </div>
+        </div>
+        <div class="lesson-meta">
+          <span>📘 第${p.lessonNum}課・${escapeHtml(p.lessonName)}</span>
+          <span class="type-tag">${escapeHtml(p.type)}</span>
+        </div>
+        <p class="card-desc">${escapeHtml(p.desc)}</p>
+        <div class="card-preview">
+          <strong>課文例句：</strong>${highlightKeywords(p.textbookEx, p.keywords)}
+        </div>
+        <div class="card-footer">
+          <span class="kw-meta">指定詞：${escapeHtml(p.keywordDisplay)}（共5句）</span>
+          <span class="start-link">${done > 0 ? "繼續練習 →" : "開始練習 →"}</span>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+/* ---------- Practice View ---------- */
+function openPattern(patternId, pathIdx = 0) {
+  const p = PATTERNS.find(x => x.id === patternId);
+  if (!p) return;
+  sfxClick();
+  state.currentPatternId = patternId;
+  state.currentPathIdx = pathIdx;
+  state.warmupIdx = 0;
+
+  document.getElementById("homeView").classList.add("hidden");
+  document.getElementById("practiceView").classList.remove("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+
+  renderPracticeHeader(p);
+  renderExamples(p);
+  renderWarmup(p);
+  renderPathTabs(p);
+  renderCurrentPath(p);
+  renderPatternSavedList(p);
+}
+
+function goHome() {
+  sfxClick();
+  window.speechSynthesis && window.speechSynthesis.cancel();
+  document.getElementById("practiceView").classList.add("hidden");
+  document.getElementById("homeView").classList.remove("hidden");
+  renderCards();
+}
+
+function renderPracticeHeader(p) {
+  const idx = PATTERNS.findIndex(x => x.id === p.id);
+  const header = document.getElementById("practiceHeader");
+  header.className = `practice-header theme-${idx % 6}`;
+  document.getElementById("pPatternTitle").textContent = p.pattern;
+  document.getElementById("pTypeTag").textContent = p.type;
+  document.getElementById("pLessonMeta").textContent = `${p.unit}・${p.unitName} › 第${p.lessonNum}課《${p.lessonName}》`;
+  document.getElementById("pDesc").textContent = p.desc;
+
+  const done = getPatternDoneCount(p.id);
+  const pill = document.getElementById("pProgressPill");
+  pill.textContent = `${done >= 5 ? "★ " : ""}進度 ${done} / 5 句`;
+  pill.className = `progress-pill ${done >= 5 ? "all-done" : (done > 0 ? "has-some" : "")}`;
+
+  document.getElementById("prevPatternBtn").disabled = idx <= 0;
+  document.getElementById("nextPatternBtn").disabled = idx >= PATTERNS.length - 1;
+}
+
+function renderExamples(p) {
+  const box = document.getElementById("examplesContainer");
+  const allEx = [
+    { label: `課文例句（第${p.lessonNum}課）`, text: p.textbookEx, isTextbook: true },
+    ...p.extraEx.map((t, i) => ({ label: `補充例句 ${i + 1}`, text: t, isTextbook: false }))
+  ];
+  box.innerHTML = allEx.map((ex, i) => `
+    <div class="example-card ${ex.isTextbook ? "textbook-ex" : ""}">
+      <div class="example-card-top">
+        <span class="ex-badge ${ex.isTextbook ? "" : "extra"}">${escapeHtml(ex.label)}</span>
+        <button class="tts-btn" type="button" data-speak-idx="${i}">🔊 朗讀</button>
+      </div>
+      <p class="example-text">${highlightKeywords(ex.text, p.keywords)}</p>
+    </div>
+  `).join("");
+
+  box.querySelectorAll(".tts-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const ex = allEx[Number(btn.dataset.speakIdx)];
+      if (ex) speakText(ex.text);
+    });
+  });
+}
+
+/* ---------- Warmup Cloze Quiz ---------- */
+const DISTRACTORS = ["雖然", "但是", "因為", "所以", "而且", "否則", "儘管", "卻", "或者", "不但", "只要", "如果", "於是", "因此", "然而", "接著", "甚至", "只有"];
+
+function renderWarmup(p) {
+  const pool = [p.textbookEx, ...p.extraEx];
+  const sentence = pool[state.warmupIdx % pool.length];
+  state.warmupAnswers = new Array(p.keywords.length).fill(null);
+
+  // Build segments with blanks at exact keyword occurrences
+  let cursor = 0;
+  let html = "";
+  const validBlanks = [];
+  p.keywords.forEach((kw, idx) => {
+    const pos = sentence.indexOf(kw, cursor);
+    if (pos !== -1) {
+      html += escapeHtml(sentence.slice(cursor, pos));
+      html += `<span class="blank-slot" data-blank="${idx}">＿＿</span>`;
+      cursor = pos + kw.length;
+      validBlanks.push(idx);
+    }
+  });
+  html += escapeHtml(sentence.slice(cursor));
+  document.getElementById("warmupSentence").innerHTML = html;
+  document.getElementById("warmupFeedback").textContent = "點選下方關聯詞，依序填入空格中！";
+  document.getElementById("warmupFeedback").style.color = "#6b21a8";
+
+  // Choices = required keywords + 2 distractors
+  const required = validBlanks.map(i => p.keywords[i]);
+  const extraChoices = [];
+  for (const d of DISTRACTORS) {
+    if (extraChoices.length >= 2) break;
+    if (!required.includes(d)) extraChoices.push(d);
+  }
+  const choices = [...required, ...extraChoices].sort(() => Math.random() - 0.5);
+
+  const choicesEl = document.getElementById("warmupChoices");
+  choicesEl.innerHTML = choices.map((c, idx) =>
+    `<button class="choice-chip" type="button" data-val="${escapeHtml(c)}" data-cidx="${idx}">${escapeHtml(c)}</button>`
+  ).join("");
+
+  choicesEl.querySelectorAll(".choice-chip").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const nextEmpty = validBlanks.find(bi => state.warmupAnswers[bi] === null);
+      if (nextEmpty === undefined) return;
+      const val = btn.dataset.val;
+      const expected = p.keywords[nextEmpty];
+      const slot = document.querySelector(`.blank-slot[data-blank="${nextEmpty}"]`);
+      if (val === expected) {
+        state.warmupAnswers[nextEmpty] = val;
+        slot.textContent = val;
+        slot.classList.add("correct");
+        btn.disabled = true;
+        sfxClozeOk();
+        const allRight = validBlanks.every(bi => state.warmupAnswers[bi] !== null);
+        const fb = document.getElementById("warmupFeedback");
+        if (allRight) {
+          fb.textContent = "🎉 太棒了！全部填對，準備好在右邊挑戰仿寫囉！";
+          fb.style.color = "#15803d";
+          sfxSuccess();
+        } else {
+          fb.textContent = "✅ 答對了！請繼續填下一個空格。";
+          fb.style.color = "#15803d";
+        }
+      } else {
+        sfxWarn();
+        const fb = document.getElementById("warmupFeedback");
+        fb.textContent = `🤔 「${val}」不太適合這裡，再看看本課句型「${p.pattern}」喔！`;
+        fb.style.color = "#b45309";
+      }
+    });
+  });
+}
+
+/* ---------- 5 Guided Paths & Smart Validator ---------- */
+function renderPathTabs(p) {
+  const tabsEl = document.getElementById("pathTabs");
+  const savedMap = state.saved[p.id] || {};
+  tabsEl.innerHTML = p.paths.map((path, i) => {
+    const isDone = Boolean(savedMap[String(i)] && savedMap[String(i)].trim());
+    const activeCls = i === state.currentPathIdx ? "active" : "";
+    const doneCls = isDone ? "done" : "";
+    return `
+      <button class="path-tab ${activeCls} ${doneCls}" type="button" data-pidx="${i}">
+        <span class="path-num">${isDone ? "✓ " : ""}路徑 ${i + 1}</span>
+        <span class="path-name">${escapeHtml(path.tag)}</span>
+      </button>
+    `;
+  }).join("");
+
+  tabsEl.querySelectorAll(".path-tab").forEach(btn => {
+    btn.addEventListener("click", () => {
+      sfxClick();
+      state.currentPathIdx = Number(btn.dataset.pidx);
+      renderPathTabs(p);
+      renderCurrentPath(p);
+    });
+  });
+}
+
+function renderCurrentPath(p) {
+  const idx = state.currentPathIdx;
+  const path = p.paths[idx];
+  document.getElementById("currentPathStatus").textContent = `路徑 ${idx + 1} / 5｜${path.tag}`;
+  document.getElementById("guideTitle").textContent = `✨ 情境 ${idx + 1}：${path.title}`;
+  document.getElementById("guideHint").textContent = path.hint;
+  document.getElementById("scaffoldText").textContent = `參考句架：${path.scaffold}`;
+  document.getElementById("scaffoldBox").style.display = state.showScaffold ? "flex" : "none";
+  document.getElementById("toggleScaffoldBtn").textContent = state.showScaffold ? "💡 隱藏句型提示框" : "💡 顯示句型提示框";
+
+  const savedVal = (state.saved[p.id] && state.saved[p.id][String(idx)]) || "";
+  const input = document.getElementById("writeInput");
+  input.value = savedVal;
+
+  hideFeedback();
+  renderKeywordChecklist(p, savedVal);
+}
+
+function renderKeywordChecklist(p, text) {
+  const checks = checkKeywordsInOrder(text, p.keywords);
+  const el = document.getElementById("kwChecklist");
+  el.innerHTML = checks.map((c, i) => `
+    <button type="button" class="kw-check-item ${c.ok ? "ok" : ""}" data-kw="${escapeHtml(c.kw)}" title="點一下插入「${escapeHtml(c.kw)}」">
+      <span>${c.ok ? "✅" : "⭕"}</span>
+      <span>${escapeHtml(c.kw)}${p.keywords.filter(k => k === c.kw).length > 1 ? ` (第${p.keywords.slice(0, i + 1).filter(k => k === c.kw).length}次)` : ""}</span>
+    </button>
+  `).join("");
+
+  el.querySelectorAll(".kw-check-item").forEach(btn => {
+    btn.addEventListener("click", () => {
+      insertAtCursor(document.getElementById("writeInput"), btn.dataset.kw);
+      sfxClick();
+    });
+  });
+}
+
+function insertAtCursor(textarea, text) {
+  const start = textarea.selectionStart;
+  const end = textarea.selectionEnd;
+  const val = textarea.value;
+  textarea.value = val.slice(0, start) + text + val.slice(end);
+  textarea.focus();
+  textarea.selectionStart = textarea.selectionEnd = start + text.length;
+  const p = PATTERNS.find(x => x.id === state.currentPatternId);
+  if (p) renderKeywordChecklist(p, textarea.value);
+}
+
+function showFeedback(type, html) {
+  const el = document.getElementById("feedbackBanner");
+  el.className = `feedback-banner show ${type}`;
+  el.innerHTML = html;
+}
+function hideFeedback() {
+  const el = document.getElementById("feedbackBanner");
+  el.className = "feedback-banner";
+  el.innerHTML = "";
+}
+
+function validateAndSave() {
+  const p = PATTERNS.find(x => x.id === state.currentPatternId);
+  if (!p) return;
+  const raw = document.getElementById("writeInput").value.trim();
+  if (!raw) {
+    sfxWarn();
+    showFeedback("warn", "✏️ 請先在輸入框寫下你的仿寫句子喔！點上方「帶入開頭句架」可以幫你快速起頭。");
+    return;
+  }
+  if (raw.includes("＿＿")) {
+    sfxWarn();
+    showFeedback("warn", "⚠️ 句子裡還有底線「＿＿」沒填完喔！請把底線換成你自己的想法。");
+    return;
+  }
+
+  // Check copied textbook/extra example
+  const normalized = raw.replace(/[，。？！、；：「」『』\s／]/g, "");
+  const examplesNorm = [p.textbookEx, ...p.extraEx].map(x => x.replace(/[，。？！、；：「」『』\s／]/g, ""));
+  if (examplesNorm.includes(normalized)) {
+    sfxWarn();
+    showFeedback("warn", "💡 這句跟例句一模一樣喔！試著換成你自己的生活經驗再寫一次吧！");
+    return;
+  }
+
+  // Check keywords & order
+  const checks = checkKeywordsInOrder(raw, p.keywords);
+  const missing = checks.filter(c => !c.ok);
+  if (missing.length > 0) {
+    sfxWarn();
+    const outOfOrder = missing.some(m => m.outOfOrder);
+    if (outOfOrder) {
+      showFeedback("warn", `🔎 指定詞的「先後順序」或「出現次數」不太對喔！請依序使用：<strong>${escapeHtml(p.keywords.join(" → "))}</strong>。`);
+    } else {
+      const names = [...new Set(missing.map(m => `「${m.kw}」`))].join("、");
+      showFeedback("warn", `🔎 還缺少指定詞 ${names} 喔！請確認每個指定詞都亮起綠燈 ✅。`);
+    }
+    return;
+  }
+
+  // Check minimum meaningful content beyond keywords
+  const kwTotalLen = p.keywords.join("").length;
+  const contentLen = normalized.length - kwTotalLen;
+  if (contentLen < 5) {
+    sfxWarn();
+    showFeedback("warn", "📝 句子有點太短囉！再多補充一點細節（例如人事時地物），讓句子更生動完整吧！");
+    return;
+  }
+
+  // Check punctuation
+  const lastChar = raw.slice(-1);
+  if (p.requireQuestion && !["？", "?"].includes(lastChar)) {
+    sfxWarn();
+    showFeedback("warn", `❓ 這個句型「${escapeHtml(p.pattern)}」帶有疑問或反問語氣，記得在句尾加上問號「？」喔！`);
+    return;
+  }
+  if (!["。", "！", "？", "」", "』", "!", "?"].includes(lastChar)) {
+    sfxWarn();
+    showFeedback("warn", "🔤 句子寫得很棒，但句尾少了標點符號喔！請加上「。」、「！」或「？」。");
+    return;
+  }
+
+  // Save!
+  if (!state.saved[p.id]) state.saved[p.id] = {};
+  state.saved[p.id][String(state.currentPathIdx)] = raw;
+  saveStorage();
+  updateGlobalProgress();
+  renderPracticeHeader(p);
+  renderPathTabs(p);
+  renderPatternSavedList(p);
+
+  sfxSuccess();
+  fireConfetti();
+  const doneNow = getPatternDoneCount(p.id);
+  const nextUndone = p.paths.findIndex((_, i) => !(state.saved[p.id] && state.saved[p.id][String(i)]));
+  if (doneNow >= 5) {
+    showFeedback("success", `🏆 恭喜！你已完成「${escapeHtml(p.pattern)}」全部 5 條仿寫路徑！可以按右上方「下一個句型 ▶」繼續挑戰！`);
+  } else {
+    showFeedback("success", `🎉 太棒了！指定詞與句型都完全正確，已存入作品集！（本句型進度 ${doneNow} / 5 句，接著可點上方「路徑 ${nextUndone + 1}」繼續練習）`);
+  }
+}
+
+function renderPatternSavedList(p) {
+  const box = document.getElementById("patternSavedList");
+  const savedMap = state.saved[p.id] || {};
+  const entries = p.paths.map((path, i) => ({ i, path, text: savedMap[String(i)] })).filter(x => x.text && x.text.trim());
+  if (entries.length === 0) {
+    box.innerHTML = `<div style="color:#a8a29e; font-size:0.9rem; font-weight:700; padding:8px 0;">尚未儲存仿寫句，寫完第一句按「檢查並儲存句子」就會出現在這裡喔！</div>`;
+    return;
+  }
+  box.innerHTML = entries.map(item => `
+    <div class="saved-item">
+      <div class="saved-item-body">
+        <div class="saved-item-tag">✓ 路徑 ${item.i + 1}｜${escapeHtml(item.path.tag)}：${escapeHtml(item.path.title)}</div>
+        <div class="saved-item-text">${highlightKeywords(item.text, p.keywords)}</div>
+      </div>
+      <div class="saved-item-btns">
+        <button class="mini-icon-btn" type="button" data-action="speak" data-idx="${item.i}" title="朗讀">🔊</button>
+        <button class="mini-icon-btn" type="button" data-action="edit" data-idx="${item.i}" title="編輯">✏️</button>
+        <button class="mini-icon-btn" type="button" data-action="del" data-idx="${item.i}" title="刪除">🗑️</button>
+      </div>
+    </div>
+  `).join("");
+
+  box.querySelectorAll(".mini-icon-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const idx = Number(btn.dataset.idx);
+      const act = btn.dataset.action;
+      if (act === "speak") {
+        speakText(savedMap[String(idx)]);
+      } else if (act === "edit") {
+        state.currentPathIdx = idx;
+        renderPathTabs(p);
+        renderCurrentPath(p);
+        document.getElementById("writeInput").focus();
+      } else if (act === "del") {
+        if (confirm("確定要刪除這一句仿寫紀錄嗎？")) {
+          delete state.saved[p.id][String(idx)];
+          saveStorage();
+          updateGlobalProgress();
+          renderPracticeHeader(p);
+          renderPathTabs(p);
+          renderPatternSavedList(p);
+          if (state.currentPathIdx === idx) renderCurrentPath(p);
+        }
+      }
+    });
+  });
+}
+
+/* ---------- Portfolio Modal ---------- */
+function openPortfolio() {
+  sfxClick();
+  const content = document.getElementById("portfolioContent");
+  const groups = [];
+  PATTERNS.forEach(p => {
+    const map = state.saved[p.id] || {};
+    const items = p.paths.map((path, i) => ({ i, tag: path.tag, title: path.title, text: map[String(i)] })).filter(x => x.text && x.text.trim());
+    if (items.length > 0) groups.push({ p, items });
+  });
+
+  if (groups.length === 0) {
+    content.innerHTML = `<div class="empty-state">目前還沒有儲存任何仿寫句喔！<br>快回到首頁挑選一個句型開始練習吧！</div>`;
+  } else {
+    const { totalDone, practicedPatterns } = getTotalStats();
+    content.innerHTML = `
+      <div style="margin-bottom:14px; font-weight:800; color:#15803d; background:#f0fdf4; border:1.5px solid #86efac; padding:10px 14px; border-radius:12px;">
+        🌟 累計完成：共 ${totalDone} 句仿寫（涵蓋 ${practicedPatterns} 個句型）
+      </div>
+      ${groups.map(g => `
+        <div class="portfolio-group">
+          <div class="portfolio-group-title">第${g.p.lessonNum}課《${escapeHtml(g.p.lessonName)}》｜${escapeHtml(g.p.pattern)}（${escapeHtml(g.p.type)}）</div>
+          ${g.items.map(it => `
+            <div class="portfolio-row">
+              <strong>[${escapeHtml(it.tag)}]</strong> ${highlightKeywords(it.text, g.p.keywords)}
+            </div>
+          `).join("")}
+        </div>
+      `).join("")}
+    `;
+  }
+  document.getElementById("portfolioModal").classList.add("open");
+}
+
+function buildPortfolioPlainText() {
+  const cls = document.getElementById("studentClass").value.trim() || "504";
+  const no = document.getElementById("studentNo").value.trim() || "__";
+  const name = document.getElementById("studentName").value.trim() || "______";
+  const lines = [
+    `【南一五上國語｜全冊句型仿寫作品集】`,
+    `班級：${cls}　座號：${no}　姓名：${name}`,
+    `匯出日期：${new Date().toLocaleDateString("zh-TW")}`,
+    `========================================`,
+    ""
+  ];
+  let count = 0;
+  PATTERNS.forEach(p => {
+    const map = state.saved[p.id] || {};
+    const items = p.paths.map((path, i) => ({ tag: path.tag, text: map[String(i)] })).filter(x => x.text && x.text.trim());
+    if (items.length === 0) return;
+    lines.push(`■ 第${p.lessonNum}課《${p.lessonName}》｜${p.pattern}（${p.type}）`);
+    items.forEach((it, idx) => {
+      count++;
+      lines.push(`  ${idx + 1}. [${it.tag}] ${it.text}`);
+    });
+    lines.push("");
+  });
+  if (count === 0) lines.push("（尚未完成任何仿寫句）");
+  else lines.push(`總計完成：${count} 句`);
+  return lines.join("\n");
+}
+
+/* ---------- Event Wiring ---------- */
+function initEvents() {
+  document.getElementById("brandHomeBtn").addEventListener("click", goHome);
+  document.getElementById("backToHomeBtn").addEventListener("click", goHome);
+
+  document.getElementById("cardsGrid").addEventListener("click", e => {
+    const card = e.target.closest(".pattern-card");
+    if (!card) return;
+    openPattern(card.dataset.id, 0);
+  });
+
+  document.getElementById("prevPatternBtn").addEventListener("click", () => {
+    const idx = PATTERNS.findIndex(x => x.id === state.currentPatternId);
+    if (idx > 0) openPattern(PATTERNS[idx - 1].id, 0);
+  });
+  document.getElementById("nextPatternBtn").addEventListener("click", () => {
+    const idx = PATTERNS.findIndex(x => x.id === state.currentPatternId);
+    if (idx < PATTERNS.length - 1) openPattern(PATTERNS[idx + 1].id, 0);
+  });
+
+  document.getElementById("soundToggleBtn").addEventListener("click", e => {
+    state.soundOn = !state.soundOn;
+    e.currentTarget.textContent = state.soundOn ? "🔊 音效開" : "🔇 音效關";
+    e.currentTarget.classList.toggle("active-sound", state.soundOn);
+    if (state.soundOn) sfxClick();
+  });
+
+  document.getElementById("projectorToggleBtn").addEventListener("click", e => {
+    state.projector = !state.projector;
+    document.body.classList.toggle("projector-mode", state.projector);
+    e.currentTarget.classList.toggle("active-proj", state.projector);
+    sfxClick();
+  });
+
+  document.getElementById("nextWarmupBtn").addEventListener("click", () => {
+    const p = PATTERNS.find(x => x.id === state.currentPatternId);
+    if (!p) return;
+    sfxClick();
+    state.warmupIdx++;
+    renderWarmup(p);
+  });
+
+  document.getElementById("toggleScaffoldBtn").addEventListener("click", () => {
+    state.showScaffold = !state.showScaffold;
+    sfxClick();
+    document.getElementById("scaffoldBox").style.display = state.showScaffold ? "flex" : "none";
+    document.getElementById("toggleScaffoldBtn").textContent = state.showScaffold ? "💡 隱藏句型提示框" : "💡 顯示句型提示框";
+  });
+
+  document.getElementById("insertScaffoldBtn").addEventListener("click", () => {
+    const p = PATTERNS.find(x => x.id === state.currentPatternId);
+    if (!p) return;
+    sfxClick();
+    const input = document.getElementById("writeInput");
+    input.value = p.paths[state.currentPathIdx].scaffold;
+    input.focus();
+    renderKeywordChecklist(p, input.value);
+  });
+
+  document.getElementById("writeInput").addEventListener("input", e => {
+    const p = PATTERNS.find(x => x.id === state.currentPatternId);
+    if (p) renderKeywordChecklist(p, e.target.value);
+  });
+
+  document.getElementById("readMineBtn").addEventListener("click", () => {
+    const val = document.getElementById("writeInput").value.trim();
+    if (!val) {
+      sfxWarn();
+      showFeedback("warn", "請先輸入句子，才能幫你朗讀喔！");
+      return;
+    }
+    speakText(val);
+  });
+
+  document.getElementById("clearInputBtn").addEventListener("click", () => {
+    sfxClick();
+    const input = document.getElementById("writeInput");
+    input.value = "";
+    input.focus();
+    hideFeedback();
+    const p = PATTERNS.find(x => x.id === state.currentPatternId);
+    if (p) renderKeywordChecklist(p, "");
+  });
+
+  document.getElementById("submitSentenceBtn").addEventListener("click", validateAndSave);
+
+  // Portfolio modal
+  document.getElementById("portfolioBtn").addEventListener("click", openPortfolio);
+  document.getElementById("closePortfolioBtn").addEventListener("click", () => {
+    document.getElementById("portfolioModal").classList.remove("open");
+  });
+  document.getElementById("portfolioModal").addEventListener("click", e => {
+    if (e.target.id === "portfolioModal") e.currentTarget.classList.remove("open");
+  });
+  ["studentClass", "studentNo", "studentName"].forEach(id => {
+    document.getElementById(id).addEventListener("input", saveProfile);
+  });
+
+  document.getElementById("copyPortfolioBtn").addEventListener("click", async () => {
+    const txt = buildPortfolioPlainText();
+    try {
+      await navigator.clipboard.writeText(txt);
+      sfxSuccess();
+      alert("✅ 已複製全部仿寫作品到剪貼簿，可直接貼上繳交！");
+    } catch (e) {
+      prompt("請按 Ctrl+C 複製以下文字：", txt);
+    }
+  });
+
+  document.getElementById("downloadTxtBtn").addEventListener("click", () => {
+    const txt = buildPortfolioPlainText();
+    const name = document.getElementById("studentName").value.trim() || "504學生";
+    const blob = new Blob(["\uFEFF" + txt], { type: "text/plain;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `南一五上句型仿寫作品_${name}.txt`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+    sfxSuccess();
+  });
+
+  document.getElementById("printPortfolioBtn").addEventListener("click", () => {
+    window.print();
+  });
+
+  document.getElementById("resetAllBtn").addEventListener("click", () => {
+    if (confirm("⚠️ 確定要清除所有已儲存的仿寫進度嗎？此動作無法復原。")) {
+      state.saved = {};
+      saveStorage();
+      updateGlobalProgress();
+      openPortfolio();
+      renderCards();
+    }
+  });
+}
+
+/* ---------- Boot ---------- */
+loadStorage();
+initFilterControls();
+initEvents();
+renderCards();
+</script>
+</body>
+</html>
