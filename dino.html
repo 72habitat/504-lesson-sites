@@ -161,7 +161,7 @@ const sign=q=>q.ex?'×':'÷', verb=q=>q.ex?'乘以':'除以';
 
 /* ===== 遊戲狀態 ===== */
 let state='menu',mode='mix',speed='normal',sound=true,GATES=8;
-let hearts=3,score=0,gate=0,hits=0,dist=0,segStart=0,gateAt=0,items=[],inv=0,runT=0,log=[],main=[],extra=[],bits=[];
+let hearts=3,score=0,gate=0,hits=0,dist=0,segStart=0,gateAt=0,items=[],inv=0,runT=0,log=[],main=[],bits=[];
 const D={y:0,v:0,jumps:0,x:130};
 const SPEED={slow:220,normal:300},GRAV=2200,JUMP=780;
 
@@ -183,11 +183,19 @@ function newSegment(first){
     items.push({t:'star',x:x+230,h:38});x+=470+Math.random()*110}
   gateAt=x+60;
 }
+// 補給站選題：先出沒考過的，再出最久以前考過的；避開剛答過的題目和接下來的魔法門
+function pickRev(){
+  const p=mode==='mix'?[...BANK.ex,...BANK.re]:BANK[mode],asked=log.map(l=>l.q),last=asked[asked.length-1],ahead=main.slice(gate);
+  for(const s of [p.filter(q=>!ahead.includes(q)),main.slice(gate+1),p]){
+    const c=s.filter(q=>q!==last);
+    if(c.length)return shuffle(c).sort((a,b)=>asked.lastIndexOf(a)-asked.lastIndexOf(b))[0];
+  }
+  return p[0]||main[gate];
+}
 function begin(qs){
-  if(qs){main=shuffle(qs);const pool=[...BANK.ex,...BANK.re].filter(q=>!qs.includes(q));extra=shuffle(pool)}
+  if(qs)main=shuffle(qs);
   else{const e=shuffle(BANK.ex),r=shuffle(BANK.re);
-    if(mode==='mix'){main=shuffle([...e.slice(0,4),...r.slice(0,4)]);extra=shuffle([...e.slice(4),...r.slice(4)])}
-    else{const s=mode==='ex'?e:r;main=s.slice(0,8);extra=s.slice(8)}}
+    main=mode==='mix'?shuffle([...e.slice(0,4),...r.slice(0,4)]):(mode==='ex'?e:r).slice(0,8)}
   GATES=main.length;hearts=3;score=0;gate=0;hits=0;dist=0;inv=0;log=[];bits=[];D.y=0;D.v=0;D.jumps=0;
   newSegment(true);['menu','end','paused','q'].forEach(i=>$(i).hidden=true);$('gateN').textContent=GATES;
   document.activeElement&&document.activeElement.blur();state='run';hud();toast('出發！');beep([392,523,659]);
@@ -204,7 +212,7 @@ function step(dt){
   for(const o of items){if(o.gone)continue;const dx=o.x-dist;
     if(o.t==='star'){if(Math.abs(dx)<34&&Math.abs(o.h-(D.y+36))<46){o.gone=true;score++;hud();beep([880,1175],.06,'sine');burst(D.x+dx,G-o.h)}}
     else if(!inv&&Math.abs(dx)<o.w/2+13&&D.y<o.h-8){inv=1.6;hearts--;hits++;hud();beep([200,140],.12,'sawtooth',.05);
-      if(hearts<=0){openQ(extra.length?extra.pop():shuffle(BANK[mode==='re'?'re':'ex'])[0],true);return}
+      if(hearts<=0){openQ(pickRev(),true);return}
       toast('撞到了，看準再跳！')}}
   bits.forEach(b=>{b.t-=dt;b.x+=b.vx*dt;b.y+=b.vy*dt});bits=bits.filter(b=>b.t>0);
   $('fill').style.width=Math.min(100,(dist-segStart)/(gateAt-segStart)*100)+'%';
